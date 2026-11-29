@@ -2412,6 +2412,13 @@
           "app_store": {
             "type": "string"
           },
+          "appearance": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Default look; empty when the platform never set one.",
+            "type": "object"
+          },
           "auth_logo_display": {
             "description": "both, logo, name or none on the sign-in screens; empty follows logo_display.",
             "type": "string"
@@ -2514,6 +2521,7 @@
           "favicon_url",
           "logo_display",
           "auth_logo_display",
+          "appearance",
           "primary_color",
           "accent_color",
           "primary_color_dark",
