@@ -9717,6 +9717,30 @@
         "operationId": "organizations.organizations.list",
         "parameters": [
           {
+            "description": "Opaque cursor from next_cursor.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "Opaque cursor from next_cursor.",
+              "maxLength": 512,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page size, default 50.",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "Page size, default 50.",
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
             "description": "Keeps the organizations whose name contains this text, ignoring case.",
             "explode": false,
             "in": "query",
