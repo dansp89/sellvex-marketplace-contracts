@@ -2546,6 +2546,9 @@ components:
           type: string
         app_store:
           type: string
+        auth_logo_display:
+          description: both, logo, name or none on the sign-in screens; empty follows logo_display.
+          type: string
         domain:
           type: string
         facebook:
@@ -2618,6 +2621,7 @@ components:
         - logo_dark_url
         - favicon_url
         - logo_display
+        - auth_logo_display
         - primary_color
         - accent_color
         - primary_color_dark
@@ -2644,6 +2648,14 @@ components:
           type: string
         app_store:
           maxLength: 2048
+          type: string
+        auth_logo_display:
+          description: How the sign-in screens draw the identity; follows logo_display when absent.
+          enum:
+            - both
+            - logo
+            - name
+            - none
           type: string
         domain:
           description: Host name, such as example.com.br.
