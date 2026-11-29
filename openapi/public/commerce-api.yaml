@@ -1441,20 +1441,6 @@ components:
       required:
         - items
       type: object
-    ListOutputBody1:
-      additionalProperties: false
-      properties:
-        items:
-          items:
-            $ref: "#/components/schemas/Product"
-          type:
-            - array
-            - "null"
-        next_cursor:
-          type: string
-      required:
-        - items
-      type: object
     ListOutputBody2:
       additionalProperties: false
       properties:
@@ -6921,7 +6907,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ListOutputBody1"
+                $ref: "#/components/schemas/ListOutputBody"
           description: OK
         "401":
           content:
