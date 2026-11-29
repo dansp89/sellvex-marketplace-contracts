@@ -2103,6 +2103,11 @@
           },
           "next_cursor": {
             "type": "string"
+          },
+          "total": {
+            "description": "Every match, when a numbered page was asked.",
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
@@ -5730,6 +5735,30 @@
               "description": "Keeps the products whose title contains this text, ignoring case.",
               "maxLength": 100,
               "type": "string"
+            }
+          },
+          {
+            "description": "Keeps the products of one store.",
+            "explode": false,
+            "in": "query",
+            "name": "store_id",
+            "schema": {
+              "description": "Keeps the products of one store.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numbered page; when set, the cursor is ignored and total is returned.",
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "description": "Numbered page; when set, the cursor is ignored and total is returned.",
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "integer"
             }
           },
           {

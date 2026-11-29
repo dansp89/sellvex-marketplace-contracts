@@ -1596,6 +1596,11 @@
           },
           "next_cursor": {
             "type": "string"
+          },
+          "total": {
+            "description": "Every match, when a numbered page was asked.",
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
