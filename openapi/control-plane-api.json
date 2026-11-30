@@ -2376,6 +2376,11 @@
           },
           "next_cursor": {
             "type": "string"
+          },
+          "total": {
+            "description": "Matching events; only with page.",
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
@@ -11296,6 +11301,82 @@
             "schema": {
               "format": "uuid",
               "type": "string"
+            }
+          },
+          {
+            "description": "Keeps events whose action contains this text.",
+            "explode": false,
+            "in": "query",
+            "name": "action",
+            "schema": {
+              "description": "Keeps events whose action contains this text.",
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "outcome",
+            "schema": {
+              "enum": [
+                "succeeded",
+                "denied"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "actor_type",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "actor_id",
+            "schema": {
+              "maxLength": 256,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Events on or after this day (UTC).",
+            "explode": false,
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "description": "Events on or after this day (UTC).",
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Events up to this day, inclusive (UTC).",
+            "explode": false,
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "description": "Events up to this day, inclusive (UTC).",
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numbered page; when set, the cursor is ignored and total is returned.",
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "description": "Numbered page; when set, the cursor is ignored and total is returned.",
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "integer"
             }
           },
           {
