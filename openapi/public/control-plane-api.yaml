@@ -700,6 +700,54 @@ components:
       required:
         - status
       type: object
+    MFAStatus:
+      additionalProperties: false
+      properties:
+        enabled:
+          description: An authenticator app is set up; sign-in asks for its code.
+          type: boolean
+        pending:
+          description: Set-up was started and not yet confirmed.
+          type: boolean
+        required:
+          description: The platform requires a second factor of this person, for them or for one of their roles.
+          type: boolean
+      required:
+        - enabled
+        - pending
+        - required
+      type: object
+    MfaConfirmInputBody:
+      additionalProperties: false
+      properties:
+        code:
+          maxLength: 8
+          minLength: 6
+          type: string
+      required:
+        - code
+      type: object
+    MfaEnrollInputBody:
+      additionalProperties: false
+      properties:
+        issuer:
+          description: The name the authenticator app shows, such as the platform brand.
+          maxLength: 60
+          type: string
+      type: object
+    MfaEnrollOutputBody:
+      additionalProperties: false
+      properties:
+        secret:
+          description: Typed into the app when the QR code cannot be read. Empty when the login provider shows its own QR code at the next sign-in.
+          type: string
+        uri:
+          description: otpauth:// URI, drawn as a QR code.
+          type: string
+      required:
+        - secret
+        - uri
+      type: object
     MyEmailChange:
       additionalProperties: false
       properties:
@@ -2247,6 +2295,300 @@ paths:
       x-sellvex-max-database-queries: 6
       x-sellvex-performance-class: control-plane
       x-sellvex-replica-allowed: false
+  /v1/me/mfa:
+    delete:
+      description: Refused when the platform requires one of this account.
+      operationId: identity.me.mfaDisable
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Turn my second factor off
+      tags:
+        - identity
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - courier
+        - customer
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 6
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: identity.profile.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+      x-sellvex-self: true
+    get:
+      operationId: identity.me.mfa
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MFAStatus"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: My second factor
+      tags:
+        - identity
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - courier
+        - customer
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 4
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: identity.profile.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+      x-sellvex-self: true
+  /v1/me/mfa/confirm:
+    post:
+      description: Confirms the set-up with a code the app shows. From the next sign-in, the code is asked for.
+      operationId: identity.me.mfaConfirm
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MfaConfirmInputBody"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Turn the second factor on
+      tags:
+        - identity
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - courier
+        - customer
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 6
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: identity.profile.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+      x-sellvex-self: true
+  /v1/me/mfa/enroll:
+    post:
+      operationId: identity.me.mfaEnroll
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MfaEnrollInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MfaEnrollOutputBody"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Start setting up an authenticator app
+      tags:
+        - identity
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - courier
+        - customer
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 6
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: identity.profile.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+      x-sellvex-self: true
   /v1/me/password:
     post:
       description: "Changes the caller's password: the current one, the new one and its confirmation. The identity provider checks the current one; a wrong one answers 422 identity.wrong_password, and five in fifteen minutes answer 429. Sessions already open keep working until their token expires."
