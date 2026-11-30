@@ -205,6 +205,9 @@ components:
         store_scoped:
           description: Whether a store may hold its own settings, or only the platform.
           type: boolean
+        testable:
+          description: Whether POST /v1/connectors/{adapter}/test can prove these settings.
+          type: boolean
       required:
         - adapter
         - capability
@@ -212,6 +215,7 @@ components:
         - doc
         - store_scoped
         - fields
+        - testable
       type: object
     ConnectorSettings:
       additionalProperties: false

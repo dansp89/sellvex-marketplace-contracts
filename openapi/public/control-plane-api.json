@@ -280,6 +280,10 @@
           "store_scoped": {
             "description": "Whether a store may hold its own settings, or only the platform.",
             "type": "boolean"
+          },
+          "testable": {
+            "description": "Whether POST /v1/connectors/{adapter}/test can prove these settings.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -288,7 +292,8 @@
           "display_name",
           "doc",
           "store_scoped",
-          "fields"
+          "fields",
+          "testable"
         ],
         "type": "object"
       },

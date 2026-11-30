@@ -733,6 +733,9 @@ components:
         store_scoped:
           description: Whether a store may hold its own settings, or only the platform.
           type: boolean
+        testable:
+          description: Whether POST /v1/connectors/{adapter}/test can prove these settings.
+          type: boolean
       required:
         - adapter
         - capability
@@ -740,6 +743,7 @@ components:
         - doc
         - store_scoped
         - fields
+        - testable
       type: object
     ConnectorSchemaOutputBody:
       additionalProperties: false
@@ -824,6 +828,26 @@ components:
         - created_by
         - updated_at
         - updated_by
+      type: object
+    ConnectorTestInputBody:
+      additionalProperties: false
+      properties:
+        recipient:
+          description: Where a test message goes, for connectors that send one.
+          maxLength: 320
+          type: string
+      type: object
+    ConnectorTestOutputBody:
+      additionalProperties: false
+      properties:
+        ok:
+          type: boolean
+        result:
+          description: What the adapter answered, or why it failed.
+          type: string
+      required:
+        - ok
+        - result
       type: object
     Consent:
       additionalProperties: false
@@ -5180,6 +5204,95 @@ paths:
       x-sellvex-latency-budget-p99-ms: 300
       x-sellvex-max-database-queries: 5
       x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: integrations.connections.manage
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/connectors/{adapter}/test:
+    post:
+      description: "Runs the connector with the settings it holds, switched on or not: a test mail, a short completion. A failure is an answer, not an error: ok is false and result says why."
+      operationId: integrations.connectors.test
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: adapter
+          required: true
+          schema:
+            maxLength: 64
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConnectorTestInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectorTestOutputBody"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Test a platform connector
+      tags:
+        - integrations
+      x-sellvex-actor-types:
+        - platform_operator
+        - api_client
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 1000
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: control-plane
       x-sellvex-permission: integrations.connections.manage
       x-sellvex-replica-allowed: false
       x-sellvex-scope: platform
