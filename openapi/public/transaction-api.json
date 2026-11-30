@@ -696,10 +696,15 @@
               "array",
               "null"
             ]
+          },
+          "own_credentials_allowed": {
+            "description": "Whether the platform lets this store pay through a credential of its own. Off, setting one is refused with payments.own_credentials_not_granted.",
+            "type": "boolean"
           }
         },
         "required": [
-          "items"
+          "items",
+          "own_credentials_allowed"
         ],
         "type": "object"
       },
@@ -8986,7 +8991,7 @@
         ],
         "x-sellvex-cache-policy": "private",
         "x-sellvex-latency-budget-p99-ms": 150,
-        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-max-database-queries": 6,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "payments.credentials.read",
         "x-sellvex-replica-allowed": false,

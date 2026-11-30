@@ -605,6 +605,17 @@ components:
       required:
         - items
       type: object
+    ConnectionTestOutputBody:
+      additionalProperties: false
+      properties:
+        message:
+          type: string
+        ok:
+          type: boolean
+      required:
+        - ok
+        - message
+      type: object
     ConsideredRule:
       additionalProperties: false
       properties:
@@ -1418,8 +1429,12 @@ components:
           type:
             - array
             - "null"
+        own_credentials_allowed:
+          description: Whether the platform lets this store pay through a credential of its own. Off, setting one is refused with payments.own_credentials_not_granted.
+          type: boolean
       required:
         - items
+        - own_credentials_allowed
       type: object
     CustodyEntry:
       additionalProperties: false
@@ -2924,6 +2939,93 @@ components:
         - updated_at
         - operations
       type: object
+    PaymentOptions:
+      additionalProperties: false
+      properties:
+        own_credentials_allowed:
+          description: Every store may pay through a credential of its own. Off, only stores granted payments.own_credentials may.
+          type: boolean
+        updated_at:
+          format: date-time
+          type: string
+        updated_by:
+          type: string
+      required:
+        - own_credentials_allowed
+      type: object
+    PaymentOptionsInputBody:
+      additionalProperties: false
+      properties:
+        own_credentials_allowed:
+          description: Let every store pay through a credential of its own.
+          type: boolean
+      required:
+        - own_credentials_allowed
+      type: object
+    PaymentProvider:
+      additionalProperties: false
+      properties:
+        available:
+          description: This deployment has the provider's endpoint configured; without it no payment and no test reaches the provider.
+          type: boolean
+        configured:
+          description: The platform has a credential of its own for this provider.
+          type: boolean
+        credential:
+          $ref: "#/components/schemas/Credential"
+          description: The platform credential, never with its secret.
+        enabled:
+          description: Switched on by the operator. Only meaningful when touched; see touched.
+          type: boolean
+        in_default_route:
+          description: The platform's default route currently names it.
+          type: boolean
+        position:
+          description: Order in the platform's default route among the providers switched on; lower goes first.
+          format: int64
+          type: integer
+        provider:
+          type: string
+        touched:
+          description: The operator has decided about this provider. An untouched provider follows the deployment's configured route.
+          type: boolean
+        updated_at:
+          format: date-time
+          type: string
+        updated_by:
+          type: string
+      required:
+        - provider
+        - available
+        - configured
+        - enabled
+        - touched
+        - position
+        - in_default_route
+      type: object
+    PaymentProvidersOutputBody:
+      additionalProperties: false
+      properties:
+        default_route:
+          description: The providers every store without a route of its own tries, in order.
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        items:
+          items:
+            $ref: "#/components/schemas/PaymentProvider"
+          type:
+            - array
+            - "null"
+        options:
+          $ref: "#/components/schemas/PaymentOptions"
+      required:
+        - items
+        - options
+        - default_route
+      type: object
     PeriodClosing:
       additionalProperties: false
       properties:
@@ -3136,6 +3238,44 @@ components:
         photo_media_id:
           format: uuid
           type: string
+      type: object
+    ProviderSettingInputBody:
+      additionalProperties: false
+      properties:
+        enabled:
+          description: Switched on, the provider joins the platform's default route; off, it serves no store.
+          type: boolean
+        position:
+          description: Order among the providers switched on; lower goes first.
+          format: int64
+          maximum: 99
+          minimum: 0
+          type: integer
+      required:
+        - enabled
+        - position
+      type: object
+    ProviderSettingOutputBody:
+      additionalProperties: false
+      properties:
+        enabled:
+          type: boolean
+        position:
+          format: int64
+          type: integer
+        provider:
+          type: string
+        updated_at:
+          format: date-time
+          type: string
+        updated_by:
+          type: string
+      required:
+        - provider
+        - enabled
+        - position
+        - updated_at
+        - updated_by
       type: object
     PublicCourierInvite:
       additionalProperties: false
@@ -9779,7 +9919,215 @@ paths:
       x-sellvex-permission: reconciliation.cases.write
       x-sellvex-replica-allowed: false
       x-sellvex-scope: organization
+  /v1/payment-options:
+    put:
+      description: Whether every store may pay through a credential of its own (DEC-PAY-001). The platform commission is charged either way. Requires an authentication in the last 5 minutes.
+      operationId: payments.platformOptions.set
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentOptionsInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentOptions"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Set the platform payment options
+      tags:
+        - payments
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 6
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: payments.credentials.manage
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/payment-providers:
+    get:
+      description: Every payment provider this platform supports, with whether this deployment can reach it, whether the platform has a credential for it, whether it is switched on and its position, plus the platform-wide payment options. Secrets are never returned.
+      operationId: payments.platformProviders.list
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentProvidersOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: List payment providers
+      tags:
+        - payments
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 5
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: payments.credentials.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
   /v1/payment-providers/{provider}/credential:
+    delete:
+      description: Drops the platform's own credential for a provider. Stores without one of their own can no longer pay through it.
+      operationId: payments.platformCredentials.retire
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: provider
+          required: true
+          schema:
+            pattern: ^[a-z][a-z0-9]{1,30}$
+            type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Retire the platform credential
+      tags:
+        - payments
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 6
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: payments.credentials.manage
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
     put:
       description: Stores the platform's own credential for a provider, used by every store that has none of its own. It is encrypted at rest and never returned. Requires an authentication in the last 5 minutes.
       operationId: payments.platformCredentials.set
@@ -9856,6 +10204,176 @@ paths:
       security:
         - bearer: []
       summary: Set the platform credential
+      tags:
+        - payments
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 6
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: payments.credentials.manage
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/payment-providers/{provider}/credential/test:
+    post:
+      description: Asks the provider, with the platform credential, about a payment that does not exist. Nothing is created and no money moves. ok says the provider answered; message says what it answered or what failed.
+      operationId: payments.platformCredentials.test
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: provider
+          required: true
+          schema:
+            pattern: ^[a-z][a-z0-9]{1,30}$
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectionTestOutputBody"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Test the platform credential
+      tags:
+        - payments
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 1000
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: control-plane
+      x-sellvex-permission: payments.credentials.manage
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/payment-providers/{provider}/settings:
+    put:
+      description: Switched on, the provider joins the platform's default route at its position; switched off, no store's payment goes through it. While no provider is switched on, the deployment's configured route serves. Requires an authentication in the last 5 minutes.
+      operationId: payments.platformProviders.configure
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: provider
+          required: true
+          schema:
+            pattern: ^[a-z][a-z0-9]{1,30}$
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProviderSettingInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProviderSettingOutputBody"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Switch a payment provider on or off
       tags:
         - payments
       x-sellvex-actor-types:
@@ -14010,7 +14528,7 @@ paths:
         - extension
       x-sellvex-cache-policy: private
       x-sellvex-latency-budget-p99-ms: 150
-      x-sellvex-max-database-queries: 3
+      x-sellvex-max-database-queries: 6
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: payments.credentials.read
       x-sellvex-replica-allowed: false
