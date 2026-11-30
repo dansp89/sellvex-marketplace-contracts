@@ -2589,6 +2589,62 @@
       ]
     },
     {
+      "module": "reviews",
+      "type": "question.answered",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.reviews.question.answered.v1",
+      "payload": [
+        {
+          "name": "question_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "module": "reviews",
+      "type": "question.asked",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.reviews.question.asked.v1",
+      "payload": [
+        {
+          "name": "question_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "module": "shipping",
       "type": "shipment.cancelled",
       "version": 1,
