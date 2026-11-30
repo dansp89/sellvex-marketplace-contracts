@@ -2006,6 +2006,11 @@
           },
           "next_cursor": {
             "type": "string"
+          },
+          "total": {
+            "description": "Matching objects; only with page.",
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
@@ -7688,6 +7693,49 @@
               "minimum": 1,
               "type": "integer"
             }
+          },
+          {
+            "description": "Numbered page; when set, the cursor is ignored, total is returned and each item carries its URL.",
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "description": "Numbered page; when set, the cursor is ignored, total is returned and each item carries its URL.",
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "enum": [
+                "pending_upload",
+                "uploaded",
+                "scanning",
+                "ready",
+                "published",
+                "archived",
+                "rejected"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "class",
+            "schema": {
+              "enum": [
+                "image",
+                "video",
+                "document"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7769,7 +7817,7 @@
         ],
         "x-sellvex-cache-policy": "private",
         "x-sellvex-latency-budget-p99-ms": 150,
-        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-max-database-queries": 3,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "media.objects.read",
         "x-sellvex-replica-allowed": false,
