@@ -191,6 +191,24 @@ components:
         - created_at
         - updated_at
       type: object
+    Avatar:
+      additionalProperties: false
+      properties:
+        image:
+          description: "With upload: a PNG, JPEG or WebP data URL, shrunk by the browser."
+          maxLength: 280000
+          type: string
+        mode:
+          description: "auto: Gravatar when there is one, else the initials."
+          enum:
+            - auto
+            - gravatar
+            - initials
+            - upload
+          type: string
+      required:
+        - mode
+      type: object
     BlockInputBody:
       additionalProperties: false
       properties:
@@ -6572,6 +6590,139 @@ paths:
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
       x-sellvex-max-database-queries: 4
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: identity.profile.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+      x-sellvex-self: true
+  /v1/me/avatar:
+    get:
+      operationId: identity.me.avatar
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Avatar"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: My photo
+      tags:
+        - identity
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - courier
+        - customer
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: identity.profile.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+      x-sellvex-self: true
+    put:
+      description: Valid on every device the person signs in on.
+      operationId: identity.me.setAvatar
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Avatar"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Change my photo
+      tags:
+        - identity
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - courier
+        - customer
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 5
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: identity.profile.write
       x-sellvex-replica-allowed: false
