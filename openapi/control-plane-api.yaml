@@ -1348,6 +1348,68 @@ components:
       required:
         - items
       type: object
+    EnableAllEverywhereInputBody:
+      additionalProperties: false
+      properties:
+        after_store_id:
+          description: Continue after this store id, from next_after_store_id of the previous page.
+          format: uuid
+          type: string
+        limit:
+          description: Stores walked by this call. Defaults to 50.
+          format: int64
+          maximum: 50
+          minimum: 1
+          type: integer
+      type: object
+    EnableAllEverywhereOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/EnableAllModulesResult"
+          type:
+            - array
+            - "null"
+        next_after_store_id:
+          format: uuid
+          type: string
+      required:
+        - items
+      type: object
+    EnableAllModulesResult:
+      additionalProperties: false
+      properties:
+        changed:
+          description: Modules this call enabled, in dependency order.
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        enabled:
+          description: Every non-core module enabled in the store afterwards.
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        refused:
+          description: Modules that stay off, with the rule that keeps each off.
+          items:
+            $ref: "#/components/schemas/ModuleRefusal"
+          type:
+            - array
+            - "null"
+        store_id:
+          format: uuid
+          type: string
+      required:
+        - store_id
+        - changed
+        - enabled
+        - refused
+      type: object
     Event:
       additionalProperties: false
       properties:
@@ -2221,6 +2283,30 @@ components:
         - requires
         - policies
         - scopes
+      type: object
+    ModuleDefaultsOutputBody:
+      additionalProperties: false
+      properties:
+        enable_all_on_create:
+          description: True when a new store starts with every available module installed and enabled.
+          type: boolean
+      required:
+        - enable_all_on_create
+      type: object
+    ModuleRefusal:
+      additionalProperties: false
+      properties:
+        code:
+          description: Problem code of the refusal, such as controlplane.module_unreleased.
+          type: string
+        message:
+          type: string
+        module:
+          description: Module id; empty when the whole store was refused.
+          type: string
+      required:
+        - code
+        - message
       type: object
     ModuleResult:
       additionalProperties: false
@@ -3585,6 +3671,19 @@ components:
             - "null"
       required:
         - items
+      type: object
+    SetModuleDefaultsInputBody:
+      additionalProperties: false
+      properties:
+        enable_all_on_create:
+          type: boolean
+        reason:
+          maxLength: 500
+          minLength: 5
+          type: string
+      required:
+        - enable_all_on_create
+        - reason
       type: object
     SetPlanPolicyInputBody:
       additionalProperties: false
@@ -7546,6 +7645,217 @@ paths:
       x-sellvex-max-database-queries: 4
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: controlplane.modules.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/modules/defaults:
+    get:
+      description: Whether a new store starts with every available module enabled.
+      operationId: controlplane.modules.defaults
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModuleDefaultsOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Read module defaults
+      tags:
+        - controlplane
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 2
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: controlplane.policies.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+    put:
+      description: Sets whether a new store starts with every available module enabled. Stored as the value of controlplane.enable_all_modules_on_create on the plan named default; a store's own plan or override still wins.
+      operationId: controlplane.modules.setDefaults
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetModuleDefaultsInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModuleDefaultsOutputBody"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Set module defaults
+      tags:
+        - controlplane
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 1000
+      x-sellvex-max-database-queries: 10
+      x-sellvex-performance-class: control-plane
+      x-sellvex-permission: controlplane.policies.manage
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/modules/enable-all:
+    post:
+      description: "Runs the store enable-all for a page of placed stores, ordered by id, each in its own transaction. Call again with next_after_store_id until it is absent. Idempotent: stores already complete are left unchanged."
+      operationId: controlplane.modules.enableAllEverywhere
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnableAllEverywhereInputBody"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnableAllEverywhereOutputBody"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Enable every module in every store
+      tags:
+        - controlplane
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 1000
+      x-sellvex-max-database-queries: 20000
+      x-sellvex-performance-class: control-plane
+      x-sellvex-permission: controlplane.modules.manage
       x-sellvex-replica-allowed: false
       x-sellvex-scope: platform
   /v1/modules/{module_id}/kill-switch:
@@ -15717,6 +16027,89 @@ paths:
       x-sellvex-max-database-queries: 4
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: controlplane.modules.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
+  /v1/stores/{store_id}/modules/enable-all:
+    post:
+      description: Installs and enables every module the store may use, in dependency order, in one transaction. Modules already enabled are left alone, so repeating the call changes nothing. A module refused by a lifecycle rule (kill switch, release gate, another country's regional pack) stays off and is listed with the rule.
+      operationId: controlplane.storeModules.enableAll
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnableAllModulesResult"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Bad Request
+        "401":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unauthorized
+        "403":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Forbidden
+        "404":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Not Found
+        "409":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Conflict
+        "422":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Unprocessable Entity
+        "500":
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Internal Server Error
+      security:
+        - bearer: []
+      summary: Enable every module
+      tags:
+        - controlplane
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 1000
+      x-sellvex-max-database-queries: 400
+      x-sellvex-performance-class: control-plane
+      x-sellvex-permission: controlplane.modules.manage
       x-sellvex-replica-allowed: false
       x-sellvex-scope: store
   /v1/stores/{store_id}/modules/{module_id}/disable:
