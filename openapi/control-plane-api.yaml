@@ -3086,6 +3086,19 @@ components:
         - status
         - code
       type: object
+    PublicTagsOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          additionalProperties:
+            additionalProperties:
+              type: string
+            type: object
+          description: Adapter to its public settings (a pixel id, a captcha site key), only for tools switched on.
+          type: object
+      required:
+        - items
+      type: object
     PurgeInputBody:
       additionalProperties: false
       properties:
@@ -12610,6 +12623,31 @@ paths:
       x-sellvex-performance-class: public-read
       x-sellvex-replica-allowed: true
       x-sellvex-replica-max-lag-ms: 5000
+  /v1/public/tools:
+    get:
+      description: The pixels, analytics and captcha the browser loads, with their public ids only. Secrets never leave.
+      operationId: integrations.publicTools.list
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicTagsOutputBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Error
+      summary: Public tools of the platform
+      tags:
+        - integrations
+      x-sellvex-cache-policy: shared
+      x-sellvex-latency-budget-p99-ms: 50
+      x-sellvex-max-database-queries: 1
+      x-sellvex-performance-class: public-read
+      x-sellvex-replica-allowed: false
   /v1/storefronts/{store_id}/contact-messages:
     post:
       description: A visitor's message to the store, without an account. At most 5 an hour from one origin and 100 an hour to one store (409 stores.contact_rate_limited); a message with more than 3 links is refused. The answer is 202 also when the hidden website field marks it as a robot's, which is then not kept.
