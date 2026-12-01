@@ -2090,10 +2090,6 @@
           "from_kind": {
             "type": "string"
           },
-          "id": {
-            "format": "int64",
-            "type": "integer"
-          },
           "kind": {
             "enum": [
               "labelled",
@@ -2133,7 +2129,6 @@
           }
         },
         "required": [
-          "id",
           "kind",
           "from_kind",
           "from_id",

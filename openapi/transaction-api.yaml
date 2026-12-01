@@ -1566,9 +1566,6 @@ components:
           type: string
         from_kind:
           type: string
-        id:
-          format: int64
-          type: integer
         kind:
           enum:
             - labelled
@@ -1598,7 +1595,6 @@ components:
         to_kind:
           type: string
       required:
-        - id
         - kind
         - from_kind
         - from_id

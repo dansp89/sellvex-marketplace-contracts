@@ -678,7 +678,8 @@
             "type": "string"
           },
           "id": {
-            "description": "The catalogue id, to request a draft with.",
+            "description": "The ULID of the catalogue entry, to request a draft with.",
+            "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
             "type": "string"
           },
           "price_minor": {
@@ -923,7 +924,7 @@
           },
           "reference_pictures": {
             "$ref": "#/components/schemas/AssistReferencePictures",
-            "description": "Reference only, not for publishing."
+            "description": "Catalogue pictures, published only after the seller's explicit confirmation."
           },
           "source": {
             "$ref": "#/components/schemas/AssistSource"
@@ -1236,6 +1237,7 @@
         "additionalProperties": false,
         "properties": {
           "id": {
+            "description": "The ULID of the catalogue entry.",
             "type": "string"
           },
           "name": {
@@ -2544,11 +2546,20 @@
       "ImportInputBody1": {
         "additionalProperties": false,
         "properties": {
+          "catalog_entry_id": {
+            "description": "The ULID of the catalogue entry the picture came with, when it is a catalogue picture.",
+            "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
+            "type": "string"
+          },
           "url": {
             "description": "A public http or https address of an image.",
             "maxLength": 2000,
             "minLength": 8,
             "type": "string"
+          },
+          "use_catalog_pictures": {
+            "description": "The seller's explicit \"usar estas fotos\": required with catalog_entry_id, or the import answers 422 media.catalog_pictures_unconfirmed.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -3155,6 +3166,10 @@
             "format": "uuid",
             "type": "string"
           },
+          "publish_when_clean": {
+            "description": "Published automatically once the virus scan finishes clean.",
+            "type": "boolean"
+          },
           "rejection": {
             "type": "string"
           },
@@ -3207,6 +3222,7 @@
           "content_type",
           "size",
           "checksum_sha256",
+          "publish_when_clean",
           "created_at",
           "updated_at",
           "version"
@@ -12172,7 +12188,7 @@
     },
     "/v1/stores/{store_id}/assist/catalog": {
       "get": {
-        "description": "Finds products by name in the public product catalogue, so the seller can start a product from one. Prices are for reference, in centavos of BRL.",
+        "description": "Finds products by name in the public product catalogue, so the seller can start a product from one. Prices are for reference, in centavos of BRL. Every hit is kept as a catalogue entry and named by its ULID.",
         "operationId": "assist.catalog.search",
         "parameters": [
           {
@@ -12287,7 +12303,7 @@
         ],
         "x-sellvex-cache-policy": "private",
         "x-sellvex-latency-budget-p99-ms": 150,
-        "x-sellvex-max-database-queries": 1,
+        "x-sellvex-max-database-queries": 10,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "assist.catalog.read",
         "x-sellvex-replica-allowed": false,
@@ -12564,7 +12580,7 @@
     },
     "/v1/stores/{store_id}/assist/catalog/{item_id}/draft": {
       "get": {
-        "description": "The facts of one catalogue product — title, brand, model, GTIN, attributes, dimensions, category path and source — to fill a new product with. The source's description and photos are not copied: they belong to its sellers. Pictures come only as references, not for publishing.",
+        "description": "The facts of one catalogue product — title, brand, model, GTIN, attributes, dimensions, category path and source — to fill a new product with. The source's description and photos are not copied: they belong to its sellers. Pictures come with a warning: the wizard imports them only with the seller's audited \"usar estas fotos\" (media.imports.create with catalog_entry_id and use_catalog_pictures).",
         "operationId": "assist.catalog.draft",
         "parameters": [
           {
@@ -12577,11 +12593,13 @@
             }
           },
           {
+            "description": "The ULID of a catalogue entry from the search.",
             "in": "path",
             "name": "item_id",
             "required": true,
             "schema": {
-              "pattern": "^MLB[0-9]{1,15}$",
+              "description": "The ULID of a catalogue entry from the search.",
+              "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
               "type": "string"
             }
           }
@@ -12665,7 +12683,7 @@
         ],
         "x-sellvex-cache-policy": "private",
         "x-sellvex-latency-budget-p99-ms": 150,
-        "x-sellvex-max-database-queries": 1,
+        "x-sellvex-max-database-queries": 3,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "assist.catalog.read",
         "x-sellvex-replica-allowed": false,
@@ -12674,7 +12692,7 @@
     },
     "/v1/stores/{store_id}/assist/catalog/{item_id}/fill": {
       "get": {
-        "description": "Everything known about one entry of the finder, to fill the registration form with. Catalogue pictures come as references: the seller confirms they may use them.",
+        "description": "Everything known about one entry of the finder, to fill the registration form with. Catalogue pictures come with a warning: the seller confirms \"usar estas fotos\" and the wizard imports them with media.imports.create, catalog_entry_id and use_catalog_pictures=true (FR-AI-002).",
         "operationId": "assist.catalog.fill",
         "parameters": [
           {
@@ -15792,7 +15810,7 @@
     },
     "/v1/stores/{store_id}/media/imports": {
       "post": {
-        "description": "Fetches an image from a public http(s) address into the store's media — through the same checks as an upload, refusing private addresses, files over 15 MB and anything that is not an image — and publishes it, so the shop front never hotlinks it. The same picture imported twice is the same object (FR-CAT-002).",
+        "description": "Fetches an image from a public http(s) address into the store's media — through the same checks as an upload, refusing private addresses, files over 15 MB and anything that is not an image — and publishes it, so the shop front never hotlinks it. The same picture imported twice is the same object (FR-CAT-002). A catalogue picture names its catalog_entry_id and needs use_catalog_pictures=true, the seller's audited \"usar estas fotos\" (FR-AI-002). A picture still being scanned is published automatically once the scan finishes clean.",
         "operationId": "media.imports.create",
         "parameters": [
           {

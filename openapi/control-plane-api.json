@@ -1932,10 +1932,32 @@
           "next_after_store_id": {
             "format": "uuid",
             "type": "string"
+          },
+          "placed": {
+            "description": "Stores that had no cell and were placed by this call (first page only).",
+            "items": {
+              "$ref": "#/components/schemas/StorePlacedNow"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "unplaced": {
+            "description": "Stores that have no cell and could not be placed, so no module was enabled in them.",
+            "items": {
+              "$ref": "#/components/schemas/StoreNotPlaced"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
           }
         },
         "required": [
-          "items"
+          "items",
+          "placed",
+          "unplaced"
         ],
         "type": "object"
       },
@@ -5580,6 +5602,48 @@
         ],
         "type": "object"
       },
+      "StoreNotPlaced": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id",
+          "region",
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "StorePlacedNow": {
+        "additionalProperties": false,
+        "properties": {
+          "cell_id": {
+            "type": "string"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id",
+          "cell_id"
+        ],
+        "type": "object"
+      },
       "StoreRelocation": {
         "additionalProperties": false,
         "properties": {
@@ -6110,6 +6174,10 @@
               "null"
             ]
           },
+          "platform_member": {
+            "description": "False for someone without a platform membership, who holds nothing here.",
+            "type": "boolean"
+          },
           "roles": {
             "items": {
               "type": "string"
@@ -6123,7 +6191,7 @@
             "type": "string"
           },
           "unrestricted": {
-            "description": "The develop post: overrides do not apply.",
+            "description": "The develop post: everything, and overrides do not apply.",
             "type": "boolean"
           }
         },
@@ -6131,6 +6199,7 @@
           "subject",
           "roles",
           "unrestricted",
+          "platform_member",
           "items"
         ],
         "type": "object"
@@ -11830,7 +11899,7 @@
     },
     "/v1/modules/enable-all": {
       "post": {
-        "description": "Runs the store enable-all for a page of placed stores, ordered by id, each in its own transaction. Call again with next_after_store_id until it is absent. Idempotent: stores already complete are left unchanged.",
+        "description": "Runs the store enable-all for a page of placed stores, ordered by id, each in its own transaction. The first page (no after_store_id) first places stores that have no cell — in an active cell of their home region, or of the default region — and reports them in placed; stores that still cannot be placed come back in unplaced. Call again with next_after_store_id until it is absent. Idempotent: stores already complete are left unchanged.",
         "operationId": "controlplane.modules.enableAllEverywhere",
         "parameters": [
           {
@@ -19425,7 +19494,7 @@
     },
     "/v1/platform/users/{subject}/permissions": {
       "get": {
-        "description": "Every permission of the platform catalogue for this person: what their roles give, the grant or deny overriding it, and the result. Deny wins over grant and role; the develop post is not narrowed.",
+        "description": "Every permission of the platform catalogue for this person: what their roles give, the grant or deny overriding it, and the result. Deny wins over grant and role; the develop post is not narrowed and holds everything. \"me\" names the caller. Someone without a platform membership gets platform_member=false and nothing effective.",
         "operationId": "identity.platformUsers.permissions",
         "parameters": [
           {
