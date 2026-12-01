@@ -1,5 +1,20 @@
 components:
   schemas:
+    ActiveStorefrontAppearance:
+      additionalProperties: false
+      properties:
+        appearance:
+          additionalProperties:
+            type: string
+          description: The platform default overlaid with the store's own choices; empty when neither was set.
+          type: object
+        next_at:
+          description: RFC 3339 start of the next scheduled version; empty when none.
+          type: string
+      required:
+        - appearance
+        - next_at
+      type: object
     AddDomainInputBody:
       additionalProperties: false
       properties:
@@ -374,6 +389,7 @@ components:
             - email
             - sms
             - push
+            - whatsapp
           type: string
         key:
           maxLength: 64
@@ -870,6 +886,7 @@ components:
             - email
             - sms
             - push
+            - whatsapp
           type: string
         created_at:
           format: date-time
@@ -1308,6 +1325,7 @@ components:
             - email
             - sms
             - push
+            - whatsapp
           type: string
         key:
           maxLength: 64
@@ -3206,6 +3224,51 @@ paths:
                 $ref: "#/components/schemas/Problem"
           description: Error
       summary: The platform brand
+      tags:
+        - brand
+      x-sellvex-cache-policy: shared
+      x-sellvex-latency-budget-p99-ms: 50
+      x-sellvex-max-database-queries: 1
+      x-sellvex-performance-class: public-read
+      x-sellvex-replica-allowed: true
+      x-sellvex-replica-max-lag-ms: 5000
+  /v1/public/storefront-appearance:
+    get:
+      description: "The platform default look overlaid with the store's own, as in effect now: scheduled versions start by themselves. Send If-None-Match with the last ETag to receive 304. Cache-Control never outlives the next scheduled change."
+      operationId: brand.publicStorefrontAppearance.get
+      parameters:
+        - description: Store id; empty reads the platform default alone.
+          explode: false
+          in: query
+          name: store
+          schema:
+            description: Store id; empty reads the platform default alone.
+            type: string
+        - in: header
+          name: If-None-Match
+          schema:
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActiveStorefrontAppearance"
+          description: OK
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            ETag:
+              schema:
+                type: string
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Error
+      summary: The look a storefront shows now
       tags:
         - brand
       x-sellvex-cache-policy: shared

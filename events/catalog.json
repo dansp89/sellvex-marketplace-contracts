@@ -593,6 +593,42 @@
       ]
     },
     {
+      "module": "controlplane",
+      "type": "store.relocated",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.controlplane.store.relocated.v1",
+      "payload": [
+        {
+          "name": "relocation_id",
+          "type": "uuid"
+        },
+        {
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "from_organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "to_organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "from_cell_id",
+          "type": "string"
+        },
+        {
+          "name": "to_cell_id",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "module": "couriers",
       "type": "courier.reviewed",
       "version": 1,
@@ -902,6 +938,31 @@
       "type": "membership.granted",
       "version": 1,
       "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.identity.membership.granted.v1",
+      "payload": [
+        {
+          "name": "membership_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid",
+          "optional": true
+        },
+        {
+          "name": "subject",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "module": "identity",
+      "type": "membership.overridden",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.identity.membership.overridden.v1",
       "payload": [
         {
           "name": "membership_id",
@@ -1652,6 +1713,39 @@
           "name": "reason",
           "type": "string",
           "optional": true
+        }
+      ]
+    },
+    {
+      "module": "orders",
+      "type": "message.posted",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.orders.message.posted.v1",
+      "payload": [
+        {
+          "name": "message_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "author",
+          "type": "string"
+        },
+        {
+          "name": "buyer_actor",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "preview",
+          "type": "string"
         }
       ]
     },
@@ -2437,6 +2531,281 @@
         {
           "name": "actual_amount",
           "type": "integer"
+        }
+      ]
+    },
+    {
+      "module": "returns",
+      "type": "dispute.answered",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.answered.v1",
+      "payload": [
+        {
+          "name": "dispute_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "held_amount",
+          "type": "integer"
+        },
+        {
+          "name": "refund_amount",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "refunded_via_payment",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "opened_by",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "module": "returns",
+      "type": "dispute.cancelled",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.cancelled.v1",
+      "payload": [
+        {
+          "name": "dispute_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "held_amount",
+          "type": "integer"
+        },
+        {
+          "name": "refund_amount",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "refunded_via_payment",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "opened_by",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "module": "returns",
+      "type": "dispute.escalated",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.escalated.v1",
+      "payload": [
+        {
+          "name": "dispute_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "held_amount",
+          "type": "integer"
+        },
+        {
+          "name": "refund_amount",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "refunded_via_payment",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "opened_by",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "module": "returns",
+      "type": "dispute.opened",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.opened.v1",
+      "payload": [
+        {
+          "name": "dispute_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "held_amount",
+          "type": "integer"
+        },
+        {
+          "name": "refund_amount",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "refunded_via_payment",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "opened_by",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "module": "returns",
+      "type": "dispute.resolved",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.resolved.v1",
+      "payload": [
+        {
+          "name": "dispute_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "held_amount",
+          "type": "integer"
+        },
+        {
+          "name": "refund_amount",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "refunded_via_payment",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "opened_by",
+          "type": "string"
         }
       ]
     },

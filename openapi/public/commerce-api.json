@@ -1,6 +1,39 @@
 {
   "components": {
     "schemas": {
+      "ActiveBody": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "active"
+        ],
+        "type": "object"
+      },
+      "ActiveStorefrontAppearance": {
+        "additionalProperties": false,
+        "properties": {
+          "appearance": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The platform default overlaid with the store's own choices; empty when neither was set.",
+            "type": "object"
+          },
+          "next_at": {
+            "description": "RFC 3339 start of the next scheduled version; empty when none.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "appearance",
+          "next_at"
+        ],
+        "type": "object"
+      },
       "AddCodeInputBody": {
         "additionalProperties": false,
         "properties": {
@@ -95,6 +128,41 @@
           "code",
           "programme_id",
           "member_id"
+        ],
+        "type": "object"
+      },
+      "AffiliateCodeEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "disabled_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "member_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "programme_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "programme_id",
+          "member_id",
+          "active",
+          "created_at"
         ],
         "type": "object"
       },
@@ -245,6 +313,46 @@
           "attribution",
           "hold_days",
           "active"
+        ],
+        "type": "object"
+      },
+      "AffiliateReferralEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "cart_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "kind": {
+            "description": "cart: a buyer's cart arrived by a code; store: a merchant brought to the platform.",
+            "enum": [
+              "cart",
+              "store"
+            ],
+            "type": "string"
+          },
+          "member_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "member_name": {
+            "type": "string"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "store_id",
+          "member_id",
+          "member_name",
+          "at"
         ],
         "type": "object"
       },
@@ -1248,6 +1356,24 @@
         ],
         "type": "object"
       },
+      "CodesOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AffiliateCodeEntry"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
       "CommissionsOutputBody": {
         "additionalProperties": false,
         "properties": {
@@ -1890,6 +2016,85 @@
         ],
         "type": "object"
       },
+      "InstallmentOption": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Each instalment, minor units.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "count": {
+            "description": "How many instalments.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "interest_free": {
+            "type": "boolean"
+          },
+          "total": {
+            "description": "What the buyer pays in all: amount times count.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count",
+          "amount",
+          "total",
+          "interest_free"
+        ],
+        "type": "object"
+      },
+      "InstallmentQuote": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "best": {
+            "$ref": "#/components/schemas/InstallmentOption",
+            "description": "The row a product card shows: most interest-free instalments, else most instalments."
+          },
+          "interest_free_installments": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "max_installments": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "min_installment_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "monthly_interest_bp": {
+            "description": "Basis points a month: 199 is 1,99 %.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/InstallmentOption"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "max_installments",
+          "interest_free_installments",
+          "monthly_interest_bp",
+          "min_installment_amount",
+          "options",
+          "best"
+        ],
+        "type": "object"
+      },
       "Intent": {
         "additionalProperties": false,
         "properties": {
@@ -2015,6 +2220,27 @@
           "available",
           "issues",
           "added_at"
+        ],
+        "type": "object"
+      },
+      "ListNoticesOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecoveryNotice"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "next_cursor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items"
         ],
         "type": "object"
       },
@@ -2853,6 +3079,54 @@
         ],
         "type": "object"
       },
+      "ProgrammeTerms": {
+        "additionalProperties": false,
+        "properties": {
+          "attribution": {
+            "enum": [
+              "first_touch",
+              "last_touch"
+            ],
+            "type": "string"
+          },
+          "cap_amount": {
+            "format": "int64",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "hold_days": {
+            "format": "int64",
+            "maximum": 120,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 3,
+            "type": "string"
+          },
+          "rate_basis_points": {
+            "format": "int64",
+            "maximum": 5000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "window_days": {
+            "format": "int64",
+            "maximum": 365,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "rate_basis_points",
+          "window_days",
+          "attribution",
+          "hold_days"
+        ],
+        "type": "object"
+      },
       "ProgrammesOutputBody": {
         "additionalProperties": false,
         "properties": {
@@ -3372,6 +3646,173 @@
         ],
         "type": "object"
       },
+      "RecoveryMetrics": {
+        "additionalProperties": false,
+        "properties": {
+          "by_email": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "by_whatsapp": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "notified": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "recovered": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "recovery_rate": {
+            "description": "Recovered over notified, 0 to 1.",
+            "format": "double",
+            "type": "number"
+          },
+          "skipped": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "store_id",
+          "total",
+          "notified",
+          "skipped",
+          "recovered",
+          "by_email",
+          "by_whatsapp",
+          "recovery_rate"
+        ],
+        "type": "object"
+      },
+      "RecoveryNotice": {
+        "additionalProperties": false,
+        "properties": {
+          "cart_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "coupon_code": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "email_sent": {
+            "type": "boolean"
+          },
+          "reason": {
+            "description": "Why nothing went: no_contact, no_consent, no_channel or the error.",
+            "type": "string"
+          },
+          "recovered_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "sent",
+              "skipped",
+              "recovered"
+            ],
+            "type": "string"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "whatsapp_sent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cart_id",
+          "store_id",
+          "status",
+          "email_sent",
+          "whatsapp_sent",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "RecoverySettings": {
+        "additionalProperties": false,
+        "properties": {
+          "coupon_code": {
+            "description": "A promotion code offered in the notice. Empty offers none.",
+            "maxLength": 64,
+            "type": "string"
+          },
+          "delay_minutes": {
+            "description": "Minutes after the cart is abandoned before the notice goes.",
+            "format": "int64",
+            "maximum": 10080,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "enabled": {
+            "description": "Whether abandoned carts are noticed.",
+            "type": "boolean"
+          },
+          "send_email": {
+            "type": "boolean"
+          },
+          "send_whatsapp": {
+            "type": "boolean"
+          },
+          "storefront_url": {
+            "description": "The storefront address the resume link starts with.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "version": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "enabled",
+          "delay_minutes",
+          "send_email",
+          "send_whatsapp",
+          "storefront_url",
+          "version"
+        ],
+        "type": "object"
+      },
+      "ReferralsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AffiliateReferralEntry"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
       "RejectInputBody": {
         "additionalProperties": false,
         "properties": {
@@ -3599,6 +4040,102 @@
         ],
         "type": "object"
       },
+      "SellerReputation": {
+        "additionalProperties": false,
+        "properties": {
+          "cancel_rate_bp": {
+            "description": "Basis points of orders: 250 is 2.5 %.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "cancelled": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "chargeback_rate_bp": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "chargebacks": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "late": {
+            "description": "Placed orders that left more than two days after they were made, or have not left yet.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "late_rate_bp": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "level": {
+            "description": "The badge: new until the store has five orders in the window.",
+            "enum": [
+              "excellent",
+              "good",
+              "regular",
+              "poor",
+              "new"
+            ],
+            "type": "string"
+          },
+          "orders": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "rating_hundredths": {
+            "description": "Their average in hundredths: 450 is 4.5. Zero without reviews.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "return_rate_bp": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "returns": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "reviews": {
+            "description": "Published reviews of the store's products, all time.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "score": {
+            "format": "int64",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "window_days": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "store_id",
+          "score",
+          "level",
+          "window_days",
+          "orders",
+          "cancelled",
+          "late",
+          "returns",
+          "chargebacks",
+          "cancel_rate_bp",
+          "late_rate_bp",
+          "return_rate_bp",
+          "chargeback_rate_bp",
+          "reviews",
+          "rating_hundredths"
+        ],
+        "type": "object"
+      },
       "SetInputBody": {
         "additionalProperties": false,
         "properties": {
@@ -3627,6 +4164,42 @@
         },
         "required": [
           "quantity"
+        ],
+        "type": "object"
+      },
+      "SetSettingsInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "coupon_code": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "delay_minutes": {
+            "format": "int64",
+            "maximum": 10080,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "send_email": {
+            "type": "boolean"
+          },
+          "send_whatsapp": {
+            "type": "boolean"
+          },
+          "storefront_url": {
+            "maxLength": 500,
+            "type": "string"
+          }
+        },
+        "required": [
+          "enabled",
+          "delay_minutes",
+          "send_email",
+          "send_whatsapp",
+          "storefront_url"
         ],
         "type": "object"
       },
@@ -3825,6 +4398,34 @@
         ],
         "type": "object"
       },
+      "StorefrontInstallment": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Each instalment, minor units.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "interest_free": {
+            "type": "boolean"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count",
+          "amount",
+          "total",
+          "interest_free"
+        ],
+        "type": "object"
+      },
       "StorefrontItemInputBody": {
         "additionalProperties": false,
         "properties": {
@@ -3984,6 +4585,58 @@
         ],
         "type": "object"
       },
+      "StorefrontReputation": {
+        "additionalProperties": false,
+        "properties": {
+          "cancel_rate_bp": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "late_rate_bp": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "level": {
+            "enum": [
+              "excellent",
+              "good",
+              "regular",
+              "poor",
+              "new"
+            ],
+            "type": "string"
+          },
+          "orders": {
+            "description": "Orders in the last 90 days.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "rating_hundredths": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "reviews": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "score": {
+            "format": "int64",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "score",
+          "level",
+          "orders",
+          "cancel_rate_bp",
+          "late_rate_bp",
+          "reviews",
+          "rating_hundredths"
+        ],
+        "type": "object"
+      },
       "StorefrontShop": {
         "additionalProperties": false,
         "properties": {
@@ -4060,6 +4713,9 @@
           "id": {
             "format": "uuid",
             "type": "string"
+          },
+          "installment": {
+            "$ref": "#/components/schemas/StorefrontInstallment"
           },
           "sku": {
             "type": "string"
@@ -4979,6 +5635,75 @@
         "x-sellvex-replica-max-lag-ms": 5000
       }
     },
+    "/v1/public/storefront-appearance": {
+      "get": {
+        "description": "The platform default look overlaid with the store's own, as in effect now: scheduled versions start by themselves. Send If-None-Match with the last ETag to receive 304. Cache-Control never outlives the next scheduled change.",
+        "operationId": "brand.publicStorefrontAppearance.get",
+        "parameters": [
+          {
+            "description": "Store id; empty reads the platform default alone.",
+            "explode": false,
+            "in": "query",
+            "name": "store",
+            "schema": {
+              "description": "Store id; empty reads the platform default alone.",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-None-Match",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveStorefrontAppearance"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "The look a storefront shows now",
+        "tags": [
+          "brand"
+        ],
+        "x-sellvex-cache-policy": "shared",
+        "x-sellvex-latency-budget-p99-ms": 50,
+        "x-sellvex-max-database-queries": 1,
+        "x-sellvex-performance-class": "public-read",
+        "x-sellvex-replica-allowed": true,
+        "x-sellvex-replica-max-lag-ms": 5000
+      }
+    },
     "/v1/storefronts": {
       "get": {
         "description": "Every shop open to buyers, newest first, for a visitor with no credential. A shop that is provisioning, paused by its merchant or suspended by the platform is absent: sending a buyer to one would show them a shop that refuses the first thing they try.",
@@ -5603,6 +6328,68 @@
         "x-sellvex-replica-max-lag-ms": 5000
       }
     },
+    "/v1/storefronts/{store_id}/installments": {
+      "get": {
+        "description": "What an amount splits into under the store's installment policy: interest-free rows, then the price table. Payment is manual for now; the table is what the gateway will charge when there is one.",
+        "operationId": "storefront.installments.quote",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Price to split, minor units.",
+            "explode": false,
+            "in": "query",
+            "name": "amount",
+            "required": true,
+            "schema": {
+              "description": "Price to split, minor units.",
+              "format": "int64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstallmentQuote"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Installment table of a shop",
+        "tags": [
+          "storefront"
+        ],
+        "x-sellvex-cache-policy": "shared",
+        "x-sellvex-latency-budget-p99-ms": 50,
+        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-performance-class": "public-read",
+        "x-sellvex-replica-allowed": true,
+        "x-sellvex-replica-max-lag-ms": 5000
+      }
+    },
     "/v1/storefronts/{store_id}/products": {
       "get": {
         "description": "The published catalogue of one store, for a buyer with no credential. Only published products appear: a draft is the seller's working copy and has never been offered to anybody.",
@@ -5787,6 +6574,200 @@
         "x-sellvex-replica-max-lag-ms": 5000
       }
     },
+    "/v1/storefronts/{store_id}/reputation": {
+      "get": {
+        "description": "The seller's score and badge, for the store page and beside each product: how often it cancels and ships late, and what its buyers rated it.",
+        "operationId": "storefront.reputation.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorefrontReputation"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Reputation of a shop",
+        "tags": [
+          "storefront"
+        ],
+        "x-sellvex-cache-policy": "shared",
+        "x-sellvex-latency-budget-p99-ms": 50,
+        "x-sellvex-max-database-queries": 6,
+        "x-sellvex-performance-class": "public-read",
+        "x-sellvex-replica-allowed": true,
+        "x-sellvex-replica-max-lag-ms": 5000
+      }
+    },
+    "/v1/stores/{store_id}/affiliate-codes/{code}/active": {
+      "put": {
+        "description": "A code turned off records no new referral.",
+        "operationId": "affiliates.programmes.setCodeActive",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "maxLength": 32,
+              "minLength": 4,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActiveBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Turn a referral code off or back on",
+        "tags": [
+          "affiliates"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "affiliates.programmes.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
     "/v1/stores/{store_id}/affiliate-commissions": {
       "get": {
         "description": "What the store's programmes owe, newest first: pending while held, approved once theirs, cancelled or reversed when the sale came back.",
@@ -5907,7 +6888,249 @@
         "x-sellvex-scope": "store"
       }
     },
+    "/v1/stores/{store_id}/affiliate-members/{member_id}": {
+      "delete": {
+        "description": "Their codes stop crediting; what they earned stays in the statement. Enrolling the same account again brings them back.",
+        "operationId": "affiliates.programmes.removeMember",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "member_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove an affiliate",
+        "tags": [
+          "affiliates"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "affiliates.programmes.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
     "/v1/stores/{store_id}/affiliate-members/{member_id}/codes": {
+      "get": {
+        "description": "Newest first, disabled ones included.",
+        "operationId": "affiliates.programmes.codes",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "member_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List an affiliate's codes",
+        "tags": [
+          "affiliates"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "affiliates.programmes.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      },
       "post": {
         "description": "A code the affiliate shares as a link (?ref=CODE) or a coupon. Codes are unique across the platform and case-insensitive.",
         "operationId": "affiliates.programmes.addCode",
@@ -6409,6 +7632,308 @@
         "x-sellvex-scope": "store"
       }
     },
+    "/v1/stores/{store_id}/affiliate-programmes/{programme_id}": {
+      "put": {
+        "description": "Name, rate, cap, window, attribution and hold. The kind does not change. Applies to sales credited from now on.",
+        "operationId": "affiliates.programmes.update",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "programme_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProgrammeTerms"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AffiliateProgramme"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Edit an affiliate programme's terms",
+        "tags": [
+          "affiliates"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "affiliates.programmes.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/affiliate-programmes/{programme_id}/active": {
+      "put": {
+        "description": "Paused, the programme credits no new sale; what was credited stays.",
+        "operationId": "affiliates.programmes.setActive",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "programme_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActiveBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AffiliateProgramme"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Pause or resume an affiliate programme",
+        "tags": [
+          "affiliates"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "affiliates.programmes.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
     "/v1/stores/{store_id}/affiliate-programmes/{programme_id}/members": {
       "get": {
         "description": "The affiliates enrolled in one of the store's programmes, newest first.",
@@ -6664,6 +8189,116 @@
         "x-sellvex-max-database-queries": 4,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "affiliates.programmes.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/affiliate-programmes/{programme_id}/referrals": {
+      "get": {
+        "description": "Carts that arrived by one of its codes and, for seller_referral, merchants brought to the platform. Newest first, up to 500.",
+        "operationId": "affiliates.programmes.referrals",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "programme_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferralsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List a programme's referrals",
+        "tags": [
+          "affiliates"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "affiliates.programmes.read",
         "x-sellvex-replica-allowed": false,
         "x-sellvex-scope": "store"
       }
@@ -7141,6 +8776,493 @@
         "x-sellvex-max-database-queries": 16,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "assist.content.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/cart-recovery/metrics": {
+      "get": {
+        "operationId": "carts.recoveryMetrics.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The period, in days back from now. 30 when absent.",
+            "explode": false,
+            "in": "query",
+            "name": "days",
+            "schema": {
+              "description": "The period, in days back from now. 30 when absent.",
+              "format": "int64",
+              "maximum": 365,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecoveryMetrics"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Count the store's abandoned-cart notices",
+        "tags": [
+          "carts"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 1,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "carts.recovery.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/cart-recovery/notices": {
+      "get": {
+        "description": "Newest first: what was sent, what was skipped and why, and what was bought after.",
+        "operationId": "carts.recoveryNotices.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "enum": [
+                "sent",
+                "skipped",
+                "recovered"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "maxLength": 512,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListNoticesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List abandoned-cart notices",
+        "tags": [
+          "carts"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 1,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "carts.recovery.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/cart-recovery/settings": {
+      "get": {
+        "operationId": "carts.recoverySettings.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecoverySettings"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read the abandoned-cart recovery settings",
+        "tags": [
+          "carts"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 1,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "carts.recovery.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      },
+      "put": {
+        "description": "Whether abandoned carts are noticed, how long after, by e-mail and/or WhatsApp, with which coupon, and the storefront address of the resume link. A notice is a commercial message: it only goes to a buyer who consented with this store (DEC-PRIV-003).",
+        "operationId": "carts.recoverySettings.set",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetSettingsInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecoverySettings"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Set the abandoned-cart recovery settings",
+        "tags": [
+          "carts"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "carts.recovery.write",
         "x-sellvex-replica-allowed": false,
         "x-sellvex-scope": "store"
       }
@@ -14744,6 +16866,107 @@
         "x-sellvex-max-database-queries": 6,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "reviews.questions.moderate",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/reputation": {
+      "get": {
+        "description": "The store's score from 0 to 100 and its badge, with what made them: cancellations, late dispatches, returns and chargebacks in the last 90 days, and the published rating of its products.",
+        "operationId": "reviews.reputation.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SellerReputation"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Store reputation",
+        "tags": [
+          "reviews"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "reviews.reviews.read",
         "x-sellvex-replica-allowed": false,
         "x-sellvex-scope": "store"
       }

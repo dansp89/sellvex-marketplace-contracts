@@ -110,6 +110,24 @@
         ],
         "type": "object"
       },
+      "BreakdownOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MetricsBreakdownRow"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
       "CancelInputBody": {
         "additionalProperties": false,
         "properties": {
@@ -323,6 +341,38 @@
         ],
         "type": "object"
       },
+      "CollectInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/MetricsCollectEvent"
+            },
+            "maxItems": 50,
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "events"
+        ],
+        "type": "object"
+      },
+      "CollectOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "accepted"
+        ],
+        "type": "object"
+      },
       "CommissionsDay": {
         "additionalProperties": false,
         "properties": {
@@ -366,6 +416,24 @@
           "items": {
             "items": {
               "$ref": "#/components/schemas/CommissionsDay"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "ConversationsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OrderConversationSummary"
             },
             "type": [
               "array",
@@ -622,6 +690,49 @@
           "visibility",
           "regime_id",
           "status"
+        ],
+        "type": "object"
+      },
+      "CourierRating": {
+        "additionalProperties": false,
+        "properties": {
+          "comment": {
+            "type": "string"
+          },
+          "courier_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "rating": {
+            "format": "int64",
+            "maximum": 5,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "seller_order_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "task_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "task_id",
+          "store_id",
+          "seller_order_id",
+          "courier_id",
+          "rating",
+          "created_at"
         ],
         "type": "object"
       },
@@ -1204,6 +1315,175 @@
         ],
         "type": "object"
       },
+      "Dispute": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "decided_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "decided_by": {
+            "type": "string"
+          },
+          "decision_note": {
+            "type": "string"
+          },
+          "held_amount": {
+            "description": "What the dispute holds of the store's share while in progress, in minor units; the most a decision gives back.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "history": {
+            "description": "Present when reading a single dispute.",
+            "items": {
+              "$ref": "#/components/schemas/DisputeTransition"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "opened_by": {
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "buyer",
+              "seller"
+            ],
+            "type": "string"
+          },
+          "overdue": {
+            "description": "The store let the deadline pass without answering.",
+            "type": "boolean"
+          },
+          "payment_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "refund_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "refund_ref": {
+            "description": "The provider's reference, or manual when the store refunds by hand.",
+            "type": "string"
+          },
+          "responded_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "response_due_at": {
+            "description": "Until when the store answers; after it the buyer may take the dispute to the platform.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "return_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "seller_order_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "seller_response": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "answered",
+              "under_review",
+              "resolved",
+              "cancelled"
+            ],
+            "type": "string"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "store_id",
+          "seller_order_id",
+          "currency",
+          "held_amount",
+          "reason",
+          "status",
+          "opened_by",
+          "response_due_at",
+          "overdue",
+          "refund_amount",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "DisputeTransition": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to",
+          "actor_id",
+          "occurred_at"
+        ],
+        "type": "object"
+      },
+      "DisputesOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Dispute"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
       "DownloadOutputBody": {
         "additionalProperties": false,
         "properties": {
@@ -1223,6 +1503,37 @@
           "url",
           "expires_in",
           "job_id"
+        ],
+        "type": "object"
+      },
+      "EscalateInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "note": {
+            "maxLength": 1000,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "EventsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MetricsEvent"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "next_cursor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items"
         ],
         "type": "object"
       },
@@ -1426,6 +1737,111 @@
         },
         "required": [
           "status"
+        ],
+        "type": "object"
+      },
+      "HoldsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "held": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PayoutDisputeHold"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "held"
+        ],
+        "type": "object"
+      },
+      "InstallmentOption": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Each instalment, minor units.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "count": {
+            "description": "How many instalments.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "interest_free": {
+            "type": "boolean"
+          },
+          "total": {
+            "description": "What the buyer pays in all: amount times count.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "count",
+          "amount",
+          "total",
+          "interest_free"
+        ],
+        "type": "object"
+      },
+      "InstallmentQuote": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "best": {
+            "$ref": "#/components/schemas/InstallmentOption",
+            "description": "The row a product card shows: most interest-free instalments, else most instalments."
+          },
+          "interest_free_installments": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "max_installments": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "min_installment_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "monthly_interest_bp": {
+            "description": "Basis points a month: 199 is 1,99 %.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/InstallmentOption"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "max_installments",
+          "interest_free_installments",
+          "monthly_interest_bp",
+          "min_installment_amount",
+          "options",
+          "best"
         ],
         "type": "object"
       },
@@ -1694,6 +2110,29 @@
         ],
         "type": "object"
       },
+      "LiveOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MetricsLiveVisitor"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "visitors": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "visitors",
+          "items"
+        ],
+        "type": "object"
+      },
       "LivenessOutputBody": {
         "additionalProperties": false,
         "properties": {
@@ -1829,6 +2268,734 @@
         },
         "type": "object"
       },
+      "MessageBody": {
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "description": "Phone numbers, e-mail addresses and links are held for the platform instead of delivered.",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "MetricsBreakdownRow": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "purchase_value": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "purchases": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "visitors": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "events",
+          "visitors",
+          "purchases",
+          "purchase_value"
+        ],
+        "type": "object"
+      },
+      "MetricsCollectEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "category_id": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "channel": {
+            "description": "web, app, admin, seller... Defaults to web.",
+            "maxLength": 32,
+            "type": "string"
+          },
+          "currency": {
+            "maxLength": 3,
+            "type": "string"
+          },
+          "label": {
+            "description": "Human name of what the event is about (product title, button text).",
+            "maxLength": 512,
+            "type": "string"
+          },
+          "language": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "local_time": {
+            "description": "The visitor's clock, as the client formats it.",
+            "maxLength": 64,
+            "type": "string"
+          },
+          "occurred_at": {
+            "description": "When the client saw it; a value more than a day off is replaced by the arrival time.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "product_id": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "props": {
+            "description": "Anything else, up to 8 KiB of JSON."
+          },
+          "referrer": {
+            "maxLength": 2048,
+            "type": "string"
+          },
+          "screen": {
+            "maxLength": 32,
+            "type": "string"
+          },
+          "search_query": {
+            "maxLength": 512,
+            "type": "string"
+          },
+          "session_id": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "store_id": {
+            "description": "The shop the event happened in; absent for a page of no shop.",
+            "type": "string"
+          },
+          "timezone": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "type": {
+            "description": "page_view, product_view, search, add_to_cart, remove_from_cart, checkout_start, purchase, click, signup, login, or any other lowercase name.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 2048,
+            "type": "string"
+          },
+          "value_amount": {
+            "description": "Minor units, for add_to_cart and purchase.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "viewport": {
+            "maxLength": 32,
+            "type": "string"
+          },
+          "visitor_id": {
+            "description": "First-party id the client keeps across visits.",
+            "maxLength": 128,
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "MetricsEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "bot": {
+            "type": "boolean"
+          },
+          "browser": {
+            "type": "string"
+          },
+          "browser_version": {
+            "type": "string"
+          },
+          "category_id": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "device_model": {
+            "type": "string"
+          },
+          "device_type": {
+            "type": "string"
+          },
+          "device_vendor": {
+            "type": "string"
+          },
+          "headers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "id": {
+            "type": "string"
+          },
+          "ip": {
+            "type": "string"
+          },
+          "isp": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "local_time": {
+            "type": "string"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "os": {
+            "type": "string"
+          },
+          "os_version": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "product_id": {
+            "type": "string"
+          },
+          "props": {},
+          "received_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "referrer": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "screen": {
+            "type": "string"
+          },
+          "search_query": {
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "store_id": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "user_agent": {
+            "type": "string"
+          },
+          "utm_campaign": {
+            "type": "string"
+          },
+          "utm_medium": {
+            "type": "string"
+          },
+          "utm_source": {
+            "type": "string"
+          },
+          "value_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "viewport": {
+            "type": "string"
+          },
+          "visitor_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "occurred_at",
+          "received_at",
+          "type",
+          "visitor_id",
+          "session_id",
+          "channel",
+          "url",
+          "path",
+          "referrer",
+          "source",
+          "utm_source",
+          "utm_medium",
+          "utm_campaign",
+          "product_id",
+          "category_id",
+          "label",
+          "search_query",
+          "value_amount",
+          "currency",
+          "ip",
+          "user_agent",
+          "browser",
+          "browser_version",
+          "os",
+          "os_version",
+          "device_type",
+          "device_vendor",
+          "device_model",
+          "bot",
+          "country",
+          "region",
+          "city",
+          "isp",
+          "timezone",
+          "local_time",
+          "language",
+          "screen",
+          "viewport",
+          "headers"
+        ],
+        "type": "object"
+      },
+      "MetricsLiveVisitor": {
+        "additionalProperties": false,
+        "properties": {
+          "browser": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "device_type": {
+            "type": "string"
+          },
+          "event_type": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "os": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "store_id": {
+            "type": "string"
+          },
+          "visitor_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "visitor_id",
+          "session_id",
+          "occurred_at",
+          "event_type",
+          "path",
+          "label",
+          "city",
+          "region",
+          "country",
+          "device_type",
+          "browser",
+          "os"
+        ],
+        "type": "object"
+      },
+      "MetricsOperations": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "commission_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "payments_authorized": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "payments_failed": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "payments_refunded": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "refunded_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "returns_refunded": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "returns_requested": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "shipments_created": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "shipments_delivered": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "shipments_created",
+          "shipments_delivered",
+          "payments_authorized",
+          "payments_failed",
+          "captured_amount",
+          "payments_refunded",
+          "refunded_amount",
+          "returns_requested",
+          "returns_refunded",
+          "commission_amount"
+        ],
+        "type": "object"
+      },
+      "MetricsPeriod": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "operations": {
+            "$ref": "#/components/schemas/MetricsOperations"
+          },
+          "sales": {
+            "items": {
+              "$ref": "#/components/schemas/MetricsSales"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "to": {
+            "type": "string"
+          },
+          "traffic": {
+            "$ref": "#/components/schemas/MetricsTraffic"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "traffic",
+          "sales",
+          "operations"
+        ],
+        "type": "object"
+      },
+      "MetricsPlace": {
+        "additionalProperties": false,
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "events": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "latitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "format": "double",
+            "type": "number"
+          },
+          "region": {
+            "type": "string"
+          },
+          "visitors": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "country",
+          "region",
+          "city",
+          "latitude",
+          "longitude",
+          "events",
+          "visitors"
+        ],
+        "type": "object"
+      },
+      "MetricsSales": {
+        "additionalProperties": false,
+        "properties": {
+          "average_order": {
+            "description": "net_amount / orders_placed.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "discount_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "net_amount": {
+            "description": "GMV net of discounts, minor units.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "orders_cancelled": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "orders_placed": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "currency",
+          "orders_placed",
+          "orders_cancelled",
+          "net_amount",
+          "discount_amount",
+          "average_order"
+        ],
+        "type": "object"
+      },
+      "MetricsSalesDay": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          },
+          "net_amount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "orders_cancelled": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "orders_placed": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "day",
+          "currency",
+          "orders_placed",
+          "orders_cancelled",
+          "net_amount"
+        ],
+        "type": "object"
+      },
+      "MetricsTraffic": {
+        "additionalProperties": false,
+        "properties": {
+          "add_to_carts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "checkout_starts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "clicks": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "events": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "page_views": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "product_views": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "purchase_value": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "purchases": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "searches": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "sessions": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "sessions_add_to_cart": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "sessions_checkout_start": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "sessions_product_view": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "sessions_purchase": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "visitors": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "events",
+          "visitors",
+          "sessions",
+          "page_views",
+          "product_views",
+          "searches",
+          "add_to_carts",
+          "checkout_starts",
+          "purchases",
+          "clicks",
+          "purchase_value",
+          "sessions_product_view",
+          "sessions_add_to_cart",
+          "sessions_checkout_start",
+          "sessions_purchase"
+        ],
+        "type": "object"
+      },
+      "MetricsTrafficDay": {
+        "additionalProperties": false,
+        "properties": {
+          "day": {
+            "type": "string"
+          },
+          "events": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "page_views": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "purchase_value": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "purchases": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "sessions": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "visitors": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "day",
+          "events",
+          "visitors",
+          "sessions",
+          "page_views",
+          "purchases",
+          "purchase_value"
+        ],
+        "type": "object"
+      },
       "MyPurchasesOutputBody": {
         "additionalProperties": false,
         "properties": {
@@ -1913,6 +3080,36 @@
         },
         "required": [
           "items"
+        ],
+        "type": "object"
+      },
+      "OpenDisputeInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "What is claimed, in minor units; omitted or zero claims the whole order.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "type": "string"
+          },
+          "return_id": {
+            "description": "The return request this dispute follows, when there is one.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "seller_order_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seller_order_id",
+          "reason"
         ],
         "type": "object"
       },
@@ -2005,6 +3202,63 @@
         ],
         "type": "object"
       },
+      "OrderConversation": {
+        "additionalProperties": false,
+        "properties": {
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/OrderMessage"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "seller_order_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seller_order_id",
+          "store_id",
+          "messages"
+        ],
+        "type": "object"
+      },
+      "OrderConversationSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "last_message_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "seller_order_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "unread": {
+            "description": "The buyer's messages the store has not read.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seller_order_id",
+          "last_message_at",
+          "unread",
+          "total"
+        ],
+        "type": "object"
+      },
       "OrderFulfillment": {
         "additionalProperties": false,
         "properties": {
@@ -2042,6 +3296,109 @@
           "seller_order_id",
           "status",
           "history"
+        ],
+        "type": "object"
+      },
+      "OrderMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "author": {
+            "enum": [
+              "buyer",
+              "store",
+              "platform"
+            ],
+            "type": "string"
+          },
+          "blocked_reason": {
+            "enum": [
+              "phone",
+              "link",
+              "email"
+            ],
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "moderated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "moderated_by": {
+            "type": "string"
+          },
+          "seller_order_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "description": "blocked: held by the moderation, seen only by its author and the platform.",
+            "enum": [
+              "visible",
+              "blocked",
+              "hidden"
+            ],
+            "type": "string"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "seller_order_id",
+          "store_id",
+          "author",
+          "body",
+          "status",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "OverviewOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "current": {
+            "$ref": "#/components/schemas/MetricsPeriod"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/MetricsTrafficDay"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "previous": {
+            "$ref": "#/components/schemas/MetricsPeriod",
+            "description": "The period of the same length just before."
+          },
+          "sales_days": {
+            "items": {
+              "$ref": "#/components/schemas/MetricsSalesDay"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "current",
+          "previous",
+          "days",
+          "sales_days"
         ],
         "type": "object"
       },
@@ -2181,6 +3538,76 @@
           "created_at",
           "updated_at",
           "operations"
+        ],
+        "type": "object"
+      },
+      "PayoutDisputeHold": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "What is held, in minor units.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "dispute_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "ended_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "held_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "refund_amount": {
+            "description": "What went back to the buyer when the dispute ended for them.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "seller_order_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "held",
+              "released",
+              "refunded"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "dispute_id",
+          "seller_order_id",
+          "currency",
+          "amount",
+          "status",
+          "refund_amount",
+          "held_at"
+        ],
+        "type": "object"
+      },
+      "PlacesOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MetricsPlace"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
         ],
         "type": "object"
       },
@@ -2472,6 +3899,25 @@
         ],
         "type": "object"
       },
+      "RateCourierInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "comment": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "rating": {
+            "format": "int64",
+            "maximum": 5,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rating"
+        ],
+        "type": "object"
+      },
       "ReadinessBody": {
         "additionalProperties": false,
         "properties": {
@@ -2646,6 +4092,24 @@
         },
         "required": [
           "amount"
+        ],
+        "type": "object"
+      },
+      "RespondInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "accept": {
+            "description": "true refunds the whole held amount and resolves the dispute for the buyer.",
+            "type": "boolean"
+          },
+          "response": {
+            "maxLength": 2000,
+            "minLength": 3,
+            "type": "string"
+          }
+        },
+        "required": [
+          "response"
         ],
         "type": "object"
       },
@@ -3885,6 +5349,19 @@
         ],
         "type": "object"
       },
+      "UnreadOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "unread": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "unread"
+        ],
+        "type": "object"
+      },
       "VolumeCustody": {
         "additionalProperties": false,
         "properties": {
@@ -4055,6 +5532,53 @@
         "tags": [
           "health"
         ]
+      }
+    },
+    "/v1/metrics/events": {
+      "post": {
+        "description": "First-party collection (Marco Civil art. 15 access log): a batch of up to 50 events from a shop, app or panel. The server adds the origin address, every request header except credentials (cookie, authorization), the parsed user agent (browser, OS, device and their versions) and the place of the address the edge resolved. At most 600 events a minute from one origin (429 reporting.collect_rate_limited).",
+        "operationId": "reporting.events.collect",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectOutputBody"
+                }
+              }
+            },
+            "description": "Accepted"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Record what a visitor did",
+        "tags": [
+          "reporting"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 1,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-replica-allowed": false
       }
     },
     "/v1/my-purchases": {
@@ -4250,6 +5774,574 @@
         "x-sellvex-cache-policy": "private",
         "x-sellvex-latency-budget-p99-ms": 150,
         "x-sellvex-max-database-queries": 8,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "orders.purchases.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "platform"
+      }
+    },
+    "/v1/my-purchases/{order_id}/courier-rating": {
+      "get": {
+        "description": "The rating the buyer gave the courier of one of their orders; 404 while there is none.",
+        "operationId": "dispatch.myCourierRatings.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourierRating"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read my rating of the courier",
+        "tags": [
+          "dispatch"
+        ],
+        "x-sellvex-actor-types": [
+          "customer"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 8,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "dispatch.mine.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "platform"
+      },
+      "post": {
+        "description": "One to five stars and an optional comment for the courier who delivered one of the buyer's orders. Only after the proof of delivery, and once per delivery. Another buyer's order answers 404.",
+        "operationId": "dispatch.myCourierRatings.submit",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RateCourierInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourierRating"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Rate the courier of my delivery",
+        "tags": [
+          "dispatch"
+        ],
+        "x-sellvex-actor-types": [
+          "customer"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 8,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "dispatch.mine.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "platform"
+      }
+    },
+    "/v1/my-purchases/{order_id}/messages": {
+      "get": {
+        "description": "The messages the buyer and the store wrote about one of the buyer's orders, oldest first, and the buyer's own held ones. Reading marks the store's messages read. Another buyer's order answers 404.",
+        "operationId": "orders.myMessages.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderConversation"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read the conversation of my purchase",
+        "tags": [
+          "orders"
+        ],
+        "x-sellvex-actor-types": [
+          "customer"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "orders.purchases.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "platform"
+      },
+      "post": {
+        "description": "The buyer writes to the store in the conversation of one of its orders. A message with a phone number, an e-mail or a link is held (status blocked) for the platform; the store does not see it.",
+        "operationId": "orders.myMessages.post",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderMessage"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Write to the store about my purchase",
+        "tags": [
+          "orders"
+        ],
+        "x-sellvex-actor-types": [
+          "customer"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 8,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "orders.conversation.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "platform"
+      }
+    },
+    "/v1/my-purchases/{order_id}/messages/unread": {
+      "get": {
+        "description": "How many of the store's messages in one of the buyer's orders the buyer has not read. Another buyer's order answers 404.",
+        "operationId": "orders.myMessages.unread",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnreadOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Count the store's messages I have not read",
+        "tags": [
+          "orders"
+        ],
+        "x-sellvex-actor-types": [
+          "customer"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "orders.purchases.read",
         "x-sellvex-replica-allowed": false,
@@ -7435,6 +9527,394 @@
         "x-sellvex-scope": "store"
       }
     },
+    "/v1/stores/{store_id}/disputes": {
+      "get": {
+        "description": "Disputes over the store's orders, newest first, optionally in one state.",
+        "operationId": "returns.disputes.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "enum": [
+                "open",
+                "answered",
+                "under_review",
+                "resolved",
+                "cancelled"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the store's disputes",
+        "tags": [
+          "returns"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "returns.disputes.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/disputes/{dispute_id}": {
+      "get": {
+        "description": "One dispute of the store with its history. Another store's answers 404.",
+        "operationId": "returns.disputes.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dispute"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read a dispute",
+        "tags": [
+          "returns"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "returns.disputes.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/disputes/{dispute_id}/respond": {
+      "post": {
+        "description": "The store answers the buyer. Accepting refunds the whole held amount through the order's payment, or records it for a refund by hand when there is none, and resolves the dispute for the buyer.",
+        "operationId": "returns.disputes.respond",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RespondInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dispute"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Answer a dispute",
+        "tags": [
+          "returns"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 12,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "returns.disputes.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
     "/v1/stores/{store_id}/fiscal-documents": {
       "get": {
         "description": "Every document the sales of this store owe, issued or not. A document that could not be issued is here with the reason, because a fiscal obligation nobody can see is one nobody acts on.",
@@ -7754,6 +10234,1462 @@
         "x-sellvex-max-database-queries": 3,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "payments.payments.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/metrics/breakdown": {
+      "get": {
+        "operationId": "reporting.storeMetrics.breakdown",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "First day (YYYY-MM-DD, UTC), inclusive. Default: 29 days before to.",
+            "explode": false,
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "description": "First day (YYYY-MM-DD, UTC), inclusive. Default: 29 days before to.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Last day (YYYY-MM-DD, UTC), inclusive. Default: today.",
+            "explode": false,
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "description": "Last day (YYYY-MM-DD, UTC), inclusive. Default: today.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "channel",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "category_id",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "description": "event_type, browser, browser_version, os, os_version, device_type, device_model, country, region, city, isp, timezone, language, channel, source, referrer, utm_source, utm_campaign, path, product_id, category_id, search_query, store_id, screen.",
+            "explode": false,
+            "in": "query",
+            "name": "dimension",
+            "required": true,
+            "schema": {
+              "description": "event_type, browser, browser_version, os, os_version, device_type, device_model, country, region, city, isp, timezone, language, channel, source, referrer, utm_source, utm_campaign, path, product_id, category_id, search_query, store_id, screen.",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Count only this kind of event.",
+            "explode": false,
+            "in": "query",
+            "name": "event_type",
+            "schema": {
+              "description": "Count only this kind of event.",
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 50,
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BreakdownOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "My store's traffic by one dimension",
+        "tags": [
+          "reporting"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "reporting.reports.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/metrics/events": {
+      "get": {
+        "operationId": "reporting.storeMetrics.events",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "First day (YYYY-MM-DD, UTC), inclusive. Default: 29 days before to.",
+            "explode": false,
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "description": "First day (YYYY-MM-DD, UTC), inclusive. Default: 29 days before to.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Last day (YYYY-MM-DD, UTC), inclusive. Default: today.",
+            "explode": false,
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "description": "Last day (YYYY-MM-DD, UTC), inclusive. Default: today.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "channel",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "category_id",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "visitor_id",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "session_id",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "ip",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "device_type",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "city",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Part of the path, label or user agent.",
+            "explode": false,
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "description": "Part of the path, label or user agent.",
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "description": "next_cursor of the previous page.",
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "description": "next_cursor of the previous page.",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 100,
+              "format": "int64",
+              "maximum": 500,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "My store's raw events",
+        "tags": [
+          "reporting"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "reporting.reports.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/metrics/live": {
+      "get": {
+        "operationId": "reporting.storeMetrics.live",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Who is in my store now",
+        "tags": [
+          "reporting"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "reporting.reports.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/metrics/overview": {
+      "get": {
+        "description": "The same KPIs as the platform's, for this store only.",
+        "operationId": "reporting.storeMetrics.overview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "First day (YYYY-MM-DD, UTC), inclusive. Default: 29 days before to.",
+            "explode": false,
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "description": "First day (YYYY-MM-DD, UTC), inclusive. Default: 29 days before to.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Last day (YYYY-MM-DD, UTC), inclusive. Default: today.",
+            "explode": false,
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "description": "Last day (YYYY-MM-DD, UTC), inclusive. Default: today.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "channel",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "category_id",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "My store's KPIs",
+        "tags": [
+          "reporting"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 10,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "reporting.reports.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/metrics/places": {
+      "get": {
+        "operationId": "reporting.storeMetrics.places",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "First day (YYYY-MM-DD, UTC), inclusive. Default: 29 days before to.",
+            "explode": false,
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "description": "First day (YYYY-MM-DD, UTC), inclusive. Default: 29 days before to.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Last day (YYYY-MM-DD, UTC), inclusive. Default: today.",
+            "explode": false,
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "description": "Last day (YYYY-MM-DD, UTC), inclusive. Default: today.",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "channel",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "category_id",
+            "schema": {
+              "maxLength": 128,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Where my store's visitors are",
+        "tags": [
+          "reporting"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "reporting.reports.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/my-disputes": {
+      "get": {
+        "description": "The disputes over one of the authenticated buyer's orders, newest first.",
+        "operationId": "returns.myDisputes.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "seller_order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DisputesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the disputes of my order",
+        "tags": [
+          "returns"
+        ],
+        "x-sellvex-actor-types": [
+          "customer"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 12,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "returns.mydisputes.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      },
+      "post": {
+        "description": "The authenticated buyer contests one of its orders in this store. The store's share is held until the dispute ends, the store answers within returns.dispute_response_window, and the platform decides. One dispute in progress per order; another buyer's order answers 404.",
+        "operationId": "returns.myDisputes.open",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenDisputeInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dispute"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Open a dispute over my order",
+        "tags": [
+          "returns"
+        ],
+        "x-sellvex-actor-types": [
+          "customer"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 12,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "returns.mydisputes.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/my-disputes/{dispute_id}": {
+      "get": {
+        "description": "One of the authenticated buyer's disputes with its history; another buyer's answers 404.",
+        "operationId": "returns.myDisputes.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dispute"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read my dispute",
+        "tags": [
+          "returns"
+        ],
+        "x-sellvex-actor-types": [
+          "customer"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "returns.mydisputes.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/my-disputes/{dispute_id}/cancel": {
+      "post": {
+        "description": "The buyer withdraws a dispute in progress, which releases what it held. Withdrawing again is a no-op.",
+        "operationId": "returns.myDisputes.cancel",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dispute"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Withdraw my dispute",
+        "tags": [
+          "returns"
+        ],
+        "x-sellvex-actor-types": [
+          "customer"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 12,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "returns.mydisputes.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/my-disputes/{dispute_id}/escalate": {
+      "post": {
+        "description": "After the store answered, or once it let the deadline pass, the buyer asks the platform to decide. Before that it is refused with 409 returns.dispute_response_not_due.",
+        "operationId": "returns.myDisputes.escalate",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "dispute_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EscalateInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dispute"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Take my dispute to the platform",
+        "tags": [
+          "returns"
+        ],
+        "x-sellvex-actor-types": [
+          "customer"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 12,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "returns.mydisputes.write",
         "x-sellvex-replica-allowed": false,
         "x-sellvex-scope": "store"
       }
@@ -8248,6 +12184,118 @@
         "x-sellvex-max-database-queries": 12,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "returns.mine.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/order-conversations": {
+      "get": {
+        "description": "The store's orders that have a conversation, the most recent message first, with how many of the buyer's messages the store has not read.",
+        "operationId": "orders.conversations.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the order conversations of the store",
+        "tags": [
+          "orders"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "orders.messages.read",
         "x-sellvex-replica-allowed": false,
         "x-sellvex-scope": "store"
       }
@@ -8897,6 +12945,268 @@
         "x-sellvex-scope": "store"
       }
     },
+    "/v1/stores/{store_id}/orders/{order_id}/messages": {
+      "get": {
+        "description": "The messages of the order's conversation, oldest first. The store sees what was delivered and its own held messages, and reading marks the buyer's messages read; a platform operator sees every message.",
+        "operationId": "orders.messages.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderConversation"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Read the conversation of an order",
+        "tags": [
+          "orders"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "orders.messages.read",
+        "x-sellvex-reads": [
+          "personal"
+        ],
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      },
+      "post": {
+        "description": "The store answers in the order's conversation; a platform operator writing here writes as the platform. A store message with a phone number, an e-mail or a link is held for the platform.",
+        "operationId": "orders.messages.post",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderMessage"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Write to the buyer of an order",
+        "tags": [
+          "orders"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 8,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "orders.messages.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
     "/v1/stores/{store_id}/payment-providers/credentials": {
       "get": {
         "description": "Which providers this store configured a credential of its own for. Secrets are never returned.",
@@ -9277,6 +13587,120 @@
         "x-sellvex-max-database-queries": 8,
         "x-sellvex-performance-class": "transactional-write",
         "x-sellvex-permission": "payments.credentials.manage",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/payments/installments": {
+      "get": {
+        "description": "The installment table the store's policy gives for an amount: interest-free up to payments.interest_free_installments, then the price table at payments.monthly_interest_bp.",
+        "operationId": "payments.installments.quote",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Price to split, minor units.",
+            "explode": false,
+            "in": "query",
+            "name": "amount",
+            "required": true,
+            "schema": {
+              "description": "Price to split, minor units.",
+              "format": "int64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstallmentQuote"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Quote installments",
+        "tags": [
+          "payments"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "payments.payments.read",
         "x-sellvex-replica-allowed": false,
         "x-sellvex-scope": "store"
       }
@@ -12104,6 +16528,118 @@
         "x-sellvex-cache-policy": "private",
         "x-sellvex-latency-budget-p99-ms": 150,
         "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "payouts.settlements.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/settlements/holds": {
+      "get": {
+        "description": "What disputes hold of the store's share of its orders, newest first, and the sum held now. The ledger moves it between payable_store and dispute_hold; a hold ends released to the store or refunded to the buyer.",
+        "operationId": "payouts.disputeHolds.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HoldsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List repasses held by disputes",
+        "tags": [
+          "payouts"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "payouts.settlements.read",
         "x-sellvex-replica-allowed": false,
