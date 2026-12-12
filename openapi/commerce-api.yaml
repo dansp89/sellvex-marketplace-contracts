@@ -5226,7 +5226,7 @@ paths:
           description: Error
       summary: Read the cards of a marketplace page
       tags:
-        - storefront
+        - marketplace
       x-sellvex-cache-policy: shared
       x-sellvex-latency-budget-p99-ms: 50
       x-sellvex-max-database-queries: 264
