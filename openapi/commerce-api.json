@@ -1425,7 +1425,7 @@
             ]
           },
           "categories": {
-            "description": "Category ids and how many results each.",
+            "description": "Category names (folded) and how many results each.",
             "items": {
               "$ref": "#/components/schemas/BrowseFacetCount"
             },
@@ -3224,6 +3224,45 @@
         },
         "required": [
           "status"
+        ],
+        "type": "object"
+      },
+      "MarketplaceProduct": {
+        "additionalProperties": false,
+        "properties": {
+          "product": {
+            "$ref": "#/components/schemas/StorefrontProduct"
+          },
+          "store_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "store_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id",
+          "store_name",
+          "product"
+        ],
+        "type": "object"
+      },
+      "MarketplaceProductsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MarketplaceProduct"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
         ],
         "type": "object"
       },
@@ -6861,12 +6900,13 @@
             }
           },
           {
-            "description": "Category id (uuid).",
+            "description": "Category name, as the facets return it (folded).",
             "explode": false,
             "in": "query",
             "name": "category",
             "schema": {
-              "description": "Category id (uuid).",
+              "description": "Category name, as the facets return it (folded).",
+              "maxLength": 120,
               "type": "string"
             }
           },
@@ -7122,6 +7162,64 @@
         "x-sellvex-cache-policy": "shared",
         "x-sellvex-latency-budget-p99-ms": 50,
         "x-sellvex-max-database-queries": 1,
+        "x-sellvex-performance-class": "public-read",
+        "x-sellvex-replica-allowed": true,
+        "x-sellvex-replica-max-lag-ms": 5000
+      }
+    },
+    "/v1/marketplace/products": {
+      "get": {
+        "description": "Up to 24 published products of any open stores, as the storefront shows them: price, was-price, stock, rating, pictures and instalments read live. Pairs of a closed store, another cell, or a product not published are absent rather than an error; the answer keeps the order asked.",
+        "operationId": "marketplace.products.list",
+        "parameters": [
+          {
+            "description": "store_id:product_id pairs, as the browse returns them; repeat the parameter.",
+            "explode": true,
+            "in": "query",
+            "name": "item",
+            "schema": {
+              "description": "store_id:product_id pairs, as the browse returns them; repeat the parameter.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 24,
+              "minItems": 1,
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketplaceProductsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Read the cards of a marketplace page",
+        "tags": [
+          "storefront"
+        ],
+        "x-sellvex-cache-policy": "shared",
+        "x-sellvex-latency-budget-p99-ms": 50,
+        "x-sellvex-max-database-queries": 264,
         "x-sellvex-performance-class": "public-read",
         "x-sellvex-replica-allowed": true,
         "x-sellvex-replica-max-lag-ms": 5000
