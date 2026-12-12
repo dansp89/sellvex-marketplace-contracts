@@ -974,6 +974,78 @@ components:
         - quantity
         - unit_price
       type: object
+    BrowseFacetCount:
+      additionalProperties: false
+      properties:
+        count:
+          format: int64
+          type: integer
+        value:
+          type: string
+      required:
+        - value
+        - count
+      type: object
+    BrowseFacets:
+      additionalProperties: false
+      properties:
+        brands:
+          description: Brands, folded to lower case.
+          items:
+            $ref: "#/components/schemas/BrowseFacetCount"
+          type:
+            - array
+            - "null"
+        categories:
+          description: Category ids and how many results each.
+          items:
+            $ref: "#/components/schemas/BrowseFacetCount"
+          type:
+            - array
+            - "null"
+        options:
+          description: Variant options (colour, size), folded.
+          items:
+            $ref: "#/components/schemas/BrowseFacetCount"
+          type:
+            - array
+            - "null"
+        price_max:
+          format: int64
+          type: integer
+        price_min:
+          description: Lowest price among the results, minor units.
+          format: int64
+          type: integer
+      required:
+        - categories
+        - brands
+        - options
+      type: object
+    BrowsePage:
+      additionalProperties: false
+      properties:
+        facets:
+          $ref: "#/components/schemas/BrowseFacets"
+        items:
+          items:
+            $ref: "#/components/schemas/Listing"
+          type:
+            - array
+            - "null"
+        page:
+          format: int64
+          type: integer
+        total:
+          description: Results in all pages, up to a bound past which a buyer refines.
+          format: int64
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - facets
+      type: object
     Cart:
       additionalProperties: false
       properties:
@@ -4241,6 +4313,159 @@ paths:
       summary: Get readiness
       tags:
         - health
+  /v1/marketplace/browse:
+    get:
+      description: "Every open store's published products, filtered by term, category, store, brand, option, price, rating, stock and deals, in one of six orders, with the counts a buyer refines by. Prices and stock here only filter and sort and may be seconds behind (DEC-SEARCH-002): what a buyer is shown is read from the product. Paged up to 1000 results."
+      operationId: listings.browse.list
+      parameters:
+        - description: Words the title must contain; empty browses everything.
+          explode: false
+          in: query
+          name: q
+          schema:
+            description: Words the title must contain; empty browses everything.
+            maxLength: 100
+            type: string
+        - description: Category id (uuid).
+          explode: false
+          in: query
+          name: category
+          schema:
+            description: Category id (uuid).
+            type: string
+        - description: Only this store (uuid).
+          explode: false
+          in: query
+          name: store
+          schema:
+            description: Only this store (uuid).
+            type: string
+        - description: Any of these brands; repeat the parameter.
+          explode: true
+          in: query
+          name: brand
+          schema:
+            description: Any of these brands; repeat the parameter.
+            items:
+              type: string
+            maxItems: 20
+            type:
+              - array
+              - "null"
+        - description: Any of these variant options (colour, size); repeat the parameter.
+          explode: true
+          in: query
+          name: option
+          schema:
+            description: Any of these variant options (colour, size); repeat the parameter.
+            items:
+              type: string
+            maxItems: 20
+            type:
+              - array
+              - "null"
+        - description: Lowest price, minor units (centavos).
+          explode: false
+          in: query
+          name: price_min
+          schema:
+            description: Lowest price, minor units (centavos).
+            format: int64
+            minimum: 0
+            type: integer
+        - description: Highest price, minor units; 0 means no limit.
+          explode: false
+          in: query
+          name: price_max
+          schema:
+            description: Highest price, minor units; 0 means no limit.
+            format: int64
+            minimum: 0
+            type: integer
+        - description: Lowest average rating, in hundredths (400 = 4 stars).
+          explode: false
+          in: query
+          name: rating_min
+          schema:
+            description: Lowest average rating, in hundredths (400 = 4 stars).
+            format: int64
+            maximum: 500
+            minimum: 0
+            type: integer
+        - description: Only what can be bought now.
+          explode: false
+          in: query
+          name: in_stock
+          schema:
+            description: Only what can be bought now.
+            type: boolean
+        - description: Only discounted products.
+          explode: false
+          in: query
+          name: deals
+          schema:
+            description: Only discounted products.
+            type: boolean
+        - description: Order; relevance needs q, and is newest without it.
+          explode: false
+          in: query
+          name: sort
+          schema:
+            description: Order; relevance needs q, and is newest without it.
+            enum:
+              - relevance
+              - newest
+              - price_asc
+              - price_desc
+              - rating
+              - discount
+            type: string
+        - description: 1-based page.
+          explode: false
+          in: query
+          name: page
+          schema:
+            description: 1-based page.
+            format: int64
+            maximum: 1000
+            minimum: 1
+            type: integer
+        - description: Page size; 24 when absent.
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: Page size; 24 when absent.
+            format: int64
+            maximum: 100
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BrowsePage"
+          description: OK
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: Error
+      summary: Browse the marketplace with filters, sort and facets
+      tags:
+        - listings
+      x-sellvex-cache-policy: shared
+      x-sellvex-latency-budget-p99-ms: 50
+      x-sellvex-max-database-queries: 4
+      x-sellvex-performance-class: public-read
+      x-sellvex-replica-allowed: true
+      x-sellvex-replica-max-lag-ms: 5000
   /v1/marketplace/listings:
     get:
       description: "Every open store's published products, newest first, for a visitor with no credential. Answered from the listing projection, never from the catalogue: it may lag a publication by a few seconds."
