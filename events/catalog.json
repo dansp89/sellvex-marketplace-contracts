@@ -225,6 +225,34 @@
     },
     {
       "module": "catalog",
+      "type": "product.updated",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.product.updated.v1",
+      "payload": [
+        {
+          "name": "product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "module": "catalog",
       "type": "variant.created",
       "version": 1,
       "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.catalog.variant.created.v1",
