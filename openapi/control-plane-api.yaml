@@ -5516,6 +5516,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -5865,6 +5866,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -6075,6 +6077,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -6285,6 +6288,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -12518,6 +12522,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -12727,6 +12732,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -12940,6 +12946,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -13153,6 +13160,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -14289,6 +14297,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -14505,6 +14514,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -14721,6 +14731,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -16731,6 +16742,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -19076,6 +19088,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -19645,6 +19658,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -32976,6 +32990,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -33199,6 +33214,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -33422,6 +33438,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -33645,6 +33662,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -33859,6 +33877,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -34081,6 +34100,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -34298,6 +34318,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -34521,6 +34542,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -36551,6 +36573,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -36911,6 +36934,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -37280,6 +37304,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -37494,6 +37519,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`
@@ -37715,6 +37741,7 @@ paths:
             - `controlplane.cell_exists`
             - `controlplane.cell_has_placements`
             - `controlplane.concurrent_modification`
+            - `controlplane.dedicated_cell_unavailable`
             - `controlplane.invalid_transition`
             - `controlplane.module_core`
             - `controlplane.module_country_unknown`

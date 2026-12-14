@@ -9105,26 +9105,28 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "422":
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -9132,14 +9134,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -13689,26 +13694,28 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "422":
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13716,14 +13723,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -13855,19 +13865,21 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "409":
@@ -13887,6 +13899,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `payouts.already_recorded`
+            - `payouts.escrow_changed`
+            - `payouts.escrow_transition_refused`
             - `payouts.invalid_settlement`
             - `payouts.owed_unavailable`
             - `payouts.reference_reused`
@@ -13896,7 +13910,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -13904,14 +13918,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -14649,26 +14666,28 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "422":
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -14676,14 +14695,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -19360,26 +19382,28 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "422":
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -19387,14 +19411,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -27311,26 +27338,28 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "422":
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -27338,14 +27367,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -27485,19 +27517,21 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "409":
@@ -27517,6 +27551,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `payouts.already_recorded`
+            - `payouts.escrow_changed`
+            - `payouts.escrow_transition_refused`
             - `payouts.invalid_settlement`
             - `payouts.owed_unavailable`
             - `payouts.reference_reused`
@@ -27526,7 +27562,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -27534,14 +27570,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -27678,19 +27717,21 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "409":
@@ -27710,6 +27751,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `payouts.already_recorded`
+            - `payouts.escrow_changed`
+            - `payouts.escrow_transition_refused`
             - `payouts.invalid_settlement`
             - `payouts.owed_unavailable`
             - `payouts.reference_reused`
@@ -27719,7 +27762,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -27727,14 +27770,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -34576,26 +34622,28 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "422":
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -34603,14 +34651,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -34740,19 +34791,21 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "409":
@@ -34772,6 +34825,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `payouts.already_recorded`
+            - `payouts.escrow_changed`
+            - `payouts.escrow_transition_refused`
             - `payouts.invalid_settlement`
             - `payouts.owed_unavailable`
             - `payouts.reference_reused`
@@ -34781,7 +34836,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -34789,14 +34844,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -34933,19 +34991,21 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "409":
@@ -34965,6 +35025,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `payouts.already_recorded`
+            - `payouts.escrow_changed`
+            - `payouts.escrow_transition_refused`
             - `payouts.invalid_settlement`
             - `payouts.owed_unavailable`
             - `payouts.reference_reused`
@@ -34974,7 +35036,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -34982,14 +35044,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -37159,26 +37224,28 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "422":
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -37186,14 +37253,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -37326,19 +37396,21 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "409":
@@ -37358,6 +37430,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `payouts.already_recorded`
+            - `payouts.escrow_changed`
+            - `payouts.escrow_transition_refused`
             - `payouts.invalid_settlement`
             - `payouts.owed_unavailable`
             - `payouts.reference_reused`
@@ -37367,7 +37441,7 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -37375,14 +37449,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -37499,26 +37576,28 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "422":
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -37526,14 +37605,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -37643,26 +37725,28 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "422":
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -37670,14 +37754,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
@@ -37785,26 +37872,28 @@ paths:
           content:
             application/problem+json:
               example:
-                code: payouts.courier_not_found
+                code: payouts.account_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/payouts.courier_not_found
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `payouts.account_not_found`
             - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
             - `payouts.settlement_not_found`
             - `request.not_found`
         "422":
           content:
             application/problem+json:
               example:
-                code: payouts.invalid_courier_payout
+                code: payouts.invalid_account
                 detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
                 errors:
                   - location: body.name
@@ -37812,14 +37901,17 @@ paths:
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 422
                 title: Dados inválidos
-                type: https://docs.sellvex.com.br/problems/payouts.invalid_courier_payout
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
 
             Códigos possíveis (`code`):
+            - `payouts.invalid_account`
             - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
             - `payouts.invalid_period`
             - `payouts.invalid_settlement`
             - `payouts.payout_exceeds_owed`
