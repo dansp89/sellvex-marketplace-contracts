@@ -2614,6 +2614,16 @@
         {
           "name": "opened_by",
           "type": "string"
+        },
+        {
+          "name": "by_deadline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -2669,6 +2679,16 @@
         {
           "name": "opened_by",
           "type": "string"
+        },
+        {
+          "name": "by_deadline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -2724,6 +2744,16 @@
         {
           "name": "opened_by",
           "type": "string"
+        },
+        {
+          "name": "by_deadline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -2779,6 +2809,16 @@
         {
           "name": "opened_by",
           "type": "string"
+        },
+        {
+          "name": "by_deadline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -2834,6 +2874,16 @@
         {
           "name": "opened_by",
           "type": "string"
+        },
+        {
+          "name": "by_deadline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
         }
       ]
     },
@@ -3010,6 +3060,11 @@
         {
           "name": "status",
           "type": "string"
+        },
+        {
+          "name": "answer_due_at",
+          "type": "timestamp",
+          "optional": true
         }
       ]
     },
@@ -3038,6 +3093,44 @@
         {
           "name": "status",
           "type": "string"
+        },
+        {
+          "name": "answer_due_at",
+          "type": "timestamp",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "module": "reviews",
+      "type": "question.pending",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.reviews.question.pending.v1",
+      "payload": [
+        {
+          "name": "question_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "product_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "answer_due_at",
+          "type": "timestamp",
+          "optional": true
         }
       ]
     },
