@@ -3549,6 +3549,94 @@
       ]
     },
     {
+      "module": "tax",
+      "type": "invoice_fee.charged",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.tax.invoice_fee.charged.v1",
+      "payload": [
+        {
+          "name": "document_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "model",
+          "type": "string"
+        },
+        {
+          "name": "series",
+          "type": "string"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "module": "tax",
+      "type": "invoice_fee.reversed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.tax.invoice_fee.reversed.v1",
+      "payload": [
+        {
+          "name": "document_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "model",
+          "type": "string"
+        },
+        {
+          "name": "series",
+          "type": "string"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        }
+      ]
+    },
+    {
       "module": "webhooks",
       "type": "subscription.created",
       "version": 1,
