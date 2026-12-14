@@ -760,11 +760,26 @@
       "Cell": {
         "additionalProperties": false,
         "properties": {
+          "contract_ref": {
+            "type": "string"
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
           },
           "id": {
+            "type": "string"
+          },
+          "kind": {
+            "description": "shared serves any organization without a dedicated cell; dedicated serves only organization_id, under contract_ref.",
+            "enum": [
+              "shared",
+              "dedicated"
+            ],
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "uuid",
             "type": "string"
           },
           "region": {
@@ -794,7 +809,8 @@
           "status",
           "created_at",
           "updated_at",
-          "version"
+          "version",
+          "kind"
         ],
         "type": "object"
       },
@@ -1367,10 +1383,28 @@
       "CreateCellInputBody": {
         "additionalProperties": false,
         "properties": {
+          "contract_ref": {
+            "description": "The contract behind a dedicated cell, as the commercial team refers to it.",
+            "maxLength": 120,
+            "type": "string"
+          },
           "id": {
             "description": "Cell identifier, such as cell-br-001.",
             "maxLength": 63,
             "pattern": "^cell-[a-z0-9]+-[0-9]{3}$",
+            "type": "string"
+          },
+          "kind": {
+            "description": "shared (default) or dedicated to one organization by contract.",
+            "enum": [
+              "shared",
+              "dedicated"
+            ],
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "The organization a dedicated cell serves: only its stores go there, and they go nowhere else.",
+            "format": "uuid",
             "type": "string"
           },
           "region": {
@@ -7109,7 +7143,7 @@
         "x-sellvex-scope": "platform"
       },
       "post": {
-        "description": "Registers a cell in provisioning. It accepts stores only after activation.",
+        "description": "Registers a cell in provisioning. It accepts stores only after activation. A dedicated cell serves one organization under a contract: its stores are placed only there, and no other store is.",
         "operationId": "controlplane.cells.create",
         "parameters": [
           {
