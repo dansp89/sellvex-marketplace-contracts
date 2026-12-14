@@ -422,6 +422,116 @@
       ]
     },
     {
+      "module": "commissions",
+      "type": "refund.decided",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.commissions.refund.decided.v1",
+      "payload": [
+        {
+          "name": "decision_id",
+          "type": "uuid"
+        },
+        {
+          "name": "supersedes_id",
+          "type": "uuid",
+          "optional": true
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "refund_reference",
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "type": "string"
+        },
+        {
+          "name": "fault",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "name": "payment_method",
+          "type": "string"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "order_total",
+          "type": "integer"
+        },
+        {
+          "name": "refunded",
+          "type": "integer"
+        },
+        {
+          "name": "platform_fee_base",
+          "type": "integer"
+        },
+        {
+          "name": "platform_fee_refunded",
+          "type": "integer"
+        },
+        {
+          "name": "platform_fee_retained",
+          "type": "integer"
+        },
+        {
+          "name": "gateway_fee_platform",
+          "type": "integer"
+        },
+        {
+          "name": "gateway_fee_seller",
+          "type": "integer"
+        },
+        {
+          "name": "outbound_shipping_payer",
+          "type": "string"
+        },
+        {
+          "name": "outbound_shipping_amount",
+          "type": "integer"
+        },
+        {
+          "name": "return_shipping_payer",
+          "type": "string"
+        },
+        {
+          "name": "return_shipping_amount",
+          "type": "integer"
+        },
+        {
+          "name": "penalty_amount",
+          "type": "integer"
+        },
+        {
+          "name": "reputation_effect",
+          "type": "string"
+        },
+        {
+          "name": "sources",
+          "type": "array\u003cobject\u003e"
+        }
+      ]
+    },
+    {
       "module": "controlplane",
       "type": "cell.status_changed",
       "version": 1,
