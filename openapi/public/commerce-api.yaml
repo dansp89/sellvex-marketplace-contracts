@@ -1740,6 +1740,10 @@ components:
         description:
           maxLength: 10000
           type: string
+        gtin:
+          description: GTIN/EAN (8, 12, 13 or 14 digits, check digit verified). It is how the marketplace groups the same item sold by several stores (DEC-SEARCH-003).
+          maxLength: 20
+          type: string
         title:
           maxLength: 200
           minLength: 1
@@ -1925,6 +1929,10 @@ components:
           format: int64
           minimum: 1
           type: integer
+        gtin:
+          description: GTIN/EAN; empty clears it.
+          maxLength: 20
+          type: string
         title:
           maxLength: 200
           minLength: 1
@@ -2588,6 +2596,10 @@ components:
           description: When the product was first listed; an edit does not move it.
           format: date-time
           type: string
+        master_product_id:
+          description: The canonical product this listing is the featured offer of; the other stores' offers are at /v1/marketplace/stores/{store_id}/products/{product_id}/offers. Absent for a product sold by one store.
+          format: uuid
+          type: string
         product_id:
           format: uuid
           type: string
@@ -2713,6 +2725,30 @@ components:
         - name
         - products
         - reviews
+      type: object
+    MasterProduct:
+      additionalProperties: false
+      properties:
+        brand:
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        gtin:
+          type: string
+        id:
+          format: uuid
+          type: string
+        offers:
+          description: Listed offers of open and closed stores.
+          format: int64
+          type: integer
+        title:
+          type: string
+      required:
+        - id
+        - title
+        - offers
       type: object
     Media:
       additionalProperties: false
@@ -2863,6 +2899,70 @@ components:
             - "null"
       required:
         - items
+      type: object
+    Offer:
+      additionalProperties: false
+      properties:
+        compare_at:
+          format: int64
+          type: integer
+        currency:
+          type: string
+        delivery_days:
+          format: int64
+          type: integer
+        distance_km:
+          description: How far the store is from the buyer, when the buyer sent lat and lng and the store has coordinates.
+          format: double
+          type: number
+        featured:
+          description: The best offer by the platform's rule, for this buyer.
+          type: boolean
+        in_stock:
+          type: boolean
+        price_min:
+          description: "Lowest price, minor units; a copy that may be seconds behind (DEC-SEARCH-002): what is charged is read from the product."
+          format: int64
+          type: integer
+        product_id:
+          format: uuid
+          type: string
+        rating_hundredths:
+          description: The product's average rating at this store, in hundredths.
+          format: int64
+          type: integer
+        reviews:
+          format: int64
+          type: integer
+        shipping_amount:
+          description: "Freight to the buyer, minor units, when known. Not yet quoted here: the storefront quotes it per offer."
+          format: int64
+          type: integer
+        shop_city:
+          type: string
+        shop_name:
+          type: string
+        shop_rating_hundredths:
+          description: Same as rating_hundredths until the store reputation is projected.
+          format: int64
+          type: integer
+        shop_state:
+          type: string
+        store_id:
+          format: uuid
+          type: string
+        title:
+          type: string
+      required:
+        - store_id
+        - product_id
+        - title
+        - featured
+        - in_stock
+        - rating_hundredths
+        - reviews
+        - shop_name
+        - shop_rating_hundredths
       type: object
     OfferInputBody:
       additionalProperties: false
@@ -3153,6 +3253,9 @@ components:
           type: string
         description:
           type: string
+        gtin:
+          description: GTIN/EAN, digits only (DEC-SEARCH-003). Absent when the product has none.
+          type: string
         id:
           format: uuid
           type: string
@@ -3264,6 +3367,27 @@ components:
         - sku
         - price_minor
         - stock
+      type: object
+    ProductOffers:
+      additionalProperties: false
+      properties:
+        master_product:
+          $ref: "#/components/schemas/MasterProduct"
+          description: "Absent when the product has no canonical: the store's product is then its only offer."
+        offer_primary:
+          type: string
+        offer_tiebreak:
+          type: string
+        offers:
+          items:
+            $ref: "#/components/schemas/Offer"
+          type:
+            - array
+            - "null"
+      required:
+        - offers
+        - offer_primary
+        - offer_tiebreak
       type: object
     ProgrammeTerms:
       additionalProperties: false
@@ -5265,22 +5389,45 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: listings.candidate_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/listings.candidate_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `listings.candidate_not_found`
+            - `listings.master_product_not_found`
+            - `listings.offer_not_found`
+            - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: listings.ranking_version_mismatch
+                code: listings.candidate_already_decided
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/listings.ranking_version_mismatch
+                type: https://docs.sellvex.com.br/problems/listings.candidate_already_decided
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `listings.candidate_already_decided`
+            - `listings.candidate_stale`
+            - `listings.catalogue_version_mismatch`
             - `listings.ranking_version_mismatch`
             - `request.conflict`
             - `stores.store_unavailable`
@@ -5304,6 +5451,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `listings.invalid_browse`
+            - `listings.invalid_candidate_action`
+            - `listings.invalid_catalogue_settings`
             - `listings.invalid_ranking`
             - `listings.invalid_shop_browse`
             - `listings.invalid_term`
@@ -5385,22 +5534,45 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: listings.candidate_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/listings.candidate_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `listings.candidate_not_found`
+            - `listings.master_product_not_found`
+            - `listings.offer_not_found`
+            - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: listings.ranking_version_mismatch
+                code: listings.candidate_already_decided
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/listings.ranking_version_mismatch
+                type: https://docs.sellvex.com.br/problems/listings.candidate_already_decided
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `listings.candidate_already_decided`
+            - `listings.candidate_stale`
+            - `listings.catalogue_version_mismatch`
             - `listings.ranking_version_mismatch`
             - `request.conflict`
             - `stores.store_unavailable`
@@ -5424,6 +5596,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `listings.invalid_browse`
+            - `listings.invalid_candidate_action`
+            - `listings.invalid_catalogue_settings`
             - `listings.invalid_ranking`
             - `listings.invalid_shop_browse`
             - `listings.invalid_term`
@@ -5596,22 +5770,45 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: listings.candidate_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/listings.candidate_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `listings.candidate_not_found`
+            - `listings.master_product_not_found`
+            - `listings.offer_not_found`
+            - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: listings.ranking_version_mismatch
+                code: listings.candidate_already_decided
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/listings.ranking_version_mismatch
+                type: https://docs.sellvex.com.br/problems/listings.candidate_already_decided
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `listings.candidate_already_decided`
+            - `listings.candidate_stale`
+            - `listings.catalogue_version_mismatch`
             - `listings.ranking_version_mismatch`
             - `request.conflict`
             - `stores.store_unavailable`
@@ -5635,6 +5832,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `listings.invalid_browse`
+            - `listings.invalid_candidate_action`
+            - `listings.invalid_catalogue_settings`
             - `listings.invalid_ranking`
             - `listings.invalid_shop_browse`
             - `listings.invalid_term`
@@ -5929,22 +6128,45 @@ paths:
             Cache-Control:
               schema:
                 type: string
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: listings.candidate_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/listings.candidate_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `listings.candidate_not_found`
+            - `listings.master_product_not_found`
+            - `listings.offer_not_found`
+            - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: listings.ranking_version_mismatch
+                code: listings.candidate_already_decided
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/listings.ranking_version_mismatch
+                type: https://docs.sellvex.com.br/problems/listings.candidate_already_decided
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `listings.candidate_already_decided`
+            - `listings.candidate_stale`
+            - `listings.catalogue_version_mismatch`
             - `listings.ranking_version_mismatch`
             - `request.conflict`
             - `stores.store_unavailable`
@@ -5968,6 +6190,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `listings.invalid_browse`
+            - `listings.invalid_candidate_action`
+            - `listings.invalid_catalogue_settings`
             - `listings.invalid_ranking`
             - `listings.invalid_shop_browse`
             - `listings.invalid_term`
@@ -6042,35 +6266,41 @@ paths:
           content:
             application/problem+json:
               example:
-                code: request.not_found
+                code: listings.candidate_not_found
                 detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 404
                 title: Não encontrado
-                type: https://docs.sellvex.com.br/problems/request.not_found
+                type: https://docs.sellvex.com.br/problems/listings.candidate_not_found
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
 
             Códigos possíveis (`code`):
+            - `listings.candidate_not_found`
+            - `listings.master_product_not_found`
+            - `listings.offer_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: listings.ranking_version_mismatch
+                code: listings.candidate_already_decided
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/listings.ranking_version_mismatch
+                type: https://docs.sellvex.com.br/problems/listings.candidate_already_decided
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `listings.candidate_already_decided`
+            - `listings.candidate_stale`
+            - `listings.catalogue_version_mismatch`
             - `listings.ranking_version_mismatch`
             - `request.conflict`
             - `stores.store_unavailable`
@@ -6094,6 +6324,8 @@ paths:
 
             Códigos possíveis (`code`):
             - `listings.invalid_browse`
+            - `listings.invalid_candidate_action`
+            - `listings.invalid_catalogue_settings`
             - `listings.invalid_ranking`
             - `listings.invalid_shop_browse`
             - `listings.invalid_term`
@@ -6134,6 +6366,180 @@ paths:
             - `service.database_saturated`
             - `service.unavailable`
       summary: Browse one store in the marketplace
+      tags:
+        - listings
+      x-sellvex-cache-policy: shared
+      x-sellvex-latency-budget-p99-ms: 50
+      x-sellvex-max-database-queries: 2
+      x-sellvex-performance-class: public-read
+      x-sellvex-replica-allowed: true
+      x-sellvex-replica-max-lag-ms: 5000
+  /v1/marketplace/stores/{store_id}/products/{product_id}/offers:
+    get:
+      description: The canonical product of a store's product and every open store's offer of it, the best for the buyer first by the platform's rule (DEC-SEARCH-003). A product without a canonical answers itself alone. Prices are copies for comparing; what is charged is read from the product.
+      operationId: listings.offers.list
+      parameters:
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: product_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - description: The buyer's latitude, with lng; 0 and 0 is unknown.
+          explode: false
+          in: query
+          name: lat
+          schema:
+            description: The buyer's latitude, with lng; 0 and 0 is unknown.
+            format: double
+            maximum: 90
+            minimum: -90
+            type: number
+        - explode: false
+          in: query
+          name: lng
+          schema:
+            format: double
+            maximum: 180
+            minimum: -180
+            type: number
+        - description: The buyer's city, for the nearest tiebreak.
+          explode: false
+          in: query
+          name: city
+          schema:
+            description: The buyer's city, for the nearest tiebreak.
+            maxLength: 120
+            type: string
+        - description: The buyer's state code (MG).
+          explode: false
+          in: query
+          name: state
+          schema:
+            description: The buyer's state code (MG).
+            maxLength: 60
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductOffers"
+          description: OK
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: listings.candidate_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/listings.candidate_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `listings.candidate_not_found`
+            - `listings.master_product_not_found`
+            - `listings.offer_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: listings.candidate_already_decided
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/listings.candidate_already_decided
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `listings.candidate_already_decided`
+            - `listings.candidate_stale`
+            - `listings.catalogue_version_mismatch`
+            - `listings.ranking_version_mismatch`
+            - `request.conflict`
+            - `stores.store_unavailable`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: listings.invalid_browse
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/listings.invalid_browse
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `listings.invalid_browse`
+            - `listings.invalid_candidate_action`
+            - `listings.invalid_catalogue_settings`
+            - `listings.invalid_ranking`
+            - `listings.invalid_shop_browse`
+            - `listings.invalid_term`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      summary: Every store's offer of the same product
       tags:
         - listings
       x-sellvex-cache-policy: shared
@@ -27177,7 +27583,7 @@ paths:
       x-sellvex-replica-allowed: false
       x-sellvex-scope: store
     patch:
-      description: Changes title, description or brand. Publication changes use the publish, unpublish and archive commands.
+      description: Changes title, description, brand or GTIN. Publication changes use the publish, unpublish and archive commands.
       operationId: catalog.products.update
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
