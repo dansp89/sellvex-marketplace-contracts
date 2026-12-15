@@ -1913,18 +1913,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Create my courier account
       tags:
@@ -2127,18 +2128,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -2405,18 +2407,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -2627,18 +2630,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -2906,18 +2910,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -3131,18 +3136,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -3416,18 +3422,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -3669,18 +3676,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Ask for a password recovery link
       tags:
@@ -3914,18 +3922,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Set a new password with the recovery link
       tags:
@@ -4163,18 +4172,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Create my buyer account
       tags:
@@ -4216,18 +4226,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Get liveness
       tags:
@@ -4264,18 +4275,19 @@ paths:
           content:
             application/json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/ReadinessBody"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Get readiness
       tags:
@@ -4474,18 +4486,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -4755,18 +4768,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -4979,18 +4993,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -5268,18 +5283,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -5550,18 +5566,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -5809,18 +5826,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Confirm an e-mail change
       tags:
@@ -6049,18 +6067,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -6272,18 +6291,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -6562,18 +6582,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -6855,18 +6876,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -7133,18 +7155,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -7298,18 +7321,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -7518,18 +7542,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -7685,18 +7710,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -7908,18 +7934,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -8164,18 +8191,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -8366,18 +8394,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Is the first configuration open
       tags:
@@ -8614,18 +8643,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Create the first develop
       tags:
@@ -8718,18 +8748,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: The platform brand
       tags:
@@ -8830,18 +8861,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: The look a storefront shows now
       tags:
@@ -8966,18 +8998,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Public tools of the platform
       tags:
@@ -9125,7 +9158,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -9133,10 +9166,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Write to the store
       tags:
@@ -9382,7 +9416,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -9390,10 +9424,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Create my buyer account at a shop
       tags:
@@ -9533,7 +9568,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -9541,10 +9576,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Subscribe to the store's newsletter
       tags:
@@ -9684,7 +9720,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -9692,10 +9728,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Confirm a newsletter subscription
       tags:
@@ -9835,7 +9872,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -9843,10 +9880,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       summary: Leave the store's newsletter
       tags:
@@ -10030,18 +10068,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -10303,7 +10342,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -10311,10 +10350,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -10577,7 +10617,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -10585,10 +10625,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -10768,18 +10809,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -10990,7 +11032,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -10998,10 +11040,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -11255,7 +11298,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -11263,10 +11306,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -11481,7 +11525,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -11489,10 +11533,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -11707,7 +11752,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -11715,10 +11760,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -11925,18 +11971,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -12138,18 +12185,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -12345,18 +12393,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -12618,7 +12667,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -12626,10 +12675,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -12892,7 +12942,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -12900,10 +12950,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -13128,7 +13179,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -13136,10 +13187,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -13368,7 +13420,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -13376,10 +13428,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -13559,18 +13612,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -13818,7 +13872,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -13826,10 +13880,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -14015,18 +14070,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -14241,7 +14297,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -14249,10 +14305,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -14467,7 +14524,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -14475,10 +14532,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -14693,7 +14751,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -14701,10 +14759,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -14951,7 +15010,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -14959,10 +15018,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -15153,18 +15213,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -15410,7 +15471,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -15418,10 +15479,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -15604,18 +15666,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -15806,18 +15869,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -16063,7 +16127,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -16071,10 +16135,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -16257,18 +16322,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -16491,7 +16557,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -16499,10 +16565,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -16695,18 +16762,19 @@ paths:
           content:
             application/problem+json:
               example:
-                code: service.unavailable
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
-                type: https://docs.sellvex.com.br/problems/service.unavailable
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -16968,7 +17036,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -16976,10 +17044,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
@@ -17202,7 +17271,7 @@ paths:
             application/problem+json:
               example:
                 code: routing.store_relocating
-                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 503
                 title: Indisponível no momento
@@ -17210,10 +17279,11 @@ paths:
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
-            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
 
             Códigos possíveis (`code`):
             - `routing.store_relocating`
+            - `service.database_saturated`
             - `service.unavailable`
       security:
         - bearer: []
