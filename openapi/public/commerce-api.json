@@ -3484,6 +3484,11 @@
             "format": "uuid",
             "type": "string"
           },
+          "distance_km": {
+            "description": "How far the store is from the buyer, in km (one decimal); only when the buyer sent lat and lng and the store has coordinates.",
+            "format": "double",
+            "type": "number"
+          },
           "listed_at": {
             "description": "When the product was first listed; an edit does not move it.",
             "format": "date-time",

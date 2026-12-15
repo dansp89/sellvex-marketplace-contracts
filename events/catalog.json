@@ -1544,6 +1544,206 @@
       ]
     },
     {
+      "module": "loyalty",
+      "type": "points.earned",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.loyalty.points.earned.v1",
+      "payload": [
+        {
+          "name": "movement_id",
+          "type": "uuid"
+        },
+        {
+          "name": "program_id",
+          "type": "uuid"
+        },
+        {
+          "name": "platform",
+          "type": "boolean"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "points",
+          "type": "integer"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "module": "loyalty",
+      "type": "points.expired",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.loyalty.points.expired.v1",
+      "payload": [
+        {
+          "name": "movement_id",
+          "type": "uuid"
+        },
+        {
+          "name": "program_id",
+          "type": "uuid"
+        },
+        {
+          "name": "platform",
+          "type": "boolean"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "points",
+          "type": "integer"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "module": "loyalty",
+      "type": "points.redeemed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.loyalty.points.redeemed.v1",
+      "payload": [
+        {
+          "name": "movement_id",
+          "type": "uuid"
+        },
+        {
+          "name": "program_id",
+          "type": "uuid"
+        },
+        {
+          "name": "platform",
+          "type": "boolean"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "points",
+          "type": "integer"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "module": "loyalty",
+      "type": "points.restored",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.loyalty.points.restored.v1",
+      "payload": [
+        {
+          "name": "movement_id",
+          "type": "uuid"
+        },
+        {
+          "name": "program_id",
+          "type": "uuid"
+        },
+        {
+          "name": "platform",
+          "type": "boolean"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "points",
+          "type": "integer"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "module": "loyalty",
+      "type": "points.reversed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.loyalty.points.reversed.v1",
+      "payload": [
+        {
+          "name": "movement_id",
+          "type": "uuid"
+        },
+        {
+          "name": "program_id",
+          "type": "uuid"
+        },
+        {
+          "name": "platform",
+          "type": "boolean"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "points",
+          "type": "integer"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "module": "media",
       "type": "media.archived",
       "version": 1,
