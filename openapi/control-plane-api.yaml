@@ -52005,7 +52005,7 @@ paths:
         - extension
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
-      x-sellvex-max-database-queries: 2
+      x-sellvex-max-database-queries: 4
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: stores.stores.manage
       x-sellvex-replica-allowed: false
