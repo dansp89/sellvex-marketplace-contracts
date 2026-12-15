@@ -1254,6 +1254,110 @@
       ]
     },
     {
+      "module": "integrations",
+      "type": "erp_sync.completed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.integrations.erp_sync.completed.v1",
+      "payload": [
+        {
+          "name": "run_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "connection_id",
+          "type": "uuid"
+        },
+        {
+          "name": "adapter",
+          "type": "string"
+        },
+        {
+          "name": "trigger",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "received",
+          "type": "integer"
+        },
+        {
+          "name": "created",
+          "type": "integer"
+        },
+        {
+          "name": "updated",
+          "type": "integer"
+        },
+        {
+          "name": "unchanged",
+          "type": "integer"
+        },
+        {
+          "name": "failed",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "module": "integrations",
+      "type": "erp_sync.failed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.integrations.erp_sync.failed.v1",
+      "payload": [
+        {
+          "name": "run_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "connection_id",
+          "type": "uuid"
+        },
+        {
+          "name": "adapter",
+          "type": "string"
+        },
+        {
+          "name": "trigger",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "received",
+          "type": "integer"
+        },
+        {
+          "name": "created",
+          "type": "integer"
+        },
+        {
+          "name": "updated",
+          "type": "integer"
+        },
+        {
+          "name": "unchanged",
+          "type": "integer"
+        },
+        {
+          "name": "failed",
+          "type": "integer"
+        }
+      ]
+    },
+    {
       "module": "inventory",
       "type": "reservation.confirmed",
       "version": 1,

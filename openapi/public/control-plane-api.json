@@ -932,6 +932,427 @@
         ],
         "type": "object"
       },
+      "ERPAdapter": {
+        "additionalProperties": false,
+        "properties": {
+          "adapter": {
+            "type": "string"
+          },
+          "can_pull": {
+            "description": "Se a plataforma busca no ERP. Falso: o ERP envia pela API.",
+            "type": "boolean"
+          },
+          "display_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "adapter",
+          "display_name",
+          "can_pull"
+        ],
+        "type": "object"
+      },
+      "ERPItem": {
+        "additionalProperties": false,
+        "properties": {
+          "brand": {
+            "maxLength": 100,
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 10000,
+            "type": "string"
+          },
+          "external_id": {
+            "description": "O id do produto no ERP.",
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "price_minor": {
+            "description": "Preço em centavos.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sku": {
+            "description": "Casa com a variação da loja; um SKU novo cria o produto se products estiver em inbound.",
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          },
+          "stock": {
+            "description": "Estoque em unidades.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "version": {
+            "description": "O que o ERP usa para dizer que mudou (data de alteração, hash). A mesma versão reenviada não muda nada.",
+            "maxLength": 128,
+            "type": "string"
+          }
+        },
+        "required": [
+          "external_id",
+          "sku"
+        ],
+        "type": "object"
+      },
+      "ERPMapping": {
+        "additionalProperties": false,
+        "properties": {
+          "external_id": {
+            "type": "string"
+          },
+          "product_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "external_id",
+          "sku",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "ERPPushInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ERPItem"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "ERPRun": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "type": "string"
+          },
+          "connection_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "created": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "errors": {
+            "description": "Os primeiros 50 itens que não entraram.",
+            "items": {
+              "$ref": "#/components/schemas/ERPRunError"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "failed": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "finished_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "received": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "started_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "partial",
+              "failed"
+            ],
+            "type": "string"
+          },
+          "trigger": {
+            "enum": [
+              "push",
+              "pull"
+            ],
+            "type": "string"
+          },
+          "unchanged": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "updated": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "connection_id",
+          "trigger",
+          "status",
+          "received",
+          "created",
+          "updated",
+          "unchanged",
+          "failed",
+          "errors",
+          "actor_id",
+          "started_at",
+          "finished_at"
+        ],
+        "type": "object"
+      },
+      "ERPRunError": {
+        "additionalProperties": false,
+        "properties": {
+          "external_id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "external_id",
+          "sku",
+          "message"
+        ],
+        "type": "object"
+      },
+      "ERPSettings": {
+        "additionalProperties": false,
+        "properties": {
+          "connection_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "orders": {
+            "description": "outbound: o pedido vendido aqui vai ao ERP (pelo webhook order.placed.v1 no conector genérico).",
+            "enum": [
+              "outbound",
+              "off"
+            ],
+            "type": "string"
+          },
+          "prices": {
+            "description": "inbound: o preço vem do ERP.",
+            "enum": [
+              "inbound",
+              "off"
+            ],
+            "type": "string"
+          },
+          "products": {
+            "description": "inbound: título, descrição e marca vêm do ERP.",
+            "enum": [
+              "inbound",
+              "off"
+            ],
+            "type": "string"
+          },
+          "stock": {
+            "description": "inbound: o estoque vem do ERP.",
+            "enum": [
+              "inbound",
+              "off"
+            ],
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_by": {
+            "type": "string"
+          },
+          "version": {
+            "description": "0 enquanto vale o padrão.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "connection_id",
+          "products",
+          "stock",
+          "prices",
+          "orders",
+          "version"
+        ],
+        "type": "object"
+      },
+      "ERPSettingsInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "orders": {
+            "enum": [
+              "outbound",
+              "off"
+            ],
+            "type": "string"
+          },
+          "prices": {
+            "enum": [
+              "inbound",
+              "off"
+            ],
+            "type": "string"
+          },
+          "products": {
+            "enum": [
+              "inbound",
+              "off"
+            ],
+            "type": "string"
+          },
+          "stock": {
+            "enum": [
+              "inbound",
+              "off"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "description": "A versão lida; 0 enquanto vale o padrão.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "products",
+          "stock",
+          "prices",
+          "orders",
+          "version"
+        ],
+        "type": "object"
+      },
+      "ErpAdaptersOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ERPAdapter"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "ErpMappingsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ERPMapping"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "page": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "ErpRunsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ERPRun"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "limit": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "page": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "limit"
+        ],
+        "type": "object"
+      },
       "FieldError": {
         "additionalProperties": false,
         "properties": {
@@ -9849,19 +10270,19 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.no_tenant",
+                  "code": "integrations.erp_disabled",
                   "detail": "A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.",
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 403,
                   "title": "Recusado pelo módulo",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.no_tenant"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_disabled"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `integrations.no_tenant`"
+            "description": "**Recusado pelo módulo.** A operação é pública (sem token), mas o módulo recusou a requisição: a assinatura do provedor não confere ou o recurso não está habilitado para esta loja. O `code` diz qual; repetir igual não adianta.\n\nCódigos possíveis (`code`):\n- `integrations.erp_disabled`\n- `integrations.no_tenant`"
           },
           "404": {
             "content": {
@@ -9879,7 +10300,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -9897,13 +10318,13 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`"
           },
           "422": {
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -9914,14 +10335,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -12103,7 +12524,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -12121,7 +12542,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12139,7 +12560,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -12163,7 +12584,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -12174,14 +12595,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -12335,7 +12756,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -12353,7 +12774,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12371,7 +12792,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -12395,7 +12816,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -12406,14 +12827,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -12582,7 +13003,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -12600,7 +13021,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12618,7 +13039,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -12678,7 +13099,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -12689,14 +13110,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -12857,7 +13278,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -12875,7 +13296,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -12893,7 +13314,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -12917,7 +13338,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -12928,14 +13349,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -13096,7 +13517,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -13114,7 +13535,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -13132,7 +13553,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -13156,7 +13577,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -13167,14 +13588,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -13669,6 +14090,1902 @@
         "x-sellvex-reads": [
           "personal"
         ],
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/erp/adapters": {
+      "get": {
+        "description": "Os conectores de ERP desta implantação. Conecte com POST /v1/stores/{store_id}/integrations usando o adapter.",
+        "operationId": "integrations.erpAdapters.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErpAdaptersOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.connection_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.connection_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.already_connected",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.already_connected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.erp_batch_too_large",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List ERP connectors",
+        "tags": [
+          "integrations"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 0,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "integrations.erp_sync.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/erp/runs/{run_id}": {
+      "get": {
+        "description": "Uma execução, com os itens que não entraram.",
+        "operationId": "integrations.erpRuns.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERPRun"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.connection_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.connection_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.already_connected",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.already_connected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.erp_batch_too_large",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get an ERP sync run",
+        "tags": [
+          "integrations"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 1,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "integrations.erp_sync.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/erp/{connection_id}/items": {
+      "post": {
+        "description": "O ERP, ou o integrador da loja, envia produtos, estoque e preço. Casa por SKU; a mesma versão de um id externo reenviada não muda nada. Só entra o que a configuração deixa entrar.",
+        "operationId": "integrations.erpItems.push",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "connection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ERPPushInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERPRun"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.idempotency_key_required",
+                  "detail": "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 400,
+                  "title": "Requisição malformada",
+                  "type": "https://docs.sellvex.com.br/problems/request.idempotency_key_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.\n\nCódigos possíveis (`code`):\n- `request.idempotency_key_required`\n- `request.malformed`"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.connection_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.connection_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.already_connected",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.already_connected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.body_too_large",
+                  "detail": "O corpo passa do limite da operação.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 413,
+                  "title": "Corpo grande demais",
+                  "type": "https://docs.sellvex.com.br/problems/request.body_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Corpo grande demais.** O corpo passa do limite da operação.\n\nCódigos possíveis (`code`):\n- `request.body_too_large`"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.unsupported_media_type",
+                  "detail": "Envie o corpo como application/json.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 415,
+                  "title": "Tipo de conteúdo não suportado",
+                  "type": "https://docs.sellvex.com.br/problems/request.unsupported_media_type"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Tipo de conteúdo não suportado.** Envie o corpo como application/json.\n\nCódigos possíveis (`code`):\n- `request.unsupported_media_type`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.erp_batch_too_large",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.store_relocating",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/routing.store_relocating"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `routing.store_relocating`\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Push products from the ERP",
+        "tags": [
+          "integrations"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 1000,
+        "x-sellvex-max-database-queries": 100000,
+        "x-sellvex-performance-class": "control-plane",
+        "x-sellvex-permission": "integrations.erp_sync.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/erp/{connection_id}/mappings": {
+      "get": {
+        "description": "Os ids do ERP ligados a produtos da loja, paginados.",
+        "operationId": "integrations.erpMappings.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "connection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 25,
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErpMappingsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.connection_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.connection_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.already_connected",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.already_connected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.erp_batch_too_large",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List ERP product links",
+        "tags": [
+          "integrations"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "integrations.erp_sync.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/erp/{connection_id}/pull": {
+      "post": {
+        "description": "Busca uma página no ERP a partir do cursor da conexão, aplica e avança o cursor. O conector genérico não busca: o ERP envia.",
+        "operationId": "integrations.erpSync.pull",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "connection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERPRun"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.idempotency_key_required",
+                  "detail": "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 400,
+                  "title": "Requisição malformada",
+                  "type": "https://docs.sellvex.com.br/problems/request.idempotency_key_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.\n\nCódigos possíveis (`code`):\n- `request.idempotency_key_required`\n- `request.malformed`"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.connection_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.connection_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.already_connected",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.already_connected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.erp_batch_too_large",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.store_relocating",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/routing.store_relocating"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `routing.store_relocating`\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Pull products from the ERP now",
+        "tags": [
+          "integrations"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 1000,
+        "x-sellvex-max-database-queries": 100000,
+        "x-sellvex-performance-class": "control-plane",
+        "x-sellvex-permission": "integrations.erp_sync.write",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/erp/{connection_id}/runs": {
+      "get": {
+        "description": "As execuções da conexão, das mais novas, paginadas.",
+        "operationId": "integrations.erpRuns.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "connection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 25,
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErpRunsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.connection_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.connection_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.already_connected",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.already_connected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.erp_batch_too_large",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List ERP sync runs",
+        "tags": [
+          "integrations"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "integrations.erp_sync.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      }
+    },
+    "/v1/stores/{store_id}/erp/{connection_id}/settings": {
+      "get": {
+        "description": "O sentido de cada recurso da conexão. Sem gravação, vale o padrão: produtos, estoque e preço vêm do ERP; o pedido vai para ele.",
+        "operationId": "integrations.erpSettings.get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "connection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERPSettings"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.connection_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.connection_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.already_connected",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.already_connected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.erp_batch_too_large",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "service.database_saturated",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/service.database_saturated"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get ERP sync settings",
+        "tags": [
+          "integrations"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "private",
+        "x-sellvex-latency-budget-p99-ms": 150,
+        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-performance-class": "authenticated-read",
+        "x-sellvex-permission": "integrations.erp_sync.read",
+        "x-sellvex-replica-allowed": false,
+        "x-sellvex-scope": "store"
+      },
+      "put": {
+        "description": "Grava o sentido de cada recurso. Cada recurso tem um dono só: nunca os dois sentidos ao mesmo tempo.",
+        "operationId": "integrations.erpSettings.put",
+        "parameters": [
+          {
+            "description": "Unique key for this mutation. Retrying with the same key and payload returns the original response.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "store_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "connection_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ERPSettingsInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERPSettings"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.idempotency_key_required",
+                  "detail": "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 400,
+                  "title": "Requisição malformada",
+                  "type": "https://docs.sellvex.com.br/problems/request.idempotency_key_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.\n\nCódigos possíveis (`code`):\n- `request.idempotency_key_required`\n- `request.malformed`"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "auth.step_up_required",
+                  "detail": "Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 401,
+                  "title": "Não autenticado",
+                  "type": "https://docs.sellvex.com.br/problems/auth.step_up_required"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.\n\nCódigos possíveis (`code`):\n- `auth.step_up_required`\n- `auth.unauthenticated`"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "identity.impersonation_invalid",
+                  "detail": "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 403,
+                  "title": "Sem permissão",
+                  "type": "https://docs.sellvex.com.br/problems/identity.impersonation_invalid"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.connection_not_found",
+                  "detail": "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 404,
+                  "title": "Não encontrado",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.connection_not_found"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.already_connected",
+                  "detail": "A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 409,
+                  "title": "Conflito com o estado atual",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.already_connected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.body_too_large",
+                  "detail": "O corpo passa do limite da operação.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 413,
+                  "title": "Corpo grande demais",
+                  "type": "https://docs.sellvex.com.br/problems/request.body_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Corpo grande demais.** O corpo passa do limite da operação.\n\nCódigos possíveis (`code`):\n- `request.body_too_large`"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "request.unsupported_media_type",
+                  "detail": "Envie o corpo como application/json.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 415,
+                  "title": "Tipo de conteúdo não suportado",
+                  "type": "https://docs.sellvex.com.br/problems/request.unsupported_media_type"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Tipo de conteúdo não suportado.** Envie o corpo como application/json.\n\nCódigos possíveis (`code`):\n- `request.unsupported_media_type`"
+          },
+          "421": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.wrong_cell",
+                  "detail": "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 421,
+                  "title": "Loja em outra célula",
+                  "type": "https://docs.sellvex.com.br/problems/routing.wrong_cell"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.\n\nCódigos possíveis (`code`):\n- `routing.wrong_cell`"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "integrations.erp_batch_too_large",
+                  "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
+                  "errors": [
+                    {
+                      "location": "body.name",
+                      "message": "obrigatório"
+                    }
+                  ],
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 422,
+                  "title": "Dados inválidos",
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "internal.unexpected",
+                  "detail": "Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 500,
+                  "title": "Erro interno",
+                  "type": "https://docs.sellvex.com.br/problems/internal.unexpected"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.\n\nCódigos possíveis (`code`):\n- `internal.unexpected`"
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "example": {
+                  "code": "routing.store_relocating",
+                  "detail": "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.",
+                  "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
+                  "status": 503,
+                  "title": "Indisponível no momento",
+                  "type": "https://docs.sellvex.com.br/problems/routing.store_relocating"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "**Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.\n\nCódigos possíveis (`code`):\n- `routing.store_relocating`\n- `service.database_saturated`\n- `service.unavailable`"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Set ERP sync settings",
+        "tags": [
+          "integrations"
+        ],
+        "x-sellvex-actor-types": [
+          "platform_operator",
+          "store_member",
+          "api_client",
+          "extension"
+        ],
+        "x-sellvex-cache-policy": "none",
+        "x-sellvex-latency-budget-p99-ms": 300,
+        "x-sellvex-max-database-queries": 6,
+        "x-sellvex-performance-class": "transactional-write",
+        "x-sellvex-permission": "integrations.erp_sync.manage",
         "x-sellvex-replica-allowed": false,
         "x-sellvex-scope": "store"
       }
@@ -14955,7 +17272,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -14973,7 +17290,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -14991,7 +17308,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -15015,7 +17332,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -15026,14 +17343,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -15193,7 +17510,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -15211,7 +17528,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -15229,7 +17546,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -15289,7 +17606,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -15300,14 +17617,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -15439,7 +17756,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -15457,7 +17774,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -15475,7 +17792,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -15499,7 +17816,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -15510,14 +17827,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -15678,7 +17995,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -15696,7 +18013,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -15714,7 +18031,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -15738,7 +18055,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -15749,14 +18066,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -15917,7 +18234,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -15935,7 +18252,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -15953,7 +18270,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -15977,7 +18294,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -15988,14 +18305,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -16156,7 +18473,7 @@
                 }
               }
             },
-            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
+            "description": "**Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.\n\nCódigos possíveis (`code`):\n- `auth.forbidden`\n- `auth.mfa_required`\n- `identity.impersonation_invalid`\n- `identity.impersonation_is_read_only`\n- `integrations.erp_disabled`\n- `integrations.no_tenant`\n- `modules.not_enabled`"
           },
           "404": {
             "content": {
@@ -16174,7 +18491,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `integrations.connection_not_found`\n- `integrations.connector_not_found`\n- `integrations.erp_run_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -16192,7 +18509,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `integrations.already_connected`\n- `integrations.credential_sealing_unavailable`\n- `integrations.erp_connection_not_usable`\n- `integrations.erp_nothing_to_sync`\n- `integrations.erp_provider_failed`\n- `integrations.erp_pull_unsupported`\n- `integrations.erp_stale_settings`\n- `integrations.invalid_transition`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -16216,7 +18533,7 @@
             "content": {
               "application/problem+json": {
                 "example": {
-                  "code": "integrations.invalid_connection",
+                  "code": "integrations.erp_batch_too_large",
                   "detail": "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.",
                   "errors": [
                     {
@@ -16227,14 +18544,14 @@
                   "request_id": "01JF8Z3K6Q2B7Y4N5W0X9C1D2E",
                   "status": 422,
                   "title": "Dados inválidos",
-                  "type": "https://docs.sellvex.com.br/problems/integrations.invalid_connection"
+                  "type": "https://docs.sellvex.com.br/problems/integrations.erp_batch_too_large"
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `integrations.erp_batch_too_large`\n- `integrations.erp_invalid_item`\n- `integrations.erp_invalid_settings`\n- `integrations.erp_not_an_erp`\n- `integrations.invalid_connection`\n- `integrations.invalid_connector`\n- `integrations.missing_field`\n- `integrations.no_tester`\n- `integrations.unknown_adapter`\n- `integrations.unknown_field`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
