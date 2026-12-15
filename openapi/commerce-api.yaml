@@ -39058,3 +39058,36 @@ servers:
     url: https://admin.sellvex.com.br
   - description: local stack
     url: http://localhost:8082
+tags:
+  - name: affiliates
+    x-displayName: Afiliados
+  - name: listings
+    x-displayName: Anúncios
+  - name: assist
+    x-displayName: Assistente
+  - name: reviews
+    x-displayName: Avaliações
+  - name: search
+    x-displayName: Busca
+  - name: channels
+    x-displayName: Canais de venda
+  - name: carts
+    x-displayName: Carrinhos
+  - name: catalog
+    x-displayName: Catálogo
+  - name: inventory
+    x-displayName: Estoque
+  - name: brand
+    x-displayName: Marca
+  - name: marketplace
+    x-displayName: Marketplace
+  - name: media
+    x-displayName: Mídia
+  - name: pricing
+    x-displayName: Preços
+  - name: promotions
+    x-displayName: Promoções
+  - name: health
+    x-displayName: Saúde do serviço
+  - name: storefront
+    x-displayName: Vitrine

@@ -37958,5 +37958,71 @@
       "description": "local stack",
       "url": "http://localhost:8083"
     }
+  ],
+  "tags": [
+    {
+      "name": "commissions",
+      "x-displayName": "Comissões"
+    },
+    {
+      "name": "reconciliation",
+      "x-displayName": "Conciliação"
+    },
+    {
+      "name": "dispatch",
+      "x-displayName": "Despacho"
+    },
+    {
+      "name": "returns",
+      "x-displayName": "Devoluções"
+    },
+    {
+      "name": "couriers",
+      "x-displayName": "Entregadores"
+    },
+    {
+      "name": "checkout",
+      "x-displayName": "Finalização de compra"
+    },
+    {
+      "name": "tax",
+      "x-displayName": "Fiscal"
+    },
+    {
+      "name": "shipping",
+      "x-displayName": "Frete"
+    },
+    {
+      "name": "payments",
+      "x-displayName": "Pagamentos"
+    },
+    {
+      "name": "orders",
+      "x-displayName": "Pedidos"
+    },
+    {
+      "name": "ledger",
+      "x-displayName": "Razão financeiro"
+    },
+    {
+      "name": "reporting",
+      "x-displayName": "Relatórios"
+    },
+    {
+      "name": "payouts",
+      "x-displayName": "Repasses"
+    },
+    {
+      "name": "risk",
+      "x-displayName": "Risco"
+    },
+    {
+      "name": "health",
+      "x-displayName": "Saúde do serviço"
+    },
+    {
+      "name": "storefront",
+      "x-displayName": "Vitrine"
+    }
   ]
 }

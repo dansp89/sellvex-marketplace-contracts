@@ -55678,3 +55678,34 @@ servers:
     url: https://admin.sellvex.com.br
   - description: local stack
     url: http://localhost:8080
+tags:
+  - name: audit
+    x-displayName: Auditoria
+  - name: extensions
+    x-displayName: Extensões
+  - name: identity
+    x-displayName: Identidade e acesso
+  - name: integrations
+    x-displayName: Integrações
+  - name: stores
+    x-displayName: Lojas
+  - name: brand
+    x-displayName: Marca
+  - name: notifications
+    x-displayName: Notificações
+  - name: cdl
+    x-displayName: Organização regional
+  - name: organizations
+    x-displayName: Organizações
+  - name: controlplane
+    x-displayName: Plano de controle
+  - name: privacy
+    x-displayName: Privacidade
+  - name: health
+    x-displayName: Saúde do serviço
+  - name: jobs
+    x-displayName: Tarefas
+  - name: storefront
+    x-displayName: Vitrine
+  - name: webhooks
+    x-displayName: Webhooks
