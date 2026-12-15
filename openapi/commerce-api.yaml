@@ -26,6 +26,14 @@ components:
     AdCampaign:
       additionalProperties: false
       properties:
+        attributed_orders:
+          description: The store's orders a click on the campaign led to, within the attribution window, not cancelled.
+          format: int64
+          type: integer
+        attributed_sales:
+          description: Their subtotal, centavos.
+          format: int64
+          type: integer
         bid:
           description: Centavos per click, per thousand impressions or per day, by billing_model.
           format: int64
@@ -66,6 +74,19 @@ components:
           type:
             - array
             - "null"
+        review_note:
+          description: Why the platform rejected the campaign.
+          type: string
+        review_status:
+          description: Only an approved campaign serves.
+          enum:
+            - pending
+            - approved
+            - rejected
+          type: string
+        reviewed_at:
+          format: date-time
+          type: string
         spent:
           description: What it was charged so far, centavos.
           format: int64
@@ -107,6 +128,9 @@ components:
         - created_at
         - updated_at
         - version
+        - review_status
+        - attributed_orders
+        - attributed_sales
       type: object
     AdCampaignBody:
       additionalProperties: false
@@ -177,6 +201,97 @@ components:
         - total
         - page
       type: object
+    AdCartLinkBody:
+      additionalProperties: false
+      properties:
+        cart_id:
+          format: uuid
+          type: string
+        store_id:
+          format: uuid
+          type: string
+        visitor:
+          description: The same session id the sponsored events carried. Only a digest of it is kept.
+          maxLength: 128
+          minLength: 8
+          type: string
+      required:
+        - store_id
+        - cart_id
+        - visitor
+      type: object
+    AdCharge:
+      additionalProperties: false
+      properties:
+        amount:
+          description: Centavos.
+          format: int64
+          type: integer
+        billing_model:
+          enum:
+            - cpc
+            - cpm
+            - daily
+          type: string
+        campaign_id:
+          format: uuid
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        currency:
+          type: string
+        id:
+          format: uuid
+          type: string
+        organization_share:
+          description: The organization's part of amount, centavos, frozen on the charge.
+          format: int64
+          type: integer
+        refund_note:
+          type: string
+        refund_reason:
+          enum:
+            - invalid_click
+            - fraud
+            - other
+          type: string
+        refunded_at:
+          format: date-time
+          type: string
+        store_id:
+          format: uuid
+          type: string
+      required:
+        - id
+        - campaign_id
+        - store_id
+        - billing_model
+        - amount
+        - organization_share
+        - currency
+        - created_at
+      type: object
+    AdChargePage:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/AdCharge"
+          type:
+            - array
+            - "null"
+        page:
+          format: int64
+          type: integer
+        total:
+          format: int64
+          type: integer
+      required:
+        - items
+        - total
+        - page
+      type: object
     AdEventBody:
       additionalProperties: false
       properties:
@@ -202,12 +317,44 @@ components:
         - kind
         - visitor
       type: object
+    AdRefundBody:
+      additionalProperties: false
+      properties:
+        note:
+          description: Required when reason is other.
+          maxLength: 500
+          type: string
+        reason:
+          enum:
+            - invalid_click
+            - fraud
+            - other
+          type: string
+      required:
+        - reason
+      type: object
+    AdRejectBody:
+      additionalProperties: false
+      properties:
+        note:
+          maxLength: 500
+          minLength: 1
+          type: string
+      required:
+        - note
+      type: object
     AdSettings:
       additionalProperties: false
       properties:
         advertiser_chooses:
           description: When true the store picks one of billing_models; when false every campaign uses default_model.
           type: boolean
+        attribution_window_days:
+          description: How many days after a click on a campaign a sale of the same store is attributed to it (last click).
+          format: int64
+          maximum: 90
+          minimum: 1
+          type: integer
         billing_models:
           description: "Models a campaign may use: cpc (per click), cpm (per thousand impressions), daily (per day shown)."
           items:
@@ -215,10 +362,30 @@ components:
           type:
             - array
             - "null"
+        blocked_categories:
+          description: Category names (folded) no campaign may promote, at any level of a product's category path.
+          items:
+            type: string
+          maxItems: 200
+          type:
+            - array
+            - "null"
         click_window_seconds:
           description: How long the same visitor's repeated impression or click on a campaign is not counted again.
           format: int64
           type: integer
+        counter_shards:
+          description: Counter rows per campaign in sharded mode.
+          format: int64
+          maximum: 64
+          minimum: 1
+          type: integer
+        counting_mode:
+          description: strict locks the campaign on every event and never spends past the budget; sharded counts with no lock, for scale, and may pass the budget by up to overspend_bp.
+          enum:
+            - strict
+            - sharded
+          type: string
         currency:
           type: string
         default_model:
@@ -251,6 +418,24 @@ components:
           description: Lowest bid per day, centavos.
           format: int64
           type: integer
+        organization_share_bp:
+          description: The regional organization's part of each charge, in basis points; the rest is the platform's. Frozen on each charge.
+          format: int64
+          maximum: 10000
+          minimum: 0
+          type: integer
+        overspend_bp:
+          description: How far past its budget a campaign may spend in sharded mode, in basis points (200 = 2%).
+          format: int64
+          maximum: 2000
+          minimum: 0
+          type: integer
+        review_mode:
+          description: automatic approves a campaign whose products are in no blocked category; manual holds every new campaign, and every change of its products, until an operator approves it.
+          enum:
+            - automatic
+            - manual
+          type: string
         updated_at:
           format: date-time
           type: string
@@ -274,12 +459,25 @@ components:
         - updated_at
         - updated_by
         - version
+        - counting_mode
+        - counter_shards
+        - overspend_bp
+        - blocked_categories
+        - review_mode
+        - organization_share_bp
+        - attribution_window_days
       type: object
     AdSettingsBody:
       additionalProperties: false
       properties:
         advertiser_chooses:
           type: boolean
+        attribution_window_days:
+          description: How many days after a click on a campaign a sale of the same store is attributed to it (last click).
+          format: int64
+          maximum: 90
+          minimum: 1
+          type: integer
         billing_models:
           description: Any of cpc, cpm, daily.
           items:
@@ -289,11 +487,31 @@ components:
           type:
             - array
             - "null"
+        blocked_categories:
+          description: Category names (folded) no campaign may promote, at any level of a product's category path.
+          items:
+            type: string
+          maxItems: 200
+          type:
+            - array
+            - "null"
         click_window_seconds:
           format: int64
           maximum: 86400
           minimum: 60
           type: integer
+        counter_shards:
+          description: Counter rows per campaign in sharded mode.
+          format: int64
+          maximum: 64
+          minimum: 1
+          type: integer
+        counting_mode:
+          description: strict locks the campaign on every event and never spends past the budget; sharded counts with no lock, for scale, and may pass the budget by up to overspend_bp.
+          enum:
+            - strict
+            - sharded
+          type: string
         default_model:
           enum:
             - cpc
@@ -327,6 +545,24 @@ components:
           maximum: 100000000
           minimum: 1
           type: integer
+        organization_share_bp:
+          description: The regional organization's part of each charge, in basis points; the rest is the platform's. Frozen on each charge.
+          format: int64
+          maximum: 10000
+          minimum: 0
+          type: integer
+        overspend_bp:
+          description: How far past its budget a campaign may spend in sharded mode, in basis points (200 = 2%).
+          format: int64
+          maximum: 2000
+          minimum: 0
+          type: integer
+        review_mode:
+          description: automatic approves a campaign whose products are in no blocked category; manual holds every new campaign, and every change of its products, until an operator approves it.
+          enum:
+            - automatic
+            - manual
+          type: string
       required:
         - enabled
         - billing_models
@@ -338,6 +574,13 @@ components:
         - min_budget
         - max_slots
         - click_window_seconds
+        - counting_mode
+        - counter_shards
+        - overspend_bp
+        - blocked_categories
+        - review_mode
+        - organization_share_bp
+        - attribution_window_days
       type: object
     AddCodeInputBody:
       additionalProperties: false
@@ -7023,15 +7266,15 @@ paths:
       x-sellvex-performance-class: public-read
       x-sellvex-replica-allowed: true
       x-sellvex-replica-max-lag-ms: 5000
-  /v1/marketplace/sponsored-events:
+  /v1/marketplace/sponsored-carts:
     post:
-      description: For a visitor with no credential. The same visitor counts once per campaign, kind and window (click_window_seconds of the configuration); a campaign not serving, or a product it does not promote, is ignored. A counted click of a cpc campaign, every thousand impressions of a cpm one and the first impression of a day of a daily one charge the campaign, never past its budget, and each charge is posted to the ledger once.
-      operationId: ads.events.create
+      description: For a visitor with no credential. A sale placed from this cart is attributed to the store's campaign the visitor last clicked within the attribution window (DEC-ADS-002). Only a digest of the visitor is kept; calling it again moves the cart.
+      operationId: ads.cartLinks.create
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdEventBody"
+              $ref: "#/components/schemas/AdCartLinkBody"
         required: true
       responses:
         "204":
@@ -7070,23 +7313,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -7145,7 +7390,182 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
+            - `ads.invalid_settings`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.unavailable
+                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.unavailable
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+
+            Códigos possíveis (`code`):
+            - `service.unavailable`
+      summary: Tie a visitor's cart to the visitor's sponsored clicks
+      tags:
+        - ads
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-replica-allowed: false
+  /v1/marketplace/sponsored-events:
+    post:
+      description: For a visitor with no credential. The same visitor counts once per campaign, kind and window (click_window_seconds of the configuration); a campaign not serving, or a product it does not promote, is ignored. A counted click of a cpc campaign, every thousand impressions of a cpm one and the first impression of a day of a daily one charge the campaign, never past its budget, and each charge is posted to the ledger once.
+      operationId: ads.events.create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdEventBody"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.malformed
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.malformed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.malformed`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: ads.campaign_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/ads.campaign_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `ads.campaign_not_found`
+            - `ads.charge_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: ads.charge_already_refunded
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
+            - `ads.concurrent_write`
+            - `ads.disabled`
+            - `ads.invalid_state`
+            - `request.conflict`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.sellvex.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.sellvex.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: ads.billing_model_not_allowed
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/ads.billing_model_not_allowed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
+            - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.validation_failed`
         "500":
@@ -7187,7 +7607,7 @@ paths:
         - ads
       x-sellvex-cache-policy: none
       x-sellvex-latency-budget-p99-ms: 300
-      x-sellvex-max-database-queries: 8
+      x-sellvex-max-database-queries: 10
       x-sellvex-performance-class: transactional-write
       x-sellvex-replica-allowed: false
   /v1/marketplace/stores:
@@ -8760,6 +9180,17 @@ paths:
           schema:
             description: Only this store's campaigns (uuid).
             type: string
+        - description: Only campaigns in this review status.
+          explode: false
+          in: query
+          name: review
+          schema:
+            description: Only campaigns in this review status.
+            enum:
+              - pending
+              - approved
+              - rejected
+            type: string
       responses:
         "200":
           content:
@@ -8823,23 +9254,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -8864,7 +9297,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.validation_failed`
         "500":
@@ -8913,6 +9349,374 @@ paths:
       x-sellvex-max-database-queries: 2
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: ads.campaigns.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/ads/campaigns/{campaign_id}:
+    get:
+      operationId: ads.platformCampaigns.get
+      parameters:
+        - in: path
+          name: campaign_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdCampaign"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: ads.campaign_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/ads.campaign_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `ads.campaign_not_found`
+            - `ads.charge_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: ads.charge_already_refunded
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
+            - `ads.concurrent_write`
+            - `ads.disabled`
+            - `ads.invalid_state`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: ads.billing_model_not_allowed
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/ads.billing_model_not_allowed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
+            - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
+            - `ads.invalid_settings`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.unavailable
+                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.unavailable
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+
+            Códigos possíveis (`code`):
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Read any store's campaign
+      tags:
+        - ads
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 1
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: ads.campaigns.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/ads/campaigns/{campaign_id}/approve:
+    post:
+      operationId: ads.platformCampaigns.approve
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: campaign_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdCampaign"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: ads.campaign_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/ads.campaign_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `ads.campaign_not_found`
+            - `ads.charge_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: ads.charge_already_refunded
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
+            - `ads.concurrent_write`
+            - `ads.disabled`
+            - `ads.invalid_state`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: ads.billing_model_not_allowed
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/ads.billing_model_not_allowed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
+            - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
+            - `ads.invalid_settings`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.unavailable
+                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.unavailable
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+
+            Códigos possíveis (`code`):
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Approve a campaign under review
+      tags:
+        - ads
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 8
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: ads.campaigns.suspend
       x-sellvex-replica-allowed: false
       x-sellvex-scope: platform
   /v1/platform/ads/campaigns/{campaign_id}/reinstate:
@@ -9014,23 +9818,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -9056,7 +9862,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -9097,6 +9906,245 @@ paths:
       security:
         - bearer: []
       summary: Lift the platform's suspension of a campaign
+      tags:
+        - ads
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 8
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: ads.campaigns.suspend
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/ads/campaigns/{campaign_id}/reject:
+    post:
+      description: The campaign stops serving until the store edits it; the store reads the reason (DEC-ADS-002).
+      operationId: ads.platformCampaigns.reject
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: campaign_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdRejectBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdCampaign"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: ads.campaign_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/ads.campaign_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `ads.campaign_not_found`
+            - `ads.charge_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: ads.charge_already_refunded
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
+            - `ads.concurrent_write`
+            - `ads.disabled`
+            - `ads.invalid_state`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.sellvex.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.sellvex.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: ads.billing_model_not_allowed
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/ads.billing_model_not_allowed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
+            - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
+            - `ads.invalid_settings`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.unavailable
+                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.unavailable
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+
+            Códigos possíveis (`code`):
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Reject a campaign under review
       tags:
         - ads
       x-sellvex-actor-types:
@@ -9207,23 +10255,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -9249,7 +10299,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -9299,6 +10352,622 @@ paths:
       x-sellvex-max-database-queries: 8
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: ads.campaigns.suspend
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/ads/charges:
+    get:
+      description: Newest first, with the organization's share and any refund.
+      operationId: ads.platformCharges.list
+      parameters:
+        - description: Only this campaign's charges (uuid).
+          explode: false
+          in: query
+          name: campaign_id
+          schema:
+            description: Only this campaign's charges (uuid).
+            type: string
+        - description: Only this store's charges (uuid).
+          explode: false
+          in: query
+          name: store_id
+          schema:
+            description: Only this store's charges (uuid).
+            type: string
+        - description: Only refunded, or only not refunded, charges.
+          explode: false
+          in: query
+          name: refunded
+          schema:
+            description: Only refunded, or only not refunded, charges.
+            enum:
+              - "true"
+              - "false"
+            type: string
+        - explode: false
+          in: query
+          name: page
+          schema:
+            format: int64
+            maximum: 1000
+            minimum: 0
+            type: integer
+        - description: Page size; 20 when absent.
+          explode: false
+          in: query
+          name: limit
+          schema:
+            description: Page size; 20 when absent.
+            format: int64
+            maximum: 100
+            minimum: 0
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdChargePage"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: ads.campaign_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/ads.campaign_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `ads.campaign_not_found`
+            - `ads.charge_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: ads.charge_already_refunded
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
+            - `ads.concurrent_write`
+            - `ads.disabled`
+            - `ads.invalid_state`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: ads.billing_model_not_allowed
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/ads.billing_model_not_allowed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
+            - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
+            - `ads.invalid_settings`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.unavailable
+                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.unavailable
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+
+            Códigos possíveis (`code`):
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: List every store's ad charges
+      tags:
+        - ads
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 2
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: ads.campaigns.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/ads/charges/{charge_id}:
+    get:
+      operationId: ads.platformCharges.get
+      parameters:
+        - in: path
+          name: charge_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdCharge"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: ads.campaign_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/ads.campaign_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `ads.campaign_not_found`
+            - `ads.charge_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: ads.charge_already_refunded
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
+            - `ads.concurrent_write`
+            - `ads.disabled`
+            - `ads.invalid_state`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: ads.billing_model_not_allowed
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/ads.billing_model_not_allowed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
+            - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
+            - `ads.invalid_settings`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.unavailable
+                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.unavailable
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+
+            Códigos possíveis (`code`):
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Read an ad charge
+      tags:
+        - ads
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 1
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: ads.campaigns.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/ads/charges/{charge_id}/refund:
+    post:
+      description: An invalid click, fraud or another reason the operator writes down. The campaign's spend falls by the charge, an exhausted campaign serves again, and the ledger reverses the charge, the organization's share included, once (DEC-ADS-002).
+      operationId: ads.platformCharges.refund
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: charge_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdRefundBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdCharge"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: ads.campaign_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/ads.campaign_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `ads.campaign_not_found`
+            - `ads.charge_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: ads.charge_already_refunded
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
+            - `ads.concurrent_write`
+            - `ads.disabled`
+            - `ads.invalid_state`
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.sellvex.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.sellvex.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: ads.billing_model_not_allowed
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/ads.billing_model_not_allowed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
+            - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
+            - `ads.invalid_settings`
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.unavailable
+                detail: Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.unavailable
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After.
+
+            Códigos possíveis (`code`):
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Refund an ad charge to its store
+      tags:
+        - ads
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 8
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: ads.settings.manage
       x-sellvex-replica-allowed: false
       x-sellvex-scope: platform
   /v1/platform/ads/settings:
@@ -9367,23 +11036,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -9408,7 +11079,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.validation_failed`
         "500":
@@ -9460,7 +11134,7 @@ paths:
       x-sellvex-replica-allowed: false
       x-sellvex-scope: platform
     put:
-      description: The on/off switch, the billing models offered, the default, whether the advertiser chooses, minimum bids and budget, slots on top and the anti-fraud window. Existing campaigns keep the model and bid they were created with.
+      description: The on/off switch, the billing models offered, the default, whether the advertiser chooses, minimum bids and budget, slots on top and the anti-fraud window; and (DEC-ADS-002) how events are counted and the tolerance past the budget, the blocked categories, the review mode, the organization's share of each charge and the attribution window. Existing campaigns keep the model and bid they were created with.
       operationId: ads.settings.put
       parameters:
         - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
@@ -9558,23 +11232,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -9634,7 +11310,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -16160,23 +17839,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -16218,7 +17899,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.validation_failed`
         "500":
@@ -16377,23 +18061,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -16470,7 +18156,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -16605,23 +18294,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -16663,7 +18354,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.validation_failed`
         "500":
@@ -16828,23 +18522,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -16921,7 +18617,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -17082,23 +18781,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -17141,7 +18842,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -17302,23 +19006,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -17361,7 +19067,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -17491,23 +19200,25 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.campaign_not_found`
+            - `ads.charge_not_found`
             - `request.not_found`
         "409":
           content:
             application/problem+json:
               example:
-                code: ads.concurrent_write
+                code: ads.charge_already_refunded
                 detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
                 request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
                 status: 409
                 title: Conflito com o estado atual
-                type: https://docs.sellvex.com.br/problems/ads.concurrent_write
+                type: https://docs.sellvex.com.br/problems/ads.charge_already_refunded
               schema:
                 $ref: "#/components/schemas/Problem"
           description: |-
             **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
 
             Códigos possíveis (`code`):
+            - `ads.charge_already_refunded`
             - `ads.concurrent_write`
             - `ads.disabled`
             - `ads.invalid_state`
@@ -17549,7 +19260,10 @@ paths:
 
             Códigos possíveis (`code`):
             - `ads.billing_model_not_allowed`
+            - `ads.category_blocked`
             - `ads.invalid_campaign`
+            - `ads.invalid_refund`
+            - `ads.invalid_review`
             - `ads.invalid_settings`
             - `request.validation_failed`
         "500":

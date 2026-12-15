@@ -82,6 +82,52 @@
         {
           "name": "amount",
           "type": "integer"
+        },
+        {
+          "name": "organization_share",
+          "type": "integer",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "module": "ads",
+      "type": "ad_charge.refunded",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.ads.ad_charge.refunded.v1",
+      "payload": [
+        {
+          "name": "charge_id",
+          "type": "uuid"
+        },
+        {
+          "name": "campaign_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        },
+        {
+          "name": "organization_share",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "reason",
+          "type": "string"
         }
       ]
     },
