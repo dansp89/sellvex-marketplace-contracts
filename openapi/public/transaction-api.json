@@ -4961,6 +4961,10 @@
               "array",
               "null"
             ]
+          },
+          "next_cursor": {
+            "description": "Present when there are more returns; absent when one order was asked.",
+            "type": "string"
           }
         },
         "required": [
@@ -8498,7 +8502,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.run_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -8540,7 +8544,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `loyalty.invalid_run`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -8701,7 +8705,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.run_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -8743,7 +8747,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `loyalty.invalid_run`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -8911,7 +8915,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.run_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -8971,7 +8975,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `loyalty.invalid_run`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -9115,7 +9119,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.run_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -9175,7 +9179,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `loyalty.invalid_run`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -9359,7 +9363,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.run_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -9455,7 +9459,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `loyalty.invalid_run`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -11777,7 +11781,7 @@
                 }
               }
             },
-            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
+            "description": "**Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.\n\nCódigos possíveis (`code`):\n- `loyalty.override_not_found`\n- `loyalty.run_not_found`\n- `loyalty.store_not_found`\n- `request.not_found`"
           },
           "409": {
             "content": {
@@ -11819,7 +11823,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `loyalty.invalid_mode`\n- `loyalty.invalid_points`\n- `loyalty.invalid_rules`\n- `loyalty.invalid_run`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -29567,7 +29571,7 @@
     },
     "/v1/stores/{store_id}/my-returns": {
       "get": {
-        "description": "The return requests over one of the authenticated buyer's orders, newest first.",
+        "description": "The return requests of the authenticated buyer in this store, newest first: over one of their orders with seller_order_id, or over all of them, paged by cursor and filtered by status. Another buyer's order answers 404.",
         "operationId": "returns.myReturns.list",
         "parameters": [
           {
@@ -29580,13 +29584,51 @@
             }
           },
           {
+            "description": "One order's returns, all of them on one page. Absent, every return over the buyer's orders in this store, paged by cursor.",
             "explode": false,
             "in": "query",
             "name": "seller_order_id",
-            "required": true,
             "schema": {
+              "description": "One order's returns, all of them on one page. Absent, every return over the buyer's orders in this store, paged by cursor.",
               "format": "uuid",
               "type": "string"
+            }
+          },
+          {
+            "description": "Only returns in these states: requested, approved, refused, received, refunded, cancelled.",
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "description": "Only returns in these states: requested, approved, refused, received, refunded, cancelled.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 6,
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "maxLength": 512,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "format": "int64",
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
             }
           }
         ],
@@ -29757,7 +29799,7 @@
             "bearer": []
           }
         ],
-        "summary": "List the returns of my order",
+        "summary": "List my returns",
         "tags": [
           "returns"
         ],

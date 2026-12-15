@@ -488,6 +488,13 @@
               "null"
             ]
           },
+          "click_retention_days": {
+            "description": "How many days a click and a cart's tie to a visitor are kept for attribution; a job deletes older ones in batches. Never below attribution_window_days. Default 120.",
+            "format": "int64",
+            "maximum": 3650,
+            "minimum": 1,
+            "type": "integer"
+          },
           "click_window_seconds": {
             "description": "How long the same visitor's repeated impression or click on a campaign is not counted again.",
             "format": "int64",
@@ -604,7 +611,8 @@
           "blocked_categories",
           "review_mode",
           "organization_share_bp",
-          "attribution_window_days"
+          "attribution_window_days",
+          "click_retention_days"
         ],
         "type": "object"
       },
@@ -643,6 +651,13 @@
               "array",
               "null"
             ]
+          },
+          "click_retention_days": {
+            "description": "How many days a click is kept for attribution, never below attribution_window_days. Absent keeps what is saved.",
+            "format": "int64",
+            "maximum": 3650,
+            "minimum": 1,
+            "type": "integer"
           },
           "click_window_seconds": {
             "format": "int64",

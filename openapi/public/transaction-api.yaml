@@ -3683,6 +3683,9 @@ components:
           type:
             - array
             - "null"
+        next_cursor:
+          description: Present when there are more returns; absent when one order was asked.
+          type: string
       required:
         - items
       type: object
@@ -6530,6 +6533,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `loyalty.override_not_found`
+            - `loyalty.run_not_found`
             - `loyalty.store_not_found`
             - `request.not_found`
         "409":
@@ -6575,6 +6579,7 @@ paths:
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
             - `loyalty.invalid_rules`
+            - `loyalty.invalid_run`
             - `request.validation_failed`
         "500":
           content:
@@ -6717,6 +6722,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `loyalty.override_not_found`
+            - `loyalty.run_not_found`
             - `loyalty.store_not_found`
             - `request.not_found`
         "409":
@@ -6762,6 +6768,7 @@ paths:
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
             - `loyalty.invalid_rules`
+            - `loyalty.invalid_run`
             - `request.validation_failed`
         "500":
           content:
@@ -6914,6 +6921,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `loyalty.override_not_found`
+            - `loyalty.run_not_found`
             - `loyalty.store_not_found`
             - `request.not_found`
         "409":
@@ -6977,6 +6985,7 @@ paths:
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
             - `loyalty.invalid_rules`
+            - `loyalty.invalid_run`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -7108,6 +7117,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `loyalty.override_not_found`
+            - `loyalty.run_not_found`
             - `loyalty.store_not_found`
             - `request.not_found`
         "409":
@@ -7170,6 +7180,7 @@ paths:
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
             - `loyalty.invalid_rules`
+            - `loyalty.invalid_run`
             - `request.validation_failed`
         "500":
           content:
@@ -7332,6 +7343,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `loyalty.override_not_found`
+            - `loyalty.run_not_found`
             - `loyalty.store_not_found`
             - `request.not_found`
         "409":
@@ -7429,6 +7441,7 @@ paths:
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
             - `loyalty.invalid_rules`
+            - `loyalty.invalid_run`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -9761,6 +9774,7 @@ paths:
 
             Códigos possíveis (`code`):
             - `loyalty.override_not_found`
+            - `loyalty.run_not_found`
             - `loyalty.store_not_found`
             - `request.not_found`
         "409":
@@ -9806,6 +9820,7 @@ paths:
             - `loyalty.invalid_mode`
             - `loyalty.invalid_points`
             - `loyalty.invalid_rules`
+            - `loyalty.invalid_run`
             - `request.validation_failed`
         "500":
           content:
@@ -27387,7 +27402,7 @@ paths:
       x-sellvex-scope: store
   /v1/stores/{store_id}/my-returns:
     get:
-      description: The return requests over one of the authenticated buyer's orders, newest first.
+      description: "The return requests of the authenticated buyer in this store, newest first: over one of their orders with seller_order_id, or over all of them, paged by cursor and filtered by status. Another buyer's order answers 404."
       operationId: returns.myReturns.list
       parameters:
         - in: path
@@ -27396,13 +27411,40 @@ paths:
           schema:
             format: uuid
             type: string
-        - explode: false
+        - description: One order's returns, all of them on one page. Absent, every return over the buyer's orders in this store, paged by cursor.
+          explode: false
           in: query
           name: seller_order_id
-          required: true
           schema:
+            description: One order's returns, all of them on one page. Absent, every return over the buyer's orders in this store, paged by cursor.
             format: uuid
             type: string
+        - description: "Only returns in these states: requested, approved, refused, received, refunded, cancelled."
+          explode: false
+          in: query
+          name: status
+          schema:
+            description: "Only returns in these states: requested, approved, refused, received, refunded, cancelled."
+            items:
+              type: string
+            maxItems: 6
+            type:
+              - array
+              - "null"
+        - explode: false
+          in: query
+          name: cursor
+          schema:
+            maxLength: 512
+            type: string
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 200
+            minimum: 1
+            type: integer
       responses:
         "200":
           content:
@@ -27586,7 +27628,7 @@ paths:
             - `service.unavailable`
       security:
         - bearer: []
-      summary: List the returns of my order
+      summary: List my returns
       tags:
         - returns
       x-sellvex-actor-types:
