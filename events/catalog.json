@@ -50,6 +50,42 @@
   ],
   "events": [
     {
+      "module": "ads",
+      "type": "ad_charge.billed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.ads.ad_charge.billed.v1",
+      "payload": [
+        {
+          "name": "charge_id",
+          "type": "uuid"
+        },
+        {
+          "name": "campaign_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "billing_model",
+          "type": "string"
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "type": "integer"
+        }
+      ]
+    },
+    {
       "module": "carts",
       "type": "cart.abandoned",
       "version": 1,
@@ -3421,6 +3457,36 @@
         {
           "name": "price_amount",
           "type": "integer"
+        }
+      ]
+    },
+    {
+      "module": "stores",
+      "type": "application.changed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.stores.application.changed.v1",
+      "payload": [
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "approval",
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "applicant_actor",
+          "type": "string",
+          "optional": true
         }
       ]
     },

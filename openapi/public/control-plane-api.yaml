@@ -9932,6 +9932,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -9954,10 +9955,13 @@ paths:
             - `edge.invalid_hostname`
             - `edge.invalid_transition`
             - `request.conflict`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "421":
           content:
@@ -10000,7 +10004,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -10162,6 +10168,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -10185,10 +10192,13 @@ paths:
             - `edge.invalid_transition`
             - `request.conflict`
             - `request.idempotency_in_progress`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "413":
           content:
@@ -10266,7 +10276,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -10430,6 +10442,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -10453,10 +10466,13 @@ paths:
             - `edge.invalid_transition`
             - `request.conflict`
             - `request.idempotency_in_progress`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "413":
           content:
@@ -10534,7 +10550,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -11809,6 +11827,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -11831,10 +11850,13 @@ paths:
             - `edge.invalid_hostname`
             - `edge.invalid_transition`
             - `request.conflict`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "421":
           content:
@@ -11877,7 +11899,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -12016,6 +12040,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -12038,10 +12063,13 @@ paths:
             - `edge.invalid_hostname`
             - `edge.invalid_transition`
             - `request.conflict`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "421":
           content:
@@ -12084,7 +12112,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -12217,6 +12247,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -12239,10 +12270,13 @@ paths:
             - `edge.invalid_hostname`
             - `edge.invalid_transition`
             - `request.conflict`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "421":
           content:
@@ -12285,7 +12319,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -12447,6 +12483,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -12470,10 +12507,13 @@ paths:
             - `edge.invalid_transition`
             - `request.conflict`
             - `request.idempotency_in_progress`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "413":
           content:
@@ -12551,7 +12591,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -12715,6 +12757,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -12738,10 +12781,13 @@ paths:
             - `edge.invalid_transition`
             - `request.conflict`
             - `request.idempotency_in_progress`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "413":
           content:
@@ -12819,7 +12865,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -12979,6 +13027,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -13002,10 +13051,13 @@ paths:
             - `edge.invalid_transition`
             - `request.conflict`
             - `request.idempotency_in_progress`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "421":
           content:
@@ -13049,7 +13101,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -13213,6 +13267,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -13236,10 +13291,13 @@ paths:
             - `edge.invalid_transition`
             - `request.conflict`
             - `request.idempotency_in_progress`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "421":
           content:
@@ -13283,7 +13341,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -16330,6 +16390,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -16353,10 +16414,13 @@ paths:
             - `edge.invalid_transition`
             - `request.conflict`
             - `request.idempotency_in_progress`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "421":
           content:
@@ -16400,7 +16464,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -16531,6 +16597,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -16553,10 +16620,13 @@ paths:
             - `edge.invalid_hostname`
             - `edge.invalid_transition`
             - `request.conflict`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "421":
           content:
@@ -16599,7 +16669,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -16761,6 +16833,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -16784,10 +16857,13 @@ paths:
             - `edge.invalid_transition`
             - `request.conflict`
             - `request.idempotency_in_progress`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "413":
           content:
@@ -16865,7 +16941,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
@@ -17023,6 +17101,7 @@ paths:
             Códigos possíveis (`code`):
             - `edge.hostname_unknown`
             - `request.not_found`
+            - `stores.application_not_found`
             - `stores.contact_message_not_found`
             - `stores.store_not_found`
         "409":
@@ -17046,10 +17125,13 @@ paths:
             - `edge.invalid_transition`
             - `request.conflict`
             - `request.idempotency_in_progress`
+            - `stores.application_locked`
+            - `stores.application_not_in_review`
             - `stores.branding_media_not_ready`
             - `stores.concurrent_modification`
             - `stores.contact_rate_limited`
             - `stores.invalid_transition`
+            - `stores.onboarding_policy_is_managed`
             - `stores.store_unavailable`
         "421":
           content:
@@ -17093,7 +17175,9 @@ paths:
             - `stores.account_not_in_organization`
             - `stores.branding_media_not_found`
             - `stores.branding_media_not_ready`
+            - `stores.invalid_application`
             - `stores.invalid_contact_message`
+            - `stores.invalid_onboarding_policy`
             - `stores.invalid_store`
             - `stores.region_without_cell`
         "500":
