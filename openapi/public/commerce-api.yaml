@@ -5075,7 +5075,7 @@ paths:
         - health
   /v1/marketplace/browse:
     get:
-      description: "Every open store's published products, filtered by term, category, store, brand, option, department, price, rating, stock and deals, in one of seven orders (the platform's default when none is asked), with the counts a buyer refines by. Prices and stock here only filter and sort and may be seconds behind (DEC-SEARCH-002): what a buyer is shown is read from the product. Paged up to 1000 results. The first page may start with sponsored products (sponsored: true) matching the same filters, besides the limit; they are not repeated below."
+      description: "Every open store's published products, filtered by term, category, store, brand, option, department, price, rating, stock and deals, in one of eight orders (the platform's default when none is asked), with the counts a buyer refines by. Prices and stock here only filter and sort and may be seconds behind (DEC-SEARCH-002): what a buyer is shown is read from the product. Paged up to 1000 results. The first page may start with sponsored products (sponsored: true) matching the same filters, besides the limit; they are not repeated below."
       operationId: listings.browse.list
       parameters:
         - description: Words the title must contain; empty browses everything.
@@ -5175,12 +5175,12 @@ paths:
           schema:
             description: Only discounted products.
             type: boolean
-        - description: Order; relevance needs q, and is newest without it. Absent follows the platform's default (DEC-SEARCH-004). nearest needs city or state, and is the platform's fallback order without them.
+        - description: Order; relevance needs q, and is newest without it. Absent follows the platform's default (DEC-SEARCH-004). nearest needs lat and lng, or city or state, and is the platform's fallback order without them. best_sellers is the units sold in the platform's window (DEC-SEARCH-005).
           explode: false
           in: query
           name: sort
           schema:
-            description: Order; relevance needs q, and is newest without it. Absent follows the platform's default (DEC-SEARCH-004). nearest needs city or state, and is the platform's fallback order without them.
+            description: Order; relevance needs q, and is newest without it. Absent follows the platform's default (DEC-SEARCH-004). nearest needs lat and lng, or city or state, and is the platform's fallback order without them. best_sellers is the units sold in the platform's window (DEC-SEARCH-005).
             enum:
               - nearest
               - relevance
@@ -5189,7 +5189,28 @@ paths:
               - price_desc
               - rating
               - discount
+              - best_sellers
             type: string
+        - description: "The buyer's latitude, for nearest: stores within the platform's radius come by distance in km, then the rest. Sent with lng; 0 and 0 is unknown. Never filters."
+          explode: false
+          in: query
+          name: lat
+          schema:
+            description: "The buyer's latitude, for nearest: stores within the platform's radius come by distance in km, then the rest. Sent with lng; 0 and 0 is unknown. Never filters."
+            format: double
+            maximum: 90
+            minimum: -90
+            type: number
+        - description: The buyer's longitude, with lat.
+          explode: false
+          in: query
+          name: lng
+          schema:
+            description: The buyer's longitude, with lat.
+            format: double
+            maximum: 180
+            minimum: -180
+            type: number
         - description: "The buyer's city, for nearest: stores in it come first. Never filters."
           explode: false
           in: query

@@ -4061,6 +4061,25 @@
       "MarketplaceRanking": {
         "additionalProperties": false,
         "properties": {
+          "best_sellers_days": {
+            "description": "The window, in days, of the units sold that best_sellers sorts by.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "engine": {
+            "description": "What answers the marketplace browse, search and shop directory. opensearch falls back to postgres while the cluster fails or is not configured.",
+            "type": "string"
+          },
+          "engines": {
+            "description": "Every engine engine accepts.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "fallback": {
             "description": "Breaks the ties of primary, and is the whole order when primary is nearest and the buyer's location is unknown.",
             "type": "string"
@@ -4074,6 +4093,15 @@
               "array",
               "null"
             ]
+          },
+          "nearest_radius_km": {
+            "description": "nearest sorts by distance the stores up to this many km from the buyer's coordinates; farther stores come after them. 0 is no bound.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "opensearch_configured": {
+            "description": "Whether an OpenSearch cluster is registered for the platform (integration opensearch).",
+            "type": "boolean"
           },
           "primary": {
             "description": "First criterion of a browse that asks no order. nearest puts the stores in the buyer's city first, then in their state.",
@@ -4107,13 +4135,33 @@
           "fallback",
           "version",
           "primary_orders",
-          "fallback_orders"
+          "fallback_orders",
+          "engine",
+          "engines",
+          "opensearch_configured",
+          "nearest_radius_km",
+          "best_sellers_days"
         ],
         "type": "object"
       },
       "MarketplaceRankingFields": {
         "additionalProperties": false,
         "properties": {
+          "best_sellers_days": {
+            "description": "Absent keeps the current window.",
+            "format": "int64",
+            "maximum": 365,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "engine": {
+            "description": "Absent keeps the current engine.",
+            "enum": [
+              "postgres",
+              "opensearch"
+            ],
+            "type": "string"
+          },
           "expected_version": {
             "description": "The version last read; the write is refused with 409 when it changed since.",
             "format": "int64",
@@ -4127,9 +4175,17 @@
               "rating",
               "price_asc",
               "price_desc",
-              "discount"
+              "discount",
+              "best_sellers"
             ],
             "type": "string"
+          },
+          "nearest_radius_km": {
+            "description": "Absent keeps the current radius. 0 is no bound.",
+            "format": "int64",
+            "maximum": 5000,
+            "minimum": 0,
+            "type": "integer"
           },
           "primary": {
             "enum": [
@@ -4139,7 +4195,8 @@
               "rating",
               "price_asc",
               "price_desc",
-              "discount"
+              "discount",
+              "best_sellers"
             ],
             "type": "string"
           }
@@ -8644,7 +8701,7 @@
     },
     "/v1/marketplace/browse": {
       "get": {
-        "description": "Every open store's published products, filtered by term, category, store, brand, option, department, price, rating, stock and deals, in one of seven orders (the platform's default when none is asked), with the counts a buyer refines by. Prices and stock here only filter and sort and may be seconds behind (DEC-SEARCH-002): what a buyer is shown is read from the product. Paged up to 1000 results. The first page may start with sponsored products (sponsored: true) matching the same filters, besides the limit; they are not repeated below.",
+        "description": "Every open store's published products, filtered by term, category, store, brand, option, department, price, rating, stock and deals, in one of eight orders (the platform's default when none is asked), with the counts a buyer refines by. Prices and stock here only filter and sort and may be seconds behind (DEC-SEARCH-002): what a buyer is shown is read from the product. Paged up to 1000 results. The first page may start with sponsored products (sponsored: true) matching the same filters, besides the limit; they are not repeated below.",
         "operationId": "listings.browse.list",
         "parameters": [
           {
@@ -8782,12 +8839,12 @@
             }
           },
           {
-            "description": "Order; relevance needs q, and is newest without it. Absent follows the platform's default (DEC-SEARCH-004). nearest needs city or state, and is the platform's fallback order without them.",
+            "description": "Order; relevance needs q, and is newest without it. Absent follows the platform's default (DEC-SEARCH-004). nearest needs lat and lng, or city or state, and is the platform's fallback order without them. best_sellers is the units sold in the platform's window (DEC-SEARCH-005).",
             "explode": false,
             "in": "query",
             "name": "sort",
             "schema": {
-              "description": "Order; relevance needs q, and is newest without it. Absent follows the platform's default (DEC-SEARCH-004). nearest needs city or state, and is the platform's fallback order without them.",
+              "description": "Order; relevance needs q, and is newest without it. Absent follows the platform's default (DEC-SEARCH-004). nearest needs lat and lng, or city or state, and is the platform's fallback order without them. best_sellers is the units sold in the platform's window (DEC-SEARCH-005).",
               "enum": [
                 "nearest",
                 "relevance",
@@ -8795,9 +8852,36 @@
                 "price_asc",
                 "price_desc",
                 "rating",
-                "discount"
+                "discount",
+                "best_sellers"
               ],
               "type": "string"
+            }
+          },
+          {
+            "description": "The buyer's latitude, for nearest: stores within the platform's radius come by distance in km, then the rest. Sent with lng; 0 and 0 is unknown. Never filters.",
+            "explode": false,
+            "in": "query",
+            "name": "lat",
+            "schema": {
+              "description": "The buyer's latitude, for nearest: stores within the platform's radius come by distance in km, then the rest. Sent with lng; 0 and 0 is unknown. Never filters.",
+              "format": "double",
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            }
+          },
+          {
+            "description": "The buyer's longitude, with lat.",
+            "explode": false,
+            "in": "query",
+            "name": "lng",
+            "schema": {
+              "description": "The buyer's longitude, with lat.",
+              "format": "double",
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
             }
           },
           {
@@ -16922,7 +17006,7 @@
         ],
         "x-sellvex-cache-policy": "none",
         "x-sellvex-latency-budget-p99-ms": 150,
-        "x-sellvex-max-database-queries": 1,
+        "x-sellvex-max-database-queries": 2,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "listings.ranking.read",
         "x-sellvex-replica-allowed": false,
