@@ -3346,6 +3346,11 @@
           "country": {
             "type": "string"
           },
+          "cover_url": {
+            "description": "Public URL of the shop's cover; absent when it has none.",
+            "format": "uri",
+            "type": "string"
+          },
           "currency": {
             "type": "string"
           },
@@ -3358,6 +3363,11 @@
             "type": "string"
           },
           "locale": {
+            "type": "string"
+          },
+          "logo_url": {
+            "description": "Public URL of the shop's logo; absent when it has none.",
+            "format": "uri",
             "type": "string"
           },
           "name": {
@@ -6081,6 +6091,11 @@
           "country": {
             "type": "string"
           },
+          "cover_url": {
+            "description": "Public URL of the shop's cover; absent when it has none.",
+            "format": "uri",
+            "type": "string"
+          },
           "currency": {
             "type": "string"
           },
@@ -6093,6 +6108,11 @@
             "type": "string"
           },
           "locale": {
+            "type": "string"
+          },
+          "logo_url": {
+            "description": "Public URL of the shop's logo; absent when it has none.",
+            "format": "uri",
             "type": "string"
           },
           "name": {
@@ -8668,7 +8688,7 @@
         ],
         "x-sellvex-cache-policy": "shared",
         "x-sellvex-latency-budget-p99-ms": 50,
-        "x-sellvex-max-database-queries": 3,
+        "x-sellvex-max-database-queries": 5,
         "x-sellvex-performance-class": "public-read",
         "x-sellvex-replica-allowed": true,
         "x-sellvex-replica-max-lag-ms": 5000
@@ -14171,7 +14191,7 @@
         ],
         "x-sellvex-cache-policy": "shared",
         "x-sellvex-latency-budget-p99-ms": 50,
-        "x-sellvex-max-database-queries": 2,
+        "x-sellvex-max-database-queries": 3,
         "x-sellvex-performance-class": "public-read",
         "x-sellvex-replica-allowed": true,
         "x-sellvex-replica-max-lag-ms": 5000
@@ -14327,7 +14347,7 @@
         ],
         "x-sellvex-cache-policy": "shared",
         "x-sellvex-latency-budget-p99-ms": 50,
-        "x-sellvex-max-database-queries": 5,
+        "x-sellvex-max-database-queries": 6,
         "x-sellvex-performance-class": "public-read",
         "x-sellvex-replica-allowed": true,
         "x-sellvex-replica-max-lag-ms": 5000
@@ -14480,7 +14500,7 @@
         ],
         "x-sellvex-cache-policy": "shared",
         "x-sellvex-latency-budget-p99-ms": 50,
-        "x-sellvex-max-database-queries": 4,
+        "x-sellvex-max-database-queries": 5,
         "x-sellvex-performance-class": "public-read",
         "x-sellvex-replica-allowed": true,
         "x-sellvex-replica-max-lag-ms": 5000
