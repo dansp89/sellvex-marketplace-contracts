@@ -746,6 +746,82 @@ components:
         - rating
         - created_at
       type: object
+    CourierVehicleType:
+      additionalProperties: false
+      properties:
+        active:
+          description: Offered to couriers. An inactive type stays valid for whoever already rides it.
+          type: boolean
+        code:
+          type: string
+        icon:
+          enum:
+            - on_foot
+            - bicycle
+            - e_bicycle
+            - e_scooter
+            - motorcycle
+            - e_motorcycle
+            - car
+            - small_van
+            - van
+            - light_truck
+            - truck
+          type: string
+        label:
+          type: string
+        license_category:
+          description: Minimum CNH category; empty needs no licence.
+          enum:
+            - ""
+            - ACC
+            - A
+            - B
+            - C
+            - D
+            - E
+          type: string
+        max_volume_l:
+          format: int64
+          type: integer
+        max_weight_kg:
+          format: int64
+          type: integer
+        motorized:
+          type: boolean
+        required_documents:
+          description: "Documents the type implies: cnh when it needs a licence, crlv when it has a plate."
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        requires_plate:
+          type: boolean
+        sort_order:
+          format: int64
+          type: integer
+        updated_at:
+          format: date-time
+          type: string
+        version:
+          format: int64
+          type: integer
+      required:
+        - code
+        - label
+        - icon
+        - active
+        - motorized
+        - license_category
+        - requires_plate
+        - required_documents
+        - max_weight_kg
+        - max_volume_l
+        - sort_order
+        - updated_at
+        - version
+      type: object
     Credential:
       additionalProperties: false
       properties:
@@ -6003,6 +6079,18 @@ components:
       required:
         - unread
       type: object
+    VehicleTypesOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/CourierVehicleType"
+          type:
+            - array
+            - "null"
+      required:
+        - items
+      type: object
     VolumeCustody:
       additionalProperties: false
       properties:
@@ -6177,6 +6265,7 @@ paths:
             - `couriers.not_your_courier`
             - `couriers.regime_not_found`
             - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
             - `request.not_found`
         "409":
           content:
@@ -6225,7 +6314,9 @@ paths:
             - `couriers.invalid_invite`
             - `couriers.invalid_regime`
             - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
             - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
             - `request.validation_failed`
         "500":
           content:
@@ -11538,6 +11629,7 @@ paths:
             - `couriers.not_your_courier`
             - `couriers.regime_not_found`
             - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
             - `request.not_found`
         "409":
           content:
@@ -11603,7 +11695,9 @@ paths:
             - `couriers.invalid_invite`
             - `couriers.invalid_regime`
             - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
             - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
             - `request.validation_failed`
         "500":
           content:
@@ -11770,6 +11864,7 @@ paths:
             - `couriers.not_your_courier`
             - `couriers.regime_not_found`
             - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
             - `request.not_found`
         "409":
           content:
@@ -11870,7 +11965,9 @@ paths:
             - `couriers.invalid_invite`
             - `couriers.invalid_regime`
             - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
             - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -12023,6 +12120,7 @@ paths:
             - `couriers.not_your_courier`
             - `couriers.regime_not_found`
             - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
             - `request.not_found`
         "409":
           content:
@@ -12088,7 +12186,9 @@ paths:
             - `couriers.invalid_invite`
             - `couriers.invalid_regime`
             - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
             - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
             - `request.validation_failed`
         "500":
           content:
@@ -12263,6 +12363,7 @@ paths:
             - `couriers.not_your_courier`
             - `couriers.regime_not_found`
             - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
             - `request.not_found`
         "409":
           content:
@@ -12329,7 +12430,9 @@ paths:
             - `couriers.invalid_invite`
             - `couriers.invalid_regime`
             - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
             - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -12510,6 +12613,7 @@ paths:
             - `couriers.not_your_courier`
             - `couriers.regime_not_found`
             - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
             - `request.not_found`
         "409":
           content:
@@ -12610,7 +12714,9 @@ paths:
             - `couriers.invalid_invite`
             - `couriers.invalid_regime`
             - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
             - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -12748,6 +12854,7 @@ paths:
             - `couriers.not_your_courier`
             - `couriers.regime_not_found`
             - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
             - `request.not_found`
         "409":
           content:
@@ -12813,7 +12920,9 @@ paths:
             - `couriers.invalid_invite`
             - `couriers.invalid_regime`
             - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
             - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
             - `request.validation_failed`
         "500":
           content:
@@ -12982,6 +13091,7 @@ paths:
             - `couriers.not_your_courier`
             - `couriers.regime_not_found`
             - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
             - `request.not_found`
         "409":
           content:
@@ -13082,7 +13192,9 @@ paths:
             - `couriers.invalid_invite`
             - `couriers.invalid_regime`
             - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
             - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -13252,6 +13364,7 @@ paths:
             - `couriers.not_your_courier`
             - `couriers.regime_not_found`
             - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
             - `request.not_found`
         "409":
           content:
@@ -13318,7 +13431,9 @@ paths:
             - `couriers.invalid_invite`
             - `couriers.invalid_regime`
             - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
             - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -13488,6 +13603,7 @@ paths:
             - `couriers.not_your_courier`
             - `couriers.regime_not_found`
             - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
             - `request.not_found`
         "409":
           content:
@@ -13554,7 +13670,9 @@ paths:
             - `couriers.invalid_invite`
             - `couriers.invalid_regime`
             - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
             - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
         "500":
@@ -13608,6 +13726,210 @@ paths:
       x-sellvex-max-database-queries: 5
       x-sellvex-performance-class: transactional-write
       x-sellvex-permission: couriers.invites.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
+  /v1/stores/{store_id}/courier-vehicle-types:
+    get:
+      description: "Every type, switched off ones included: a courier of the store may still ride one."
+      operationId: couriers.storeVehicleTypes.list
+      parameters:
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VehicleTypesOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.review_is_the_networks
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/couriers.review_is_the_networks
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `couriers.review_is_the_networks`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.courier_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/couriers.courier_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `couriers.courier_not_found`
+            - `couriers.document_not_found`
+            - `couriers.fleet_not_found`
+            - `couriers.invite_not_found`
+            - `couriers.not_registered`
+            - `couriers.not_your_courier`
+            - `couriers.regime_not_found`
+            - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.concurrent_write
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/couriers.concurrent_write
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `couriers.concurrent_write`
+            - `couriers.invalid_state`
+            - `couriers.not_approved`
+            - `couriers.upload_incomplete`
+            - `couriers.uploads_unavailable`
+            - `request.conflict`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.sellvex.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.invalid_courier
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/couriers.invalid_courier
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `couriers.invalid_courier`
+            - `couriers.invalid_document`
+            - `couriers.invalid_fleet`
+            - `couriers.invalid_invite`
+            - `couriers.invalid_regime`
+            - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
+            - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: List the vehicle types
+      tags:
+        - couriers
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 1
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: couriers.fleets.read
       x-sellvex-replica-allowed: false
       x-sellvex-scope: store
   /v1/stores/{store_id}/delivery-labels:
