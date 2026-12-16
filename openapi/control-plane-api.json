@@ -387,7 +387,7 @@
             ]
           },
           "cnpj": {
-            "description": "14 digits.",
+            "description": "14 characters, normalised: 12 digits or upper-case letters (alphanumeric CNPJ) and 2 check digits.",
             "type": "string"
           },
           "created_at": {
@@ -588,7 +588,7 @@
             ]
           },
           "cnpj": {
-            "description": "With or without punctuation; both verification digits are checked.",
+            "description": "Numeric or alphanumeric, with or without punctuation, any case; both verification digits are checked.",
             "maxLength": 18,
             "minLength": 14,
             "type": "string"
@@ -4359,7 +4359,7 @@
             ]
           },
           "cnpj": {
-            "description": "14 digits.",
+            "description": "14 characters, normalised: 12 digits or upper-case letters (alphanumeric CNPJ) and 2 check digits.",
             "type": "string"
           },
           "created_at": {
@@ -6110,7 +6110,7 @@
             "type": "string"
           },
           "tax_id": {
-            "description": "CPF or CNPJ; punctuation is ignored. Empty removes it.",
+            "description": "CPF or CNPJ (numeric or alphanumeric); punctuation is ignored and letters are upper-cased. Empty removes it.",
             "maxLength": 20,
             "type": "string"
           }

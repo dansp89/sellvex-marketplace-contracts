@@ -7551,7 +7551,7 @@ components:
           minLength: 10
           type: string
         tax_id:
-          description: The person's own document (CPF in Brazil).
+          description: The person's own document (CPF in Brazil, or CNPJ, numeric or alphanumeric, for a company courier). Kept without punctuation and in upper case.
           maxLength: 30
           minLength: 8
           type: string
