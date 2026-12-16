@@ -895,6 +895,120 @@
     },
     {
       "module": "dispatch",
+      "type": "courier_dispute.opened",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.dispatch.courier_dispute.opened.v1",
+      "payload": [
+        {
+          "name": "dispute_id",
+          "type": "uuid"
+        },
+        {
+          "name": "task_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "courier_id",
+          "type": "uuid"
+        },
+        {
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "name": "opened_by",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "delta",
+          "type": "integer"
+        },
+        {
+          "name": "round",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "module": "dispatch",
+      "type": "courier_dispute.resolved",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.dispatch.courier_dispute.resolved.v1",
+      "payload": [
+        {
+          "name": "dispute_id",
+          "type": "uuid"
+        },
+        {
+          "name": "task_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "courier_id",
+          "type": "uuid"
+        },
+        {
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "name": "opened_by",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "delta",
+          "type": "integer"
+        },
+        {
+          "name": "round",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "module": "dispatch",
       "type": "offer.made",
       "version": 1,
       "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.dispatch.offer.made.v1",
@@ -3112,6 +3226,11 @@
           "type": "string"
         },
         {
+          "name": "kind",
+          "type": "string",
+          "optional": true
+        },
+        {
           "name": "by_deadline",
           "type": "boolean",
           "optional": true
@@ -3175,6 +3294,11 @@
         {
           "name": "opened_by",
           "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "optional": true
         },
         {
           "name": "by_deadline",
@@ -3242,6 +3366,11 @@
           "type": "string"
         },
         {
+          "name": "kind",
+          "type": "string",
+          "optional": true
+        },
+        {
           "name": "by_deadline",
           "type": "boolean",
           "optional": true
@@ -3307,6 +3436,11 @@
           "type": "string"
         },
         {
+          "name": "kind",
+          "type": "string",
+          "optional": true
+        },
+        {
           "name": "by_deadline",
           "type": "boolean",
           "optional": true
@@ -3370,6 +3504,11 @@
         {
           "name": "opened_by",
           "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "optional": true
         },
         {
           "name": "by_deadline",
