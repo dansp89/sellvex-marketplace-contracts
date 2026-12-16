@@ -3236,6 +3236,31 @@
           "optional": true
         },
         {
+          "name": "appealed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "first_outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "compensation",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "compensation_payer",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "fraud",
+          "type": "boolean",
+          "optional": true
+        },
+        {
           "name": "reason",
           "type": "string",
           "optional": true
@@ -3302,6 +3327,31 @@
         },
         {
           "name": "by_deadline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "appealed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "first_outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "compensation",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "compensation_payer",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "fraud",
           "type": "boolean",
           "optional": true
         },
@@ -3376,6 +3426,31 @@
           "optional": true
         },
         {
+          "name": "appealed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "first_outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "compensation",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "compensation_payer",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "fraud",
+          "type": "boolean",
+          "optional": true
+        },
+        {
           "name": "reason",
           "type": "string",
           "optional": true
@@ -3446,6 +3521,31 @@
           "optional": true
         },
         {
+          "name": "appealed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "first_outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "compensation",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "compensation_payer",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "fraud",
+          "type": "boolean",
+          "optional": true
+        },
+        {
           "name": "reason",
           "type": "string",
           "optional": true
@@ -3512,6 +3612,31 @@
         },
         {
           "name": "by_deadline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "appealed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "first_outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "compensation",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "compensation_payer",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "fraud",
           "type": "boolean",
           "optional": true
         },

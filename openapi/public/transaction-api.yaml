@@ -56,6 +56,16 @@ components:
         - locality
         - line1
       type: object
+    AppealInputBody:
+      additionalProperties: false
+      properties:
+        note:
+          maxLength: 1000
+          minLength: 10
+          type: string
+      required:
+        - note
+      type: object
     Balance:
       additionalProperties: false
       properties:
@@ -1241,7 +1251,17 @@ components:
         longitude:
           format: double
           type: number
+        method:
+          description: "How the buyer's code reached the courier: typed, or read from the QR the buyer showed."
+          enum:
+            - code
+            - qr
+          type: string
         photo_media_id:
+          format: uuid
+          type: string
+        signature_media_id:
+          description: The recipient's signature, drawn on the courier's screen.
           format: uuid
           type: string
       required:
@@ -1435,9 +1455,30 @@ components:
     Dispute:
       additionalProperties: false
       properties:
+        appeal_note:
+          type: string
+        appealed_at:
+          format: date-time
+          type: string
+        appealed_by:
+          description: The side that appealed the first decision, once (DEC-TRUST-002).
+          enum:
+            - buyer
+            - seller
+          type: string
         auto_resolved:
           description: Decided for the buyer by the evidence and the store's silence, not by a person.
           type: boolean
+        compensation:
+          description: What made the store whole when the appeal reversed a decision for the buyer, who kept the refund.
+          format: int64
+          type: integer
+        compensation_payer:
+          description: "Who paid the compensation: the platform, or the buyer on proven fraud when the policy allows it."
+          enum:
+            - platform
+            - buyer
+          type: string
         created_at:
           format: date-time
           type: string
@@ -1462,6 +1503,14 @@ components:
           description: What the local delivery recorded, copied when the dispute opened (DEC-TRUST-002).
         escalated_by_deadline:
           description: Went to the platform on its own because the store let the response deadline pass.
+          type: boolean
+        first_outcome:
+          description: What the first decision said, once appealed.
+          enum:
+            - buyer
+            - seller
+          type: string
+        fraud:
           type: boolean
         held_amount:
           description: What the dispute holds of the store's share while in progress, in minor units; the most a decision gives back.
@@ -8676,6 +8725,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.validation_failed`
         "500":
@@ -8936,6 +8986,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -12020,6 +12071,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.validation_failed`
         "500":
@@ -12300,6 +12352,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -12522,6 +12575,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.validation_failed`
         "500":
@@ -12818,6 +12872,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -15455,6 +15510,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.validation_failed`
         "500":
@@ -15736,6 +15792,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -15983,6 +16040,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.validation_failed`
         "500":
@@ -16205,6 +16263,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.validation_failed`
         "500":
@@ -16494,6 +16553,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -16743,6 +16803,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -16992,6 +17053,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.idempotency_key_reused`
             - `request.validation_failed`
@@ -17214,6 +17276,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.validation_failed`
         "500":
@@ -17436,6 +17499,7 @@ paths:
             - `dispatch.invalid_proof`
             - `dispatch.invalid_report`
             - `dispatch.invalid_state`
+            - `dispatch.invalid_trail`
             - `dispatch.wrong_code`
             - `request.validation_failed`
         "500":
@@ -17605,13 +17669,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -17820,13 +17887,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -17933,6 +18003,293 @@ paths:
       x-sellvex-permission: returns.disputes.read
       x-sellvex-replica-allowed: false
       x-sellvex-scope: store
+  /v1/stores/{store_id}/disputes/{dispute_id}/appeal:
+    post:
+      description: "Once, within returns.dispute_appeal_window of a decision for the buyer, the store asks for another mediator to look again. A reversal does not take the refund back from the buyer: the platform makes the store whole (DEC-TRUST-002)."
+      operationId: returns.disputes.appeal
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: dispute_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AppealInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dispute"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `returns.no_buyer`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: returns.dispute_evidence_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/returns.dispute_evidence_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `request.not_found`
+            - `returns.dispute_evidence_not_found`
+            - `returns.dispute_not_found`
+            - `returns.request_not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: returns.concurrent_write
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/returns.concurrent_write
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+            - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
+            - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
+            - `returns.dispute_buyer_evidence_limit`
+            - `returns.dispute_evidence_duplicate`
+            - `returns.dispute_evidence_limit`
+            - `returns.dispute_invalid_state`
+            - `returns.dispute_refund_exceeds_held`
+            - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
+            - `returns.disputes_unavailable`
+            - `returns.evidence_file_unavailable`
+            - `returns.evidence_media_not_ready`
+            - `returns.evidence_unavailable`
+            - `returns.invalid_state`
+            - `returns.order_not_returnable`
+            - `returns.outside_window`
+            - `returns.payment_unknown`
+            - `returns.refund_exceeds_returned`
+            - `returns.unavailable`
+            - `returns.withdrawal_expired`
+            - `returns.withdrawal_not_refusable`
+            - `returns.withdrawal_refund_not_full`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.sellvex.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.sellvex.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.sellvex.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: returns.invalid_dispute
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/returns.invalid_dispute
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+            - `returns.invalid_dispute`
+            - `returns.invalid_evidence`
+            - `returns.invalid_refund_cause`
+            - `returns.invalid_request`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: routing.store_relocating
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/routing.store_relocating
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `routing.store_relocating`
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Appeal the decision on a dispute
+      tags:
+        - returns
+      x-sellvex-actor-types:
+        - platform_operator
+        - store_member
+        - api_client
+        - extension
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 12
+      x-sellvex-performance-class: transactional-write
+      x-sellvex-permission: returns.disputes.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
   /v1/stores/{store_id}/disputes/{dispute_id}/evidence:
     get:
       description: What the buyer, the store and the mediation attached, oldest first.
@@ -18035,13 +18392,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -18282,13 +18642,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -18539,13 +18902,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -18789,13 +19155,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -27392,13 +27761,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -27630,13 +28002,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -27878,13 +28253,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -27985,6 +28363,290 @@ paths:
       x-sellvex-latency-budget-p99-ms: 150
       x-sellvex-max-database-queries: 4
       x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: returns.mydisputes.write
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: store
+  /v1/stores/{store_id}/my-disputes/{dispute_id}/appeal:
+    post:
+      description: Once, within returns.dispute_appeal_window of a decision for the store, the buyer asks for another mediator to look again (DEC-TRUST-002).
+      operationId: returns.myDisputes.appeal
+      parameters:
+        - description: Unique key for this mutation. Retrying with the same key and payload returns the original response.
+          in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: string
+        - in: path
+          name: store_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+        - in: path
+          name: dispute_id
+          required: true
+          schema:
+            format: uuid
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AppealInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dispute"
+          description: OK
+        "400":
+          content:
+            application/problem+json:
+              example:
+                code: request.idempotency_key_required
+                detail: "O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 400
+                title: Requisição malformada
+                type: https://docs.sellvex.com.br/problems/request.idempotency_key_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Requisição malformada.** O corpo não é JSON válido, um parâmetro tem o tipo errado ou falta um cabeçalho obrigatório. Corrija a requisição: repetir igual falha igual.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_required`
+            - `request.malformed`
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `returns.no_buyer`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: returns.dispute_evidence_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/returns.dispute_evidence_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `request.not_found`
+            - `returns.dispute_evidence_not_found`
+            - `returns.dispute_not_found`
+            - `returns.request_not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: returns.concurrent_write
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/returns.concurrent_write
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `request.conflict`
+            - `request.idempotency_in_progress`
+            - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
+            - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
+            - `returns.dispute_buyer_evidence_limit`
+            - `returns.dispute_evidence_duplicate`
+            - `returns.dispute_evidence_limit`
+            - `returns.dispute_invalid_state`
+            - `returns.dispute_refund_exceeds_held`
+            - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
+            - `returns.disputes_unavailable`
+            - `returns.evidence_file_unavailable`
+            - `returns.evidence_media_not_ready`
+            - `returns.evidence_unavailable`
+            - `returns.invalid_state`
+            - `returns.order_not_returnable`
+            - `returns.outside_window`
+            - `returns.payment_unknown`
+            - `returns.refund_exceeds_returned`
+            - `returns.unavailable`
+            - `returns.withdrawal_expired`
+            - `returns.withdrawal_not_refusable`
+            - `returns.withdrawal_refund_not_full`
+        "413":
+          content:
+            application/problem+json:
+              example:
+                code: request.body_too_large
+                detail: O corpo passa do limite da operação.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 413
+                title: Corpo grande demais
+                type: https://docs.sellvex.com.br/problems/request.body_too_large
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Corpo grande demais.** O corpo passa do limite da operação.
+
+            Códigos possíveis (`code`):
+            - `request.body_too_large`
+        "415":
+          content:
+            application/problem+json:
+              example:
+                code: request.unsupported_media_type
+                detail: Envie o corpo como application/json.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 415
+                title: Tipo de conteúdo não suportado
+                type: https://docs.sellvex.com.br/problems/request.unsupported_media_type
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Tipo de conteúdo não suportado.** Envie o corpo como application/json.
+
+            Códigos possíveis (`code`):
+            - `request.unsupported_media_type`
+        "421":
+          content:
+            application/problem+json:
+              example:
+                code: routing.wrong_cell
+                detail: "A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 421
+                title: Loja em outra célula
+                type: https://docs.sellvex.com.br/problems/routing.wrong_cell
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Loja em outra célula.** A loja é servida por outra célula; o cabeçalho X-Sellvex-Cell diz qual. Quem chama pela borda não vê isto: a borda refaz o caminho sozinha.
+
+            Códigos possíveis (`code`):
+            - `routing.wrong_cell`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: returns.invalid_dispute
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/returns.invalid_dispute
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `request.idempotency_key_reused`
+            - `request.validation_failed`
+            - `returns.invalid_dispute`
+            - `returns.invalid_evidence`
+            - `returns.invalid_refund_cause`
+            - `returns.invalid_request`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: routing.store_relocating
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/routing.store_relocating
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `routing.store_relocating`
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Appeal the decision on my dispute
+      tags:
+        - returns
+      x-sellvex-actor-types:
+        - customer
+      x-sellvex-cache-policy: none
+      x-sellvex-latency-budget-p99-ms: 300
+      x-sellvex-max-database-queries: 12
+      x-sellvex-performance-class: transactional-write
       x-sellvex-permission: returns.mydisputes.write
       x-sellvex-replica-allowed: false
       x-sellvex-scope: store
@@ -28117,13 +28779,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -28364,13 +29029,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -28612,13 +29280,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -28856,13 +29527,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -29110,13 +29784,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -29560,13 +30237,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -29798,13 +30478,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -30047,13 +30730,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -30286,13 +30972,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -37237,13 +37926,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -37478,13 +38170,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -37730,13 +38425,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -37944,13 +38642,16 @@ paths:
             Códigos possíveis (`code`):
             - `request.conflict`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -38185,13 +38886,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -38435,13 +39139,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -38719,13 +39426,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
@@ -39003,13 +39713,16 @@ paths:
             - `request.conflict`
             - `request.idempotency_in_progress`
             - `returns.concurrent_write`
+            - `returns.dispute_already_appealed`
             - `returns.dispute_already_open`
+            - `returns.dispute_appeal_closed`
             - `returns.dispute_buyer_evidence_limit`
             - `returns.dispute_evidence_duplicate`
             - `returns.dispute_evidence_limit`
             - `returns.dispute_invalid_state`
             - `returns.dispute_refund_exceeds_held`
             - `returns.dispute_response_not_due`
+            - `returns.dispute_same_mediator`
             - `returns.disputes_unavailable`
             - `returns.evidence_file_unavailable`
             - `returns.evidence_media_not_ready`
