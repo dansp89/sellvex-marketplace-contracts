@@ -1262,6 +1262,9 @@ components:
     Dispute:
       additionalProperties: false
       properties:
+        auto_resolved:
+          description: Decided for the buyer by the evidence and the store's silence, not by a person.
+          type: boolean
         created_at:
           format: date-time
           type: string
@@ -1281,6 +1284,9 @@ components:
         decision_overdue:
           description: The platform let its own deadline pass.
           type: boolean
+        delivery_facts:
+          $ref: "#/components/schemas/DisputeDeliveryFacts"
+          description: What the local delivery recorded, copied when the dispute opened (DEC-TRUST-002).
         escalated_by_deadline:
           description: Went to the platform on its own because the store let the response deadline pass.
           type: boolean
@@ -1297,6 +1303,15 @@ components:
             - "null"
         id:
           format: uuid
+          type: string
+        kind:
+          enum:
+            - not_received
+            - damaged
+            - not_as_described
+            - wrong_charge
+            - conduct
+            - other
           type: string
         opened_by:
           type: string
@@ -1348,6 +1363,19 @@ components:
         updated_at:
           format: date-time
           type: string
+        verdict:
+          description: What the collected evidence says; only buyer_clear with no answer from the store is decided on its own.
+          enum:
+            - buyer_clear
+            - store_supported
+            - needs_review
+          type: string
+        verdict_reasons:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
       required:
         - id
         - store_id
@@ -1364,6 +1392,48 @@ components:
         - escalated_by_deadline
         - created_at
         - updated_at
+        - kind
+        - verdict
+        - verdict_reasons
+        - auto_resolved
+      type: object
+    DisputeDeliveryFacts:
+      additionalProperties: false
+      properties:
+        attempts:
+          format: int64
+          type: integer
+        code_matched:
+          description: The buyer's delivery code was confirmed.
+          type: boolean
+        collected_at:
+          format: date-time
+          type: string
+        delivered:
+          type: boolean
+        delivered_at:
+          format: date-time
+          type: string
+        distance_meters:
+          description: How far from the address the delivery was closed.
+          format: int64
+          type: integer
+        failure_reason:
+          type: string
+        local:
+          description: The order had a local delivery; nothing else is filled otherwise.
+          type: boolean
+        photo_taken:
+          type: boolean
+        status:
+          type: string
+      required:
+        - local
+        - delivered
+        - code_matched
+        - photo_taken
+        - attempts
+        - collected_at
       type: object
     DisputeEvidence:
       additionalProperties: false
@@ -3775,6 +3845,16 @@ components:
           format: int64
           minimum: 0
           type: integer
+        kind:
+          description: What went wrong; omitted is other (DEC-TRUST-002).
+          enum:
+            - not_received
+            - damaged
+            - not_as_described
+            - wrong_charge
+            - conduct
+            - other
+          type: string
         reason:
           maxLength: 1000
           minLength: 10
