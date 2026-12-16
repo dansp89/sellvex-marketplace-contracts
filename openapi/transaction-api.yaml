@@ -7247,6 +7247,172 @@ components:
       required:
         - items
       type: object
+    PlatformCourierPayoutsOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/CourierPayout"
+          type:
+            - array
+            - "null"
+        total:
+          format: int64
+          type: integer
+      required:
+        - items
+        - total
+      type: object
+    PlatformCouriersOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/CourierProfile"
+          type:
+            - array
+            - "null"
+        total:
+          format: int64
+          type: integer
+      required:
+        - items
+        - total
+      type: object
+    PlatformDisputeHold:
+      additionalProperties: false
+      properties:
+        amount:
+          description: What is held, in minor units.
+          format: int64
+          type: integer
+        currency:
+          type: string
+        dispute_id:
+          format: uuid
+          type: string
+        ended_at:
+          format: date-time
+          type: string
+        held_at:
+          format: date-time
+          type: string
+        refund_amount:
+          description: What went back to the buyer when the dispute ended for them.
+          format: int64
+          type: integer
+        seller_order_id:
+          format: uuid
+          type: string
+        status:
+          enum:
+            - held
+            - released
+            - refunded
+          type: string
+        store_id:
+          format: uuid
+          type: string
+      required:
+        - store_id
+        - dispute_id
+        - seller_order_id
+        - currency
+        - amount
+        - status
+        - refund_amount
+        - held_at
+      type: object
+    PlatformDisputeHoldsOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/PlatformDisputeHold"
+          type:
+            - array
+            - "null"
+        total:
+          format: int64
+          type: integer
+      required:
+        - items
+        - total
+      type: object
+    PlatformFleetsOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/CourierFleet"
+          type:
+            - array
+            - "null"
+        total:
+          format: int64
+          type: integer
+      required:
+        - items
+        - total
+      type: object
+    PlatformManualPayment:
+      additionalProperties: false
+      properties:
+        amount:
+          description: "Minor units: the exact amount a confirmation must state."
+          format: int64
+          type: integer
+        created_at:
+          format: date-time
+          type: string
+        currency:
+          type: string
+        deadline:
+          description: After this the stock is released and a confirmation is refused.
+          format: date-time
+          type: string
+        marketplace_order_id:
+          format: uuid
+          type: string
+        method:
+          enum:
+            - pix
+            - bank_transfer
+            - boleto
+            - arranged
+          type: string
+        payment_id:
+          format: uuid
+          type: string
+        store_id:
+          format: uuid
+          type: string
+      required:
+        - store_id
+        - payment_id
+        - marketplace_order_id
+        - method
+        - currency
+        - amount
+        - deadline
+        - created_at
+      type: object
+    PlatformManualPaymentsOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/PlatformManualPayment"
+          type:
+            - array
+            - "null"
+        total:
+          format: int64
+          type: integer
+      required:
+        - items
+        - total
+      type: object
     PlatformMessagesOutputBody:
       additionalProperties: false
       properties:
@@ -7297,6 +7463,22 @@ components:
         items:
           items:
             $ref: "#/components/schemas/Shipment"
+          type:
+            - array
+            - "null"
+        total:
+          format: int64
+          type: integer
+      required:
+        - items
+        - total
+      type: object
+    PlatformTransactionsOutputBody:
+      additionalProperties: false
+      properties:
+        items:
+          items:
+            $ref: "#/components/schemas/LedgerTransaction"
           type:
             - array
             - "null"
@@ -34087,6 +34269,404 @@ paths:
       x-sellvex-max-database-queries: 21
       x-sellvex-performance-class: webhook-ingestion
       x-sellvex-replica-allowed: false
+  /v1/platform/courier-fleets:
+    get:
+      description: Newest first, with the total, for the platform's operators. Filter by network.
+      operationId: couriers.platformFleets.list
+      parameters:
+        - description: Only the fleets of this network.
+          explode: false
+          in: query
+          name: organization_id
+          schema:
+            description: Only the fleets of this network.
+            format: uuid
+            type: string
+        - explode: false
+          in: query
+          name: page
+          schema:
+            format: int64
+            maximum: 1000
+            minimum: 1
+            type: integer
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 200
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformFleetsOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.review_is_the_networks
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/couriers.review_is_the_networks
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `couriers.review_is_the_networks`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.courier_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/couriers.courier_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `couriers.courier_not_found`
+            - `couriers.document_not_found`
+            - `couriers.fleet_not_found`
+            - `couriers.invite_not_found`
+            - `couriers.not_registered`
+            - `couriers.not_your_courier`
+            - `couriers.regime_not_found`
+            - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.concurrent_write
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/couriers.concurrent_write
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `couriers.concurrent_write`
+            - `couriers.invalid_state`
+            - `couriers.not_approved`
+            - `couriers.upload_incomplete`
+            - `couriers.uploads_unavailable`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.invalid_courier
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/couriers.invalid_courier
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `couriers.invalid_courier`
+            - `couriers.invalid_document`
+            - `couriers.invalid_fleet`
+            - `couriers.invalid_invite`
+            - `couriers.invalid_regime`
+            - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
+            - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: List the fleets of every network
+      tags:
+        - couriers
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: couriers.fleets.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/courier-payouts:
+    get:
+      description: Newest first, with the total, for the platform's operators. Filter by network.
+      operationId: payouts.platformCourierPayouts.list
+      parameters:
+        - description: Only what this network paid.
+          explode: false
+          in: query
+          name: organization_id
+          schema:
+            description: Only what this network paid.
+            format: uuid
+            type: string
+        - explode: false
+          in: query
+          name: page
+          schema:
+            format: int64
+            maximum: 1000
+            minimum: 1
+            type: integer
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 200
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformCourierPayoutsOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: payouts.account_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `payouts.account_not_found`
+            - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
+            - `payouts.settlement_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: payouts.already_recorded
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/payouts.already_recorded
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `payouts.already_recorded`
+            - `payouts.escrow_changed`
+            - `payouts.escrow_transition_refused`
+            - `payouts.invalid_settlement`
+            - `payouts.owed_unavailable`
+            - `payouts.reference_reused`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: payouts.invalid_account
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `payouts.invalid_account`
+            - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
+            - `payouts.invalid_period`
+            - `payouts.invalid_settlement`
+            - `payouts.payout_exceeds_owed`
+            - `payouts.unknown_provider`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: List every network's payments to couriers
+      tags:
+        - payouts
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: payouts.couriers.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
   /v1/platform/courier-ratings:
     get:
       description: The latest ratings buyers gave couriers, newest first; of one courier with courier_id.
@@ -34471,6 +35051,221 @@ paths:
       x-sellvex-max-database-queries: 1
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: dispatch.tasks.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/couriers:
+    get:
+      description: Newest first, with the total, for the platform's operators. Filter by state or network.
+      operationId: couriers.platformCouriers.list
+      parameters:
+        - description: Only couriers in this state.
+          explode: false
+          in: query
+          name: status
+          schema:
+            description: Only couriers in this state.
+            enum:
+              - pending
+              - approved
+              - rejected
+              - suspended
+              - ""
+            type: string
+        - description: Only couriers with a membership in a fleet of this network.
+          explode: false
+          in: query
+          name: organization_id
+          schema:
+            description: Only couriers with a membership in a fleet of this network.
+            format: uuid
+            type: string
+        - explode: false
+          in: query
+          name: page
+          schema:
+            format: int64
+            maximum: 1000
+            minimum: 1
+            type: integer
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 200
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformCouriersOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.review_is_the_networks
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/couriers.review_is_the_networks
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `couriers.review_is_the_networks`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.courier_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/couriers.courier_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `couriers.courier_not_found`
+            - `couriers.document_not_found`
+            - `couriers.fleet_not_found`
+            - `couriers.invite_not_found`
+            - `couriers.not_registered`
+            - `couriers.not_your_courier`
+            - `couriers.regime_not_found`
+            - `couriers.upload_not_found`
+            - `couriers.vehicle_type_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.concurrent_write
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/couriers.concurrent_write
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `couriers.concurrent_write`
+            - `couriers.invalid_state`
+            - `couriers.not_approved`
+            - `couriers.upload_incomplete`
+            - `couriers.uploads_unavailable`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: couriers.invalid_courier
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/couriers.invalid_courier
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `couriers.invalid_courier`
+            - `couriers.invalid_document`
+            - `couriers.invalid_fleet`
+            - `couriers.invalid_invite`
+            - `couriers.invalid_regime`
+            - `couriers.invalid_upload`
+            - `couriers.invalid_vehicle_type`
+            - `couriers.invite_invalid`
+            - `couriers.vehicle_type_inactive`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: List the couriers of every network
+      tags:
+        - couriers
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: couriers.couriers.read
       x-sellvex-replica-allowed: false
       x-sellvex-scope: platform
   /v1/platform/disputes:
@@ -35070,6 +35865,422 @@ paths:
       x-sellvex-max-database-queries: 3
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: payouts.escrows.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/ledger/transactions:
+    get:
+      description: For the platform's operators, with the total. Filter by store or organization.
+      operationId: ledger.platformTransactions.list
+      parameters:
+        - description: Only ledger transactions of this store.
+          explode: false
+          in: query
+          name: store_id
+          schema:
+            description: Only ledger transactions of this store.
+            format: uuid
+            type: string
+        - description: Only ledger transactions of the stores of this organization.
+          explode: false
+          in: query
+          name: organization_id
+          schema:
+            description: Only ledger transactions of the stores of this organization.
+            format: uuid
+            type: string
+        - explode: false
+          in: query
+          name: page
+          schema:
+            format: int64
+            maximum: 1000
+            minimum: 1
+            type: integer
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 200
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformTransactionsOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: ledger.account_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/ledger.account_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `ledger.account_not_found`
+            - `ledger.posting_rule_not_found`
+            - `ledger.transaction_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: ledger.account_closed
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/ledger.account_closed
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `ledger.account_closed`
+            - `ledger.idempotency_key_reused`
+            - `ledger.mixed_currency`
+            - `ledger.posting_rule_not_effective`
+            - `ledger.transaction_already_corrected`
+            - `ledger.transaction_unbalanced`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: ledger.adjustment_counterpart_required
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/ledger.adjustment_counterpart_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `ledger.adjustment_counterpart_required`
+            - `ledger.adjustment_reason_required`
+            - `ledger.invalid_account`
+            - `ledger.invalid_transaction`
+            - `ledger.unknown_account_code`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: List the ledger transactions of every store
+      tags:
+        - ledger
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: ledger.transactions.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/manual-payments:
+    get:
+      description: For the platform's operators, with the total. Filter by store or organization.
+      operationId: payments.platformManualPayments.list
+      parameters:
+        - description: Only manual payments to confirm in this state.
+          explode: false
+          in: query
+          name: status
+          schema:
+            description: Only manual payments to confirm in this state.
+            maxLength: 32
+            type: string
+        - description: Only manual payments to confirm of this store.
+          explode: false
+          in: query
+          name: store_id
+          schema:
+            description: Only manual payments to confirm of this store.
+            format: uuid
+            type: string
+        - description: Only manual payments to confirm of the stores of this organization.
+          explode: false
+          in: query
+          name: organization_id
+          schema:
+            description: Only manual payments to confirm of the stores of this organization.
+            format: uuid
+            type: string
+        - explode: false
+          in: query
+          name: page
+          schema:
+            format: int64
+            maximum: 1000
+            minimum: 1
+            type: integer
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 200
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformManualPaymentsOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+            - `payments.own_credentials_not_granted`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: payments.credential_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/payments.credential_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `payments.credential_not_found`
+            - `payments.payment_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: payments.capture_exceeds_authorized
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/payments.capture_exceeds_authorized
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `payments.capture_exceeds_authorized`
+            - `payments.credential_sealing_unavailable`
+            - `payments.idempotency_key_reused`
+            - `payments.manual_amount_mismatch`
+            - `payments.manual_deadline_passed`
+            - `payments.manual_method_not_accepted`
+            - `payments.manual_needs_deadline`
+            - `payments.no_credential`
+            - `payments.not_authorized`
+            - `payments.not_manual_pending`
+            - `payments.not_voidable`
+            - `payments.provider_unavailable`
+            - `payments.provider_undefined`
+            - `payments.refund_exceeds_captured`
+            - `payments.unresolved`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: payments.installment_amount_invalid
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/payments.installment_amount_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `payments.installment_amount_invalid`
+            - `payments.invalid_credential`
+            - `payments.invalid_payment`
+            - `payments.invalid_webhook`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: List the manual payments to confirm of every store
+      tags:
+        - payments
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: payments.payments.read
       x-sellvex-replica-allowed: false
       x-sellvex-scope: platform
   /v1/platform/metrics/breakdown:
@@ -36917,6 +38128,645 @@ paths:
       x-sellvex-permission: orders.orders.read
       x-sellvex-replica-allowed: false
       x-sellvex-scope: platform
+  /v1/platform/reports/commissions:
+    get:
+      description: Every store's days summed, for the platform's operators. Filter by store or organization.
+      operationId: reporting.platformCommissions.list
+      parameters:
+        - description: First day, inclusive.
+          explode: false
+          in: query
+          name: from
+          required: true
+          schema:
+            description: First day, inclusive.
+            format: date-time
+            type: string
+        - description: Last day, inclusive; at most 366 days after from.
+          explode: false
+          in: query
+          name: to
+          required: true
+          schema:
+            description: Last day, inclusive; at most 366 days after from.
+            format: date-time
+            type: string
+        - description: Only this store's days.
+          explode: false
+          in: query
+          name: store_id
+          schema:
+            description: Only this store's days.
+            format: uuid
+            type: string
+        - description: Only the days of this organization's stores.
+          explode: false
+          in: query
+          name: organization_id
+          schema:
+            description: Only the days of this organization's stores.
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommissionsOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: request.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/request.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: reporting.export_not_ready
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/reporting.export_not_ready
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `reporting.export_not_ready`
+            - `reporting.storage_unavailable`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: reporting.invalid_currency
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/reporting.invalid_currency
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `reporting.invalid_currency`
+            - `reporting.invalid_dimension`
+            - `reporting.invalid_event`
+            - `reporting.invalid_range`
+            - `reporting.unknown_report`
+            - `request.validation_failed`
+        "429":
+          content:
+            application/problem+json:
+              example:
+                code: reporting.collect_rate_limited
+                detail: Limite de taxa atingido. Espere o tempo do cabeçalho Retry-After antes de repetir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 429
+                title: Muitas requisições
+                type: https://docs.sellvex.com.br/problems/reporting.collect_rate_limited
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Muitas requisições.** Limite de taxa atingido. Espere o tempo do cabeçalho Retry-After antes de repetir.
+
+            Códigos possíveis (`code`):
+            - `reporting.collect_rate_limited`
+            - `request.rate_limited`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Daily commissions of every store
+      tags:
+        - reporting
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 2
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: reporting.reports.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/reports/sales:
+    get:
+      description: Every store's days summed, for the platform's operators. Filter by store or organization.
+      operationId: reporting.platformSales.list
+      parameters:
+        - description: First day, inclusive.
+          explode: false
+          in: query
+          name: from
+          required: true
+          schema:
+            description: First day, inclusive.
+            format: date-time
+            type: string
+        - description: Last day, inclusive; at most 366 days after from.
+          explode: false
+          in: query
+          name: to
+          required: true
+          schema:
+            description: Last day, inclusive; at most 366 days after from.
+            format: date-time
+            type: string
+        - description: Only this store's days.
+          explode: false
+          in: query
+          name: store_id
+          schema:
+            description: Only this store's days.
+            format: uuid
+            type: string
+        - description: Only the days of this organization's stores.
+          explode: false
+          in: query
+          name: organization_id
+          schema:
+            description: Only the days of this organization's stores.
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SalesOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: request.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/request.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: reporting.export_not_ready
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/reporting.export_not_ready
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `reporting.export_not_ready`
+            - `reporting.storage_unavailable`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: reporting.invalid_currency
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/reporting.invalid_currency
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `reporting.invalid_currency`
+            - `reporting.invalid_dimension`
+            - `reporting.invalid_event`
+            - `reporting.invalid_range`
+            - `reporting.unknown_report`
+            - `request.validation_failed`
+        "429":
+          content:
+            application/problem+json:
+              example:
+                code: reporting.collect_rate_limited
+                detail: Limite de taxa atingido. Espere o tempo do cabeçalho Retry-After antes de repetir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 429
+                title: Muitas requisições
+                type: https://docs.sellvex.com.br/problems/reporting.collect_rate_limited
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Muitas requisições.** Limite de taxa atingido. Espere o tempo do cabeçalho Retry-After antes de repetir.
+
+            Códigos possíveis (`code`):
+            - `reporting.collect_rate_limited`
+            - `request.rate_limited`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Daily sales of every store
+      tags:
+        - reporting
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 2
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: reporting.reports.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/reports/shipments:
+    get:
+      description: Every store's days summed, for the platform's operators. Filter by store or organization.
+      operationId: reporting.platformShipments.list
+      parameters:
+        - description: First day, inclusive.
+          explode: false
+          in: query
+          name: from
+          required: true
+          schema:
+            description: First day, inclusive.
+            format: date-time
+            type: string
+        - description: Last day, inclusive; at most 366 days after from.
+          explode: false
+          in: query
+          name: to
+          required: true
+          schema:
+            description: Last day, inclusive; at most 366 days after from.
+            format: date-time
+            type: string
+        - description: Only this store's days.
+          explode: false
+          in: query
+          name: store_id
+          schema:
+            description: Only this store's days.
+            format: uuid
+            type: string
+        - description: Only the days of this organization's stores.
+          explode: false
+          in: query
+          name: organization_id
+          schema:
+            description: Only the days of this organization's stores.
+            format: uuid
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShipmentsOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: request.not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/request.not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: reporting.export_not_ready
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/reporting.export_not_ready
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `reporting.export_not_ready`
+            - `reporting.storage_unavailable`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: reporting.invalid_currency
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/reporting.invalid_currency
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `reporting.invalid_currency`
+            - `reporting.invalid_dimension`
+            - `reporting.invalid_event`
+            - `reporting.invalid_range`
+            - `reporting.unknown_report`
+            - `request.validation_failed`
+        "429":
+          content:
+            application/problem+json:
+              example:
+                code: reporting.collect_rate_limited
+                detail: Limite de taxa atingido. Espere o tempo do cabeçalho Retry-After antes de repetir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 429
+                title: Muitas requisições
+                type: https://docs.sellvex.com.br/problems/reporting.collect_rate_limited
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Muitas requisições.** Limite de taxa atingido. Espere o tempo do cabeçalho Retry-After antes de repetir.
+
+            Códigos possíveis (`code`):
+            - `reporting.collect_rate_limited`
+            - `request.rate_limited`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: Daily shipments of every store
+      tags:
+        - reporting
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 2
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: reporting.reports.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
   /v1/platform/returns:
     get:
       description: Newest first, with the total, for the platform's operators. Filter by state, store or organization.
@@ -37341,6 +39191,218 @@ paths:
       security:
         - bearer: []
       summary: List the settlements of every store
+      tags:
+        - payouts
+      x-sellvex-actor-types:
+        - platform_operator
+      x-sellvex-cache-policy: private
+      x-sellvex-latency-budget-p99-ms: 150
+      x-sellvex-max-database-queries: 3
+      x-sellvex-performance-class: authenticated-read
+      x-sellvex-permission: payouts.settlements.read
+      x-sellvex-replica-allowed: false
+      x-sellvex-scope: platform
+  /v1/platform/settlements/holds:
+    get:
+      description: For the platform's operators, with the total. Filter by store or organization.
+      operationId: payouts.platformDisputeHolds.list
+      parameters:
+        - description: Only repasses held by disputes in this state.
+          explode: false
+          in: query
+          name: status
+          schema:
+            description: Only repasses held by disputes in this state.
+            maxLength: 32
+            type: string
+        - description: Only repasses held by disputes of this store.
+          explode: false
+          in: query
+          name: store_id
+          schema:
+            description: Only repasses held by disputes of this store.
+            format: uuid
+            type: string
+        - description: Only repasses held by disputes of the stores of this organization.
+          explode: false
+          in: query
+          name: organization_id
+          schema:
+            description: Only repasses held by disputes of the stores of this organization.
+            format: uuid
+            type: string
+        - explode: false
+          in: query
+          name: page
+          schema:
+            format: int64
+            maximum: 1000
+            minimum: 1
+            type: integer
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            format: int64
+            maximum: 200
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformDisputeHoldsOutputBody"
+          description: OK
+        "401":
+          content:
+            application/problem+json:
+              example:
+                code: auth.step_up_required
+                detail: Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 401
+                title: Não autenticado
+                type: https://docs.sellvex.com.br/problems/auth.step_up_required
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não autenticado.** Falta o token, ele venceu ou foi revogado, ou a operação pede uma autenticação mais recente. Obtenha um token novo (ou reautentique) e repita.
+
+            Códigos possíveis (`code`):
+            - `auth.step_up_required`
+            - `auth.unauthenticated`
+        "403":
+          content:
+            application/problem+json:
+              example:
+                code: identity.impersonation_invalid
+                detail: "O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 403
+                title: Sem permissão
+                type: https://docs.sellvex.com.br/problems/identity.impersonation_invalid
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Sem permissão.** O token é válido, mas não tem o escopo, a filiação ou o papel que a operação exige; ou o módulo não está ativo na loja; ou a sessão é de personificação só leitura. Repetir não adianta: peça a permissão.
+
+            Códigos possíveis (`code`):
+            - `auth.forbidden`
+            - `auth.mfa_required`
+            - `identity.impersonation_invalid`
+            - `identity.impersonation_is_read_only`
+            - `modules.not_enabled`
+        "404":
+          content:
+            application/problem+json:
+              example:
+                code: payouts.account_not_found
+                detail: "O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 404
+                title: Não encontrado
+                type: https://docs.sellvex.com.br/problems/payouts.account_not_found
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Não encontrado.** O recurso não existe ou não pertence a quem pergunta: a plataforma não distingue os dois, para não revelar o que é de outro cliente.
+
+            Códigos possíveis (`code`):
+            - `payouts.account_not_found`
+            - `payouts.courier_not_found`
+            - `payouts.escrow_not_found`
+            - `payouts.settlement_not_found`
+            - `request.not_found`
+        "409":
+          content:
+            application/problem+json:
+              example:
+                code: payouts.already_recorded
+                detail: A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 409
+                title: Conflito com o estado atual
+                type: https://docs.sellvex.com.br/problems/payouts.already_recorded
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.
+
+            Códigos possíveis (`code`):
+            - `payouts.already_recorded`
+            - `payouts.escrow_changed`
+            - `payouts.escrow_transition_refused`
+            - `payouts.invalid_settlement`
+            - `payouts.owed_unavailable`
+            - `payouts.reference_reused`
+            - `request.conflict`
+        "422":
+          content:
+            application/problem+json:
+              example:
+                code: payouts.invalid_account
+                detail: "Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui."
+                errors:
+                  - location: body.name
+                    message: obrigatório
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 422
+                title: Dados inválidos
+                type: https://docs.sellvex.com.br/problems/payouts.invalid_account
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.
+
+            Códigos possíveis (`code`):
+            - `payouts.invalid_account`
+            - `payouts.invalid_courier_payout`
+            - `payouts.invalid_escrow`
+            - `payouts.invalid_filter`
+            - `payouts.invalid_period`
+            - `payouts.invalid_settlement`
+            - `payouts.payout_exceeds_owed`
+            - `payouts.unknown_provider`
+            - `request.validation_failed`
+        "500":
+          content:
+            application/problem+json:
+              example:
+                code: internal.unexpected
+                detail: Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 500
+                title: Erro interno
+                type: https://docs.sellvex.com.br/problems/internal.unexpected
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Erro interno.** Falha inesperada do servidor, já registrada. Repetir com a mesma Idempotency-Key é seguro; se persistir, informe o request_id ao suporte.
+
+            Códigos possíveis (`code`):
+            - `internal.unexpected`
+        "503":
+          content:
+            application/problem+json:
+              example:
+                code: service.database_saturated
+                detail: "Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro."
+                request_id: 01JF8Z3K6Q2B7Y4N5W0X9C1D2E
+                status: 503
+                title: Indisponível no momento
+                type: https://docs.sellvex.com.br/problems/service.database_saturated
+              schema:
+                $ref: "#/components/schemas/Problem"
+          description: |-
+            **Indisponível no momento.** Uma dependência está fora do ar ou o serviço está em manutenção; ou, numa escrita de loja, a loja está sendo movida para outra célula (routing.store_relocating) e as escritas dela estão suspensas por alguns segundos. Repita depois do Retry-After. No pico, sem conexão livre com o banco dentro do limite de espera, a requisição é recusada na hora (service.database_saturated) em vez de ficar presa: repetir depois do Retry-After, com variação aleatória, é seguro.
+
+            Códigos possíveis (`code`):
+            - `service.database_saturated`
+            - `service.unavailable`
+      security:
+        - bearer: []
+      summary: List the repasses held by disputes of every store
       tags:
         - payouts
       x-sellvex-actor-types:
