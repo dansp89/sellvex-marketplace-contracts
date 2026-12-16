@@ -8774,6 +8774,10 @@ components:
         net_amount:
           format: int64
           type: integer
+        organization_id:
+          description: The network the ride belongs to.
+          format: uuid
+          type: string
         payer:
           type: string
         regime_id:
@@ -8789,6 +8793,7 @@ components:
           type: string
       required:
         - store_id
+        - organization_id
         - courier_id
         - fleet_id
         - id
@@ -8865,6 +8870,10 @@ components:
           type: string
         locality:
           type: string
+        organization_id:
+          description: The network the delivery belongs to.
+          format: uuid
+          type: string
         seller_order_id:
           format: uuid
           type: string
@@ -8881,6 +8890,7 @@ components:
       required:
         - id
         - store_id
+        - organization_id
         - seller_order_id
         - tracking_code
         - locality
