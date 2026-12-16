@@ -3269,6 +3269,196 @@
     },
     {
       "module": "returns",
+      "type": "dispute.appeal_decided",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.appeal_decided.v1",
+      "payload": [
+        {
+          "name": "dispute_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "held_amount",
+          "type": "integer"
+        },
+        {
+          "name": "refund_amount",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "refunded_via_payment",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "opened_by",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "by_deadline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "appealed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "first_outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "compensation",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "compensation_payer",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "fraud",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "module": "returns",
+      "type": "dispute.appealed",
+      "version": 1,
+      "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.appealed.v1",
+      "payload": [
+        {
+          "name": "dispute_id",
+          "type": "uuid"
+        },
+        {
+          "name": "store_id",
+          "type": "uuid"
+        },
+        {
+          "name": "organization_id",
+          "type": "uuid"
+        },
+        {
+          "name": "seller_order_id",
+          "type": "uuid"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "currency",
+          "type": "string"
+        },
+        {
+          "name": "held_amount",
+          "type": "integer"
+        },
+        {
+          "name": "refund_amount",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "refunded_via_payment",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "opened_by",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "by_deadline",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "appealed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "first_outcome",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "compensation",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "compensation_payer",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "fraud",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "module": "returns",
       "type": "dispute.cancelled",
       "version": 1,
       "subject_pattern": "sellvex.\u003ccell_id\u003e.evt.returns.dispute.cancelled.v1",
