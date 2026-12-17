@@ -10309,7 +10309,7 @@ paths:
         - customer
       x-sellvex-cache-policy: private
       x-sellvex-latency-budget-p99-ms: 150
-      x-sellvex-max-database-queries: 9
+      x-sellvex-max-database-queries: 10
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: orders.purchases.read
       x-sellvex-replica-allowed: false

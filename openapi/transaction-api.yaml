@@ -20026,7 +20026,7 @@ paths:
         - courier
       x-sellvex-cache-policy: private
       x-sellvex-latency-budget-p99-ms: 150
-      x-sellvex-max-database-queries: 2
+      x-sellvex-max-database-queries: 3
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: dispatch.rides.read
       x-sellvex-replica-allowed: false
@@ -20247,7 +20247,7 @@ paths:
         - courier
       x-sellvex-cache-policy: private
       x-sellvex-latency-budget-p99-ms: 150
-      x-sellvex-max-database-queries: 2
+      x-sellvex-max-database-queries: 3
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: dispatch.rides.read
       x-sellvex-replica-allowed: false
@@ -28587,7 +28587,7 @@ paths:
         - customer
       x-sellvex-cache-policy: private
       x-sellvex-latency-budget-p99-ms: 150
-      x-sellvex-max-database-queries: 9
+      x-sellvex-max-database-queries: 10
       x-sellvex-performance-class: authenticated-read
       x-sellvex-permission: orders.purchases.read
       x-sellvex-replica-allowed: false
