@@ -2216,6 +2216,16 @@
             "description": "The code came from the QR the buyer showed.",
             "type": "boolean"
           },
+          "signal_wait_seconds": {
+            "description": "How long the courier stood at known traffic signals on the way (an estimate from the trail).",
+            "format": "int64",
+            "type": "integer"
+          },
+          "signals_passed": {
+            "description": "How many known traffic signals the trail passed.",
+            "format": "int64",
+            "type": "integer"
+          },
           "signature_taken": {
             "description": "The recipient signed on the courier's screen.",
             "type": "boolean"
@@ -8485,6 +8495,38 @@
         ],
         "type": "object"
       },
+      "TrackingEtaView": {
+        "additionalProperties": false,
+        "properties": {
+          "arrives_at": {
+            "description": "The moment it adds up to.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "seconds": {
+            "description": "Estimated seconds to the next end: pickup while to_pickup, the address while to_destination.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "signal_seconds": {
+            "description": "Of those, the usual wait at known traffic signals on the way.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "signals": {
+            "description": "How many known traffic signals with a reliable estimate are on the way.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seconds",
+          "arrives_at",
+          "signal_seconds",
+          "signals"
+        ],
+        "type": "object"
+      },
       "TrackingEvent": {
         "additionalProperties": false,
         "properties": {
@@ -8550,6 +8592,10 @@
           "destination": {
             "$ref": "#/components/schemas/TrackingPointView",
             "description": "Where the ride ends, when it has coordinates."
+          },
+          "eta": {
+            "$ref": "#/components/schemas/TrackingEtaView",
+            "description": "An estimate of when the courier reaches the next end of the ride, while active and located (DEC-DISP-003)."
           },
           "pickup": {
             "$ref": "#/components/schemas/TrackingPointView",
@@ -10953,7 +10999,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
           },
           "422": {
             "content": {
@@ -10977,7 +11023,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -11170,7 +11216,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -11230,7 +11276,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -12470,7 +12516,7 @@
         ],
         "x-sellvex-cache-policy": "private",
         "x-sellvex-latency-budget-p99-ms": 150,
-        "x-sellvex-max-database-queries": 8,
+        "x-sellvex-max-database-queries": 9,
         "x-sellvex-performance-class": "authenticated-read",
         "x-sellvex-permission": "orders.purchases.read",
         "x-sellvex-replica-allowed": false,
@@ -14381,7 +14427,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -14423,7 +14469,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -14619,7 +14665,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -14697,7 +14743,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -14865,7 +14911,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -14907,7 +14953,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -15127,7 +15173,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -15205,7 +15251,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -17813,7 +17859,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -17855,7 +17901,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -18053,7 +18099,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -18131,7 +18177,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -18331,7 +18377,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -18373,7 +18419,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -18544,7 +18590,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -18586,7 +18632,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -18796,7 +18842,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "413": {
             "content": {
@@ -18874,7 +18920,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -19071,7 +19117,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -19113,7 +19159,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -19310,7 +19356,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`\n- `request.idempotency_in_progress`"
           },
           "421": {
             "content": {
@@ -19352,7 +19398,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.idempotency_key_reused`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -19520,7 +19566,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -19562,7 +19608,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
@@ -19733,7 +19779,7 @@
                 }
               }
             },
-            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
+            "description": "**Conflito com o estado atual.** A operação não vale para o estado em que o recurso está (transição inválida, duplicidade), ou outra requisição com a mesma Idempotency-Key ainda está em andamento. Releia o recurso antes de decidir.\n\nCódigos possíveis (`code`):\n- `dispatch.concurrent_write`\n- `dispatch.courier_dispute_adjustment_exceeds`\n- `dispatch.courier_dispute_already_appealed`\n- `dispatch.courier_dispute_already_open`\n- `dispatch.courier_dispute_invalid_state`\n- `dispatch.courier_dispute_response_not_due`\n- `dispatch.courier_dispute_same_mediator`\n- `dispatch.courier_dispute_window_closed`\n- `dispatch.courier_rating_exists`\n- `dispatch.courier_rating_not_delivered`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.labels_unavailable`\n- `dispatch.not_collected`\n- `dispatch.offer_closed`\n- `dispatch.period_already_closed`\n- `dispatch.signal_import_unavailable`\n- `dispatch.too_many_wrong_codes`\n- `request.conflict`"
           },
           "421": {
             "content": {
@@ -19775,7 +19821,7 @@
                 }
               }
             },
-            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
+            "description": "**Dados inválidos.** Um campo não passou na validação ou viola uma regra do negócio; `errors[].location` aponta o campo. Corrija os dados: repetir igual falha igual. Repetir uma Idempotency-Key com outro corpo também cai aqui.\n\nCódigos possíveis (`code`):\n- `dispatch.courier_rating_invalid`\n- `dispatch.invalid_area`\n- `dispatch.invalid_courier_dispute`\n- `dispatch.invalid_failure`\n- `dispatch.invalid_label`\n- `dispatch.invalid_period_closing`\n- `dispatch.invalid_proof`\n- `dispatch.invalid_report`\n- `dispatch.invalid_state`\n- `dispatch.invalid_trail`\n- `dispatch.wrong_code`\n- `request.validation_failed`"
           },
           "500": {
             "content": {
