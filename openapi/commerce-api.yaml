@@ -5275,6 +5275,8 @@ components:
     StorefrontCart:
       additionalProperties: false
       properties:
+        coupon:
+          $ref: "#/components/schemas/StorefrontCoupon"
         coupon_code:
           type: string
         currency:
@@ -5385,6 +5387,37 @@ components:
         - name
         - slug
         - position
+      type: object
+    StorefrontCoupon:
+      additionalProperties: false
+      properties:
+        amount:
+          description: What it takes off now, when applied.
+          format: int64
+          type: integer
+        code:
+          type: string
+        reason:
+          enum:
+            - unknown_code
+            - not_applicable
+            - outside_window
+            - uses_exhausted
+            - buyer_uses_exhausted
+            - budget_exhausted
+            - excluded
+            - other_currency
+            - nothing_left_to_discount
+          type: string
+        status:
+          description: "applied: it discounts this cart now. not_applicable: it stays on the cart and grants nothing."
+          enum:
+            - applied
+            - not_applicable
+          type: string
+      required:
+        - code
+        - status
       type: object
     StorefrontCouponInputBody:
       additionalProperties: false
