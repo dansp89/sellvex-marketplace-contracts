@@ -2130,6 +2130,7 @@ components:
           enum:
             - document
             - delivery_photo
+            - delivery_signature
           type: string
         size_bytes:
           format: int64
@@ -10582,6 +10583,7 @@ components:
           enum:
             - document
             - delivery_photo
+            - delivery_signature
           type: string
         size_bytes:
           format: int64

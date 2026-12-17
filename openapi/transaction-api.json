@@ -2841,7 +2841,8 @@
           "kind": {
             "enum": [
               "document",
-              "delivery_photo"
+              "delivery_photo",
+              "delivery_signature"
             ],
             "type": "string"
           },
@@ -14179,7 +14180,8 @@
           "kind": {
             "enum": [
               "document",
-              "delivery_photo"
+              "delivery_photo",
+              "delivery_signature"
             ],
             "type": "string"
           },
