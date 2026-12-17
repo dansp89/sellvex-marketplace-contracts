@@ -3953,7 +3953,17 @@
       "DisputeDeliveryFacts": {
         "additionalProperties": false,
         "properties": {
+          "arrived_near_at": {
+            "description": "When the trail first came near the address.",
+            "format": "date-time",
+            "type": "string"
+          },
           "attempts": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "closest_meters": {
+            "description": "The closest the trail came to the address.",
             "format": "int64",
             "type": "integer"
           },
@@ -3977,6 +3987,11 @@
             "format": "int64",
             "type": "integer"
           },
+          "dwell_seconds": {
+            "description": "How long the courier stayed near the address.",
+            "format": "int64",
+            "type": "integer"
+          },
           "failure_reason": {
             "type": "string"
           },
@@ -3984,11 +3999,29 @@
             "description": "The order had a local delivery; nothing else is filled otherwise.",
             "type": "boolean"
           },
+          "path_meters": {
+            "description": "How far the courier went.",
+            "format": "int64",
+            "type": "integer"
+          },
           "photo_taken": {
+            "type": "boolean"
+          },
+          "qr_scanned": {
+            "description": "The code came from the QR the buyer showed.",
+            "type": "boolean"
+          },
+          "signature_taken": {
+            "description": "The recipient signed on the courier's screen.",
             "type": "boolean"
           },
           "status": {
             "type": "string"
+          },
+          "trail_points": {
+            "description": "How many positions the ride reported.",
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
